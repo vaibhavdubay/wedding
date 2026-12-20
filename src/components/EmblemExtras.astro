@@ -1,0 +1,104 @@
+---
+/* Artwork for the ceremonies around the main ones. Drawn inside the svg of Emblem.astro, in a 240 by 240 box. */
+interface Props { name: string }
+const { name } = Astro.props;
+const brass = '#C49A50', deep = '#8F6A2B', red = '#A92E26', leaf = '#3F6B48', gold = '#F0B93A', orange = '#E9962B';
+const earth = '#6B3A25', ivory = '#FFF8EC', maroon = '#7D202C', skin = '#D9A073', shade = '#B97C52', teal = '#2F6B5B', rose = '#D9728A';
+const ring = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
+const note = 'M0 0a7 5.500 -20 1 1-.1-.1V-30l16-5v27a7 5.500 -20 1 1-.1-.1V-28L0-23';
+---
+{name === 'mehndi' && (
+  <g>
+    <path d="M84 238c0-30-6-44-16-62h104c-10 18-16 32-16 62z" fill={skin} /><path d="M78 216h84v22H78z" fill={red} /><path d="M78 222h84M78 232h84" stroke={gold} stroke-width="4" stroke-dasharray=".1 9" stroke-linecap="round" />
+    <path d="M62 138C56 100 180 100 178 138c0 34-18 58-58 58s-56-26-58-58" fill={skin} />
+    <g stroke={skin} stroke-width="23" stroke-linecap="round"><path d="M75 132L60 58M104 120L98 28M134 120L138 26M163 130L177 54M176 162L214 118" /></g>
+    <g class="henna" fill="none" stroke={maroon} stroke-width="2.600" stroke-linecap="round">
+      <circle pathLength="1" cx="120" cy="148" r="10" /><circle pathLength="1" cx="120" cy="148" r="27" />
+      {ring(8).map((angle) => <path pathLength="1" d="M120 136c-8-6-6-14 0-19c6 5 8 13 0 19" transform={`rotate(${angle} 120 148)`} />)}
+      <path pathLength="1" d="M60 62l5 26M55 76q12 4 14-4M60 92q10 4 12-4M98 32l3 36M91 50q8 6 16 0M92 64q8 6 17 0M92 78q9 6 18 0M138 30l-2 38M130 50q8 6 16 0M129 64q8 6 17 0M128 78q9 6 18 0M177 58l-6 30M170 74q8 8 14 2M167 90q8 8 14 2M212 121l-18 21" />
+      <path pathLength="1" d="M82 186q38 22 76 0M76 176q10-14 22-8M164 176q-10-14-22-8" />
+    </g>
+    <g class="cone" style="transform-origin:150px 160px"><path d="M128 150l62 34-10 18z" fill={teal} /><path d="M186 182l14 8-10 18-14-8z" fill={gold} /><path d="M146 162l34 24" stroke={ivory} stroke-width="3" stroke-dasharray=".1 8" stroke-linecap="round" /></g>
+  </g>
+)}
+{name === 'sangeet' && (
+  <g>
+    <ellipse cx="120" cy="222" rx="86" ry="9" fill="#000" opacity=".18" />
+    <g class="twirl" style="transform-origin:128px 200px">
+      <path d="M104 112c-12 40-34 66-46 92q70 24 140 0c-12-26-34-52-46-92z" fill={rose} /><path d="M61 198q67 22 134 0l4 9q-70 24-142 0z" fill={gold} />
+      <path d="M110 116c-4 40-16 66-24 94M128 116v98M146 116c4 40 16 66 24 94" stroke="#B4506B" stroke-width="3" fill="none" /><path d="M70 184q58 18 116 0" stroke={ivory} stroke-width="4" stroke-dasharray=".1 10" stroke-linecap="round" fill="none" />
+    </g>
+    <path d="M104 82q24-8 48 0l2 34h-50z" fill={teal} /><path d="M152 84c10 34 6 70 26 96c-30-12-44-60-46-96z" fill={orange} opacity=".9" />
+    <g class="arms-up" style="transform-origin:128px 88px" fill="none" stroke={skin} stroke-width="11" stroke-linecap="round"><path d="M106 88C84 78 76 58 88 34" /><path d="M150 88c24-8 34-26 26-52" /><g stroke={red} stroke-width="5"><path d="M80 48l12 4M172 50l12-3" /></g></g>
+    <path d="M122 70h12v14h-12z" fill={shade} /><circle cx="128" cy="55" r="20" fill={skin} /><path d="M106 60c-4-40 48-40 44 0c-6-16-12-20-22-21c-10 1-16 5-22 21" fill="#2A1712" /><circle cx="128" cy="26" r="9" fill="#2A1712" /><path d="M119 25q9-8 18 0" stroke={ivory} stroke-width="4" stroke-dasharray=".1 5" stroke-linecap="round" fill="none" />
+    <path d="M121 56q3 3 6 0M131 56q3 3 6 0M124 65q5 4 9 0" stroke="#2A1712" stroke-width="2" stroke-linecap="round" fill="none" /><circle cx="129" cy="46" r="2.200" fill={red} />
+    <g class="bob"><path d="M12 178c14-14 46-14 60 0v28c-14 14-46 14-60 0z" fill={earth} /><ellipse cx="14" cy="192" rx="8" ry="15" fill={ivory} /><ellipse cx="70" cy="192" rx="8" ry="15" fill={ivory} /><path d="M22 176l10 34 10-38 10 38 10-34" stroke={gold} stroke-width="2.500" fill="none" /></g>
+    {[[40, 140, gold], [206, 130, orange], [214, 72, gold], [28, 84, rose]].map(([x, y, fill], i) => <g transform={`translate(${x} ${y})`}><path class="note-up" style={`--i:${i}`} d={note} fill={String(fill)} stroke={String(fill)} stroke-width="3" /></g>)}
+  </g>
+)}
+{name === 'rings' && (
+  <g>
+    <path d="M30 178q90-34 180 0q10 26-4 42q-86 22-172 0q-14-16-4-42" fill={red} /><path d="M40 184q80-26 160 0" stroke={gold} stroke-width="4" stroke-dasharray=".1 10" stroke-linecap="round" fill="none" />{[34, 206].map((x) => <path d={`M${x} 214v16m-5-14v12m10-12v12`} stroke={gold} stroke-width="4" stroke-linecap="round" />)}
+    <g class="ring-left" style="transform-origin:92px 170px"><circle cx="92" cy="120" r="48" fill="none" stroke={brass} stroke-width="13" /><circle cx="92" cy="120" r="48" fill="none" stroke={gold} stroke-width="4" /><path d="M76 66l16 16 16-16-7-12H83z" fill="#CFE8F2" /><path d="M76 66h32M86 54l6 28 6-28" stroke="#7FB2C6" stroke-width="1.800" fill="none" /></g>
+    <g class="ring-right" style="transform-origin:150px 170px"><circle cx="150" cy="126" r="42" fill="none" stroke={deep} stroke-width="13" /><circle cx="150" cy="126" r="42" fill="none" stroke="#F6D27A" stroke-width="4" /></g>
+    <path d="M124 89a48 48 0 0 1 15 24" fill="none" stroke={brass} stroke-width="13" /><path d="M124 89a48 48 0 0 1 15 24" fill="none" stroke={gold} stroke-width="4" />
+    {[[60, 44], [128, 32], [196, 70], [210, 130]].map(([x, y], i) => <path class="sparkle" style={`--i:${i}`} d={`M${x} ${y - 13}q2 11 13 13q-11 2-13 13q-2-11-13-13q11-2 13-13`} fill={gold} />)}
+  </g>
+)}
+{name === 'scroll' && (
+  <g>
+    <path d="M52 40h136v160H52z" fill={ivory} /><path d="M52 40h136v160H52z" fill="#E0A11B" opacity=".12" />
+    <text x="120" y="84" text-anchor="middle" font-family="'Tiro Devanagari Hindi', serif" font-size="30" fill={red}>श्री</text>
+    <g class="writing" fill="none" stroke={earth} stroke-width="3.500" stroke-linecap="round">{[100, 116, 132, 148, 164].map((y, i) => <path pathLength="1" style={`--i:${i}`} d={`M${70 + (i === 4 ? 20 : 0)} ${y}h${i === 4 ? 60 : 100}`} />)}</g>
+    <path d="M40 30h160v18H40zM40 192h160v18H40z" fill={red} /><path d="M46 39h148M46 201h148" stroke={gold} stroke-width="4" stroke-dasharray=".1 10" stroke-linecap="round" /><g fill={gold}><circle cx="38" cy="39" r="10" /><circle cx="202" cy="39" r="10" /><circle cx="38" cy="201" r="10" /><circle cx="202" cy="201" r="10" /></g>
+    <g class="quill"><path d="M150 166C160 120 186 84 222 66c2 40-22 78-62 96z" fill={teal} /><path d="M148 170C170 130 190 100 214 76" stroke={ivory} stroke-width="2.500" fill="none" /></g>
+  </g>
+)}
+{name === 'bhaat' && (
+  <g>
+    <ellipse cx="120" cy="196" rx="106" ry="27" fill={deep} /><ellipse cx="120" cy="189" rx="106" ry="26" fill={brass} /><ellipse cx="120" cy="189" rx="91" ry="19" fill="#D9B673" />
+    <g class="lift-a"><path d="M42 128h86v58q-44 10-86 0z" fill={red} /><path d="M42 144h86M42 162h86" stroke={gold} stroke-width="4" /><path d="M42 128q42-14 86 0" fill="#C84B32" /><path d="M52 186l3 12m14-9l2 12m16-11v12m16-12v12m16-14l-2 12" stroke={gold} stroke-width="3" stroke-linecap="round" /></g>
+    <g class="lift-b"><path d="M134 118h62v70h-62z" fill={teal} /><path d="M128 104h74v18h-74z" fill="#3F8470" /><path d="M158 104h14v84h-14z" fill={gold} /><path d="M165 104c-30-4-32-30-14-28c10 2 14 16 14 28c0-12 4-26 14-28c18-2 16 24-14 28" fill="none" stroke={gold} stroke-width="6" /></g>
+    <path d="M74 122C64 92 78 74 94 62c16 12 30 30 20 60z" fill={earth} /><path d="M94 62c-6 18-8 38-6 58M94 62c6 18 8 38 6 58" stroke={brass} stroke-width="2" fill="none" /><path d="M72 104q22 10 44 0" stroke={red} stroke-width="7" fill="none" />
+    <g class="sway" style="transform-origin:94px 64px"><path d="M94 64C70 56 62 38 64 22c18 6 30 22 30 42c0-20 12-36 30-42c2 16-6 34-30 42" fill={leaf} /></g>
+    {[[30, 70], [206, 60], [150, 46]].map(([x, y], i) => <path class="sparkle" style={`--i:${i}`} d={`M${x} ${y - 11}q2 9 11 11q-9 2-11 11q-2-9-11-11q9-2 11-11`} fill={gold} />)}
+  </g>
+)}
+{name === 'granth' && (
+  <g>
+    <g class="halo" style="transform-origin:120px 92px" stroke={gold} stroke-width="4" stroke-linecap="round">{ring(16).map((angle) => <path d="M120 24V10" transform={`rotate(${angle} 120 92)`} />)}</g>
+    <path d="M54 222l96-84 14 14-92 82zM186 222l-96-84-14 14 92 82z" fill={earth} /><path d="M40 90q44-18 80 8q36-26 80-8v66q-44-14-80 10q-36-24-80-10z" fill={red} />
+    <path d="M48 84q40-14 72 10v62q-32-20-72-10z" fill={ivory} /><path d="M192 84q-40-14-72 10v62q32-20 72-10z" fill={ivory} />
+    <g stroke={earth} stroke-width="2.600" stroke-linecap="round" fill="none"><path d="M60 98q26-6 48 8M60 112q26-6 48 8M60 126q26-6 48 8M180 98q-26-6-48 8M180 112q-26-6-48 8M180 126q-26-6-48 8" /></g>
+    <path class="page-turn" style="transform-origin:120px 120px" d="M120 94q32-24 72-10v62q-40-10-72 10z" fill="#F3E3C3" />
+    <path d="M96 196h48c-2 20-46 20-48 0" fill="#A5593A" /><path class="flame" style="transform-origin:120px 196px" d="M120 160c11 13 11 30 0 35c-11-5-11-22 0-35" fill={orange} />
+  </g>
+)}
+{name === 'feast' && (
+  <g>
+    <ellipse cx="120" cy="176" rx="110" ry="46" fill={deep} /><ellipse cx="120" cy="168" rx="110" ry="45" fill={brass} /><ellipse cx="120" cy="168" rx="94" ry="35" fill="#E3C486" />
+    {[[62, 156, '#D98A1E'], [94, 142, leaf], [132, 139, red], [170, 148, '#F3E3C3']].map(([x, y, fill]) => <g><ellipse cx={x} cy={y} rx="21" ry="11" fill={deep} /><path d={`M${Number(x) - 21} ${y}q2 22 21 22t21-22`} fill="#A97C35" /><ellipse cx={x} cy={y} rx="17" ry="8" fill={String(fill)} /></g>)}
+    <ellipse cx="96" cy="184" rx="32" ry="12" fill="#E9C184" /><ellipse cx="102" cy="179" rx="32" ry="12" fill="#F2D3A0" /><g fill="#C9731A" opacity=".6"><circle cx="90" cy="179" r="3" /><circle cx="106" cy="176" r="4" /><circle cx="118" cy="182" r="3" /></g>
+    <g fill={orange}><circle cx="156" cy="182" r="12" /><circle cx="176" cy="178" r="12" /><circle cx="166" cy="168" r="12" /></g><g fill={gold}><circle cx="153" cy="179" r="3" /><circle cx="173" cy="175" r="3" /><circle cx="163" cy="165" r="3" /></g>
+    {[62, 94, 132, 170].map((x, i) => <path class="steam" style={`--i:${i}`} d={`M${x} 124c-10-14 10-22 0-38s8-20 0-34`} stroke={ivory} stroke-width="6" stroke-linecap="round" fill="none" />)}
+  </g>
+)}
+{name === 'griha' && (
+  <g>
+    <path d="M46 34h148v178H46z" fill={maroon} /><path d="M62 212V96c0-56 116-56 116 0v116z" fill="#FFE2A0" /><path d="M46 34h148M38 24h164v16H38z" stroke={gold} stroke-width="3" fill={red} />
+    {ring(9).map((_, i) => <g class="swing" style={`transform-origin:${52 + i * 17}px 40px`}><path d={`M${52 + i * 17} 40c-7 8-7 18 0 28c7-10 7-20 0-28`} fill={leaf} /><circle cx={52 + i * 17} cy="41" r="5" fill={i % 2 ? gold : orange} /></g>)}
+    <path d="M34 212h172v12H34z" fill={brass} />
+    <g class="tip" style="transform-origin:96px 208px"><path d="M78 172c-12 12-10 34 6 38h24c16-4 18-26 6-38z" fill={brass} /><path d="M76 164h40v9H76z" fill={deep} /><path d="M78 164q18-20 36 0z" fill={ivory} /><path d="M82 190h28" stroke={red} stroke-width="4" stroke-dasharray="6 4" /></g>
+    {[[124, 202], [140, 194], [132, 178], [150, 168], [138, 152], [154, 142]].map(([x, y], i) => <path class="footprint" style={`--i:${i}`} d={`M${x} ${y}c-5-3-5-12 0-14s7 4 5 8 0 8-5 6`} fill={red} />)}
+    {[58, 182].map((x) => <g><path d={`M${x - 14} 204h28c-2 12-26 12-28 0`} fill="#A5593A" /><path class="flame" style={`transform-origin:${x}px 204px`} d={`M${x} 178c9 10 9 22 0 26c-9-4-9-16 0-26`} fill={orange} /></g>)}
+  </g>
+)}
+{name === 'shagun' && (
+  <g>
+    <ellipse cx="120" cy="196" rx="106" ry="27" fill={deep} /><ellipse cx="120" cy="189" rx="106" ry="26" fill={brass} /><ellipse cx="120" cy="189" rx="91" ry="19" fill="#D9B673" />
+    <g class="lift-b"><path d="M126 96l78 14-14 76-78-14z" fill={red} /><path d="M126 96l36 44 42-30" fill="none" stroke={gold} stroke-width="5" /><circle cx="161" cy="142" r="11" fill={gold} /><path d="M161 134v16M153 142h16" stroke={red} stroke-width="3" /></g>
+    <g class="bob"><path d="M78 96c30 8 40 34 34 62s-62 30-70 0 6-56 36-62" fill={earth} /><path d="M78 96c-10-12-8-26 0-38c8 12 10 26 0 38" fill={brass} /><path d="M43 138q34 14 69 0" stroke={red} stroke-width="8" fill="none" /><path d="M46 139q32 12 64 0" stroke={gold} stroke-width="2.500" stroke-dasharray="5 6" fill="none" /></g>
+    <g fill={orange}><circle cx="58" cy="192" r="10" /><circle cx="80" cy="196" r="10" /><circle cx="69" cy="183" r="10" /></g>
+    {[[34, 80], [128, 64], [214, 78]].map(([x, y], i) => <path class="sparkle" style={`--i:${i}`} d={`M${x} ${y - 12}q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12`} fill={gold} />)}
+  </g>
+)}

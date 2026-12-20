@@ -1,0 +1,16 @@
+---
+/* Download and share buttons for the PDF. src/scripts/pdf-buttons.ts makes the file for a named guest. */
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/content';
+interface Props {
+  lang: Lang;
+  /** Address of the general PDF, so the download also works without scripts. */
+  href?: string;
+}
+const { lang, href } = Astro.props;
+const t = ui[lang].pdf;
+const Download = href ? 'a' : 'button';
+const stateLabels = { 'data-busy': t.busy, 'data-ready': t.ready, 'data-failed': t.failed };
+---
+<Download {...(href ? { href, download: true } : { type: 'button' })} data-pdf="download" {...stateLabels}>{t.download}</Download>
+<button type="button" data-pdf="share" hidden {...stateLabels}>{t.share}</button>

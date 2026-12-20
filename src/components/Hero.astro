@@ -1,0 +1,61 @@
+---
+import Diya from './Diya.astro';
+import Ganesha from './Ganesha.astro';
+import Toran from './Toran.astro';
+import Mandala from './Mandala.astro';
+import Sky from './Sky.astro';
+import { getDateParts, ui } from '../i18n/ui';
+import { groupByDay, type Lang } from '../lib/content';
+import type { Family, Wedding, WeddingEvent } from '../lib/schema';
+interface Props { lang: Lang; names: [string, string]; wedding: Wedding; family: Family; events: WeddingEvent[] }
+const { lang, names, wedding, family, events } = Astro.props;
+const t = ui[lang];
+const firstDay = getDateParts(lang, wedding.dates.first);
+const lastDay = getDateParts(lang, wedding.dates.last);
+const units = Object.entries(t.units);
+---
+<section class="hero">
+  <Toran />
+  <div class="hero-body">
+    <Mandala />
+    <div class="mangal" data-stop={t.mangal}>
+      <div class="idol"><Diya class="lamp" /><Ganesha /><Diya class="lamp" /></div>
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <p class="shloka" lang="sa">{wedding.shloka.text}</p>
+    </div>
+    <div class="title" data-stop={t.start}>
+      <Sky light="rose" />
+      <h1 class="names display" tabindex="-1">
+        <span>{names[0]}</span> <small><i class="name-thread" />{t.with}<i class="name-thread" /></small> <span>{names[1]}</span>
+      </h1>
+      <p class="dates">
+        <strong>{firstDay.day}–{lastDay.day}</strong>
+        <span>{lastDay.month} {lastDay.year}</span>
+      </p>
+      {/* The days of the celebrations, each leading to its first ceremony. The Vivah shines. */}
+      <ol class="week">
+        {groupByDay(events).map(([event, ...others], i) => {
+          const { day, weekday } = getDateParts(lang, event!.date);
+          const isVivah = [event!, ...others].some(({ id }) => id === 'vivah');
+          return (
+            <li style={`--i:${i}`} class:list={[isVivah && 'week-vivah']}>
+              <a href={`#${event!.id}`} title={[event!, ...others].map(({ title }) => title[lang]).join(', ')}><b>{day}</b><small>{lang === 'hi' ? weekday.replace('वार', '') : weekday.slice(0, 3)}</small></a>
+            </li>
+          );
+        })}
+      </ol>
+      <div class="countdown" role="timer" data-first={wedding.dates.first} data-last={wedding.dates.last} data-begun={t.today} hidden>
+        {units.map(([unit, label]) => <p><span data-unit={unit}></span><small>{label}</small></p>)}
+      </div>
+    </div>
+    <div class="letter" data-stop={t.letter}>
+      <div class="personal" data-guest="note" hidden>
+        <p class="display" data-guest="address"></p>
+        <p data-guest="message"></p>
+      </div>
+      <p class="invite">{family.invitation[lang]}</p>
+      <p class="from">{family.familyName[lang]}</p>
+    </div>
+  </div>
+  <span class="cord hero-cord" aria-hidden="true"></span>
+</section>

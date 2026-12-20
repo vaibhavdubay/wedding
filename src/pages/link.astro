@@ -1,0 +1,73 @@
+---
+/* For the two families: makes a personal link. It stores nothing and sends nothing. */
+import '../styles/global.css';
+import Ganesha from '../components/Ganesha.astro';
+import PdfButtons from '../components/PdfButtons.astro';
+import { createGuestBook, loadContent, toInlineJson } from '../lib/content';
+
+const { wedding, guests } = loadContent();
+const guestBooks = { hi: createGuestBook(guests, 'hi'), en: createGuestBook(guests, 'en') };
+const couple = {
+  hi: `${wedding.groom.first.hi} संग ${wedding.bride.first.hi}`,
+  en: `${wedding.groom.first.en} and ${wedding.bride.first.en}`,
+};
+---
+<!doctype html>
+<html lang="hi" data-view="both">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>निमंत्रण लिंक बनाइए</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="maker">
+    <main>
+      <Ganesha />
+      <h1 class="display">निमंत्रण लिंक बनाइए</h1>
+      <p>हर अतिथि के लिए उनके नाम का निमंत्रण। <span lang="en">A personal invitation for each guest.</span></p>
+      <form id="form">
+        <fieldset>
+          <legend>किसकी ओर से <span lang="en">From</span></legend>
+          <label><input type="radio" name="side" value="groom" checked /> वर पक्ष</label>
+          <label><input type="radio" name="side" value="bride" /> वधू पक्ष</label>
+          <label><input type="radio" name="side" value="both" /> दोनों</label>
+        </fieldset>
+        <fieldset>
+          <legend>भाषा <span lang="en">Language</span></legend>
+          <label><input type="radio" name="lang" value="hi" checked /> हिन्दी</label>
+          <label><input type="radio" name="lang" value="en" /> <span lang="en">English</span></label>
+        </fieldset>
+        <label class="field">रिश्ता <span lang="en">Relation</span>
+          <select name="relation">
+            <option value="">कोई नहीं / None</option>
+            {Object.entries(guests.relations).map(([key, r]) => <option value={key}>{r.label.hi} / {r.label.en}</option>)}
+          </select>
+        </label>
+        <label class="field">नाम <span lang="en">Name</span>
+          <input name="name" maxlength="40" autocomplete="off" placeholder="रमेश / Ramesh" />
+        </label>
+        <label><input type="checkbox" name="family" /> सपरिवार <span lang="en">with family</span></label>
+      </form>
+      <section class="result" aria-live="polite">
+        <p class="display" id="address"></p>
+        <p id="message"></p>
+        <output id="link" form="form"></output>
+        <div class="actions">
+          <a id="whatsapp" target="_blank" rel="noopener">WhatsApp पर भेजिए</a>
+          <button type="button" data-copy="link">लिंक कॉपी करें</button>
+          <a id="view" target="_blank" rel="noopener">देखिए</a>
+        </div>
+        <h2>PDF निमंत्रण <span lang="en">PDF invitation</span></h2>
+        <div class="actions">
+          <PdfButtons lang="hi" />
+          <a id="patrika" target="_blank" rel="noopener">डाक वाली पत्रिका (प्रिंट)</a>
+          <button type="button" data-copy="pdf">PDF का लिंक कॉपी करें</button>
+        </div>
+        <p class="hint">PDF इसी फ़ोन पर बनता है। PDF का लिंक खोलते ही अतिथि का अपना PDF डाउनलोड होता है। <span lang="en">The PDF is made on this device. Opening the PDF link downloads the guest’s own PDF.</span></p>
+      </section>
+    </main>
+    <script type="application/json" id="data" set:html={toInlineJson({ guestBooks, couple, site: wedding.site })} />
+    <script>import '../scripts/link-maker.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+/* Names under their traditional headings. Empty groups show dotted lines in a draft and nothing on the live site. */
+import { ui } from '../i18n/ui';
+import type { Lang, Stage } from '../lib/content';
+import type { People } from '../lib/schema';
+interface Props { lang: Lang; people: People; groups: (keyof People)[]; stage: Stage }
+const { lang, people, groups, stage } = Astro.props;
+---
+{groups.filter((group) => people[group].length || stage === 'draft').map((group) => (
+  <div class={`kin kin--${group}`}>
+    <h3 class="display">{ui[lang].people[group]}</h3>
+    {people[group].map((name) => <p>{name[lang]}</p>)}
+    {!people[group].length && <p><i class="blank" /><i class="blank" /></p>}
+  </div>
+))}

@@ -1,0 +1,18 @@
+# Shared wording for the view that shows both families.
+status: draft
+familyName: { hi: दुबे एवं मिश्रा परिवार, en: The Dubey and Mishra families }
+invitation:
+  hi: भगवान श्री गणेश की असीम कृपा से दो परिवार एक सूत्र में बँधने जा रहे हैं। चि. वैभव एवं आयु. प्रिया के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं।
+  en: With the blessings of Shri Ganesh, one thread is about to join two families. We warmly invite you and your family to the wedding of Vaibhav and Priya.
+
+# The wording of the printed patrika. The couple's names stand between "opening" and "request".
+card:
+  salutation: { hi: "मान्यवर,", en: "Dear Sir / Madam," }
+  opening:
+    hi: परमपिता परमेश्वर की असीम अनुकम्पा एवं पूर्वजों के शुभ आशीर्वाद से हमारे घर-आँगन में
+    en: By the boundless grace of God and the blessings of our ancestors, we invite you to bless our children
+  request:
+    hi: के मंगल परिणय के शुभ अवसर पर सपरिवार पधारकर वर एवं वधू को अपना शुभ आशीर्वाद प्रदान कर हमें अनुगृहीत करें।
+    en: on the happy occasion of their marriage. Please join us with your family and give the couple your blessings.
+
+# The names on this view come from groom.yaml and bride.yaml.

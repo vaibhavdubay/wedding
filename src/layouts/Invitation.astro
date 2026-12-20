@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import Opening from '../components/Opening.astro';
+import FamilySection from '../components/FamilySection.astro';
+import Hero from '../components/Hero.astro';
+import Ceremonies from '../components/Ceremonies.astro';
+import JoiningThread from '../components/JoiningThread.astro';
+import PdfButtons from '../components/PdfButtons.astro';
+import Player from '../components/Player.astro';
+import { getInvitation, toInlineJson, type Lang, type View } from '../lib/content';
+import { getPagePath, getPatrikaPath, getPdfPath, ui } from '../i18n/ui';
+
+interface Props { lang: Lang; view: View }
+const { lang, view } = Astro.props;
+const t = ui[lang];
+const invitation = getInvitation(lang, view);
+const { stage, wedding, family, names, events, venues, guestBook } = invitation;
+const title = `${names[0]} ${t.with} ${names[1]} · ${t.wedding}`;
+const description = family.invitation[lang];
+const pageUrls = { hi: new URL(getPagePath('hi', view), wedding.site).href, en: new URL(getPagePath('en', view), wedding.site).href };
+const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
+---
+<!doctype html>
+<html lang={lang} data-view={view}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#5A1822" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrls[lang]} />
+    <link rel="canonical" href={pageUrls[lang]} />
+    <link rel="alternate" hreflang="hi" href={pageUrls.hi} />
+    <link rel="alternate" hreflang="en" href={pageUrls.en} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* In the page itself, because a page can be revealed before its stylesheet has arrived. */}
+    <style is:inline media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+    <script is:inline>
+      // Before first paint: a closed patrika at the start of a visit, straight in after that.
+      // The stored names are explained in src/scripts/visit.ts.
+      (function () {
+        var root = document.documentElement, openedPatrika = null, side = null, isInside = null;
+        var guestParam = new URLSearchParams(location.search).get('to');
+        try { openedPatrika = sessionStorage.getItem('patrika'); side = sessionStorage.getItem('side'); isInside = sessionStorage.getItem('inside'); } catch (e) {}
+        if (root.dataset.view === 'both' && (side === 'groom' || side === 'bride')) {
+          location.replace((root.lang === 'en' ? '/en/' : '/') + side + '/' + location.search + location.hash);
+        }
+        // A personal link opens its own patrika, even for someone who has seen the general one.
+        if ((!openedPatrika || (guestParam && openedPatrika !== guestParam)) && !location.hash) root.classList.add('closed');
+        else if (isInside) root.classList.add('settled');
+      })();
+    </script>
+  </head>
+  <body>
+    <Opening lang={lang} view={view} names={names} family={family.familyName[lang]} />
+    <div id="page">
+      <a class="lang" href={getPagePath(otherLang, view)} data-keep-guest lang={otherLang}>{t.other}</a>
+      <main>
+        <Hero lang={lang} names={names} wedding={wedding} family={family} events={events} />
+        <Ceremonies lang={lang} events={events} venues={venues} />
+      </main>
+      <footer class="closing">
+        <div class="join wrap" aria-hidden="true"><JoiningThread courses={['left']} /></div>
+        <FamilySection lang={lang} view={view} invitation={invitation} />
+        <p class="display" data-stop={t.end}>{t.close}</p>
+        <p class="closing-guest" data-guest="address" hidden></p>
+        <p>{family.familyName[lang]}</p>
+        <div class="downloads" id="pdf">
+          <PdfButtons lang={lang} href={getPdfPath(lang, view)} />
+          <a href={getPatrikaPath(lang, view)} data-keep-guest>{t.viewPatrika}</a>
+        </div>
+      </footer>
+      <Player lang={lang} />
+    </div>
+    {stage === 'draft' && <p class="draft">{t.draft}</p>}
+    <script type="application/json" id="guests" set:html={toInlineJson(guestBook)} />
+    <script>import '../scripts/main.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+---
+/*
+ * The patrika that goes by post, at /patrika/, /groom/patrika/ and so on: four upright A4 pages in the order of a
+ * booklet. Shri Ganesha with the address, the ceremonies, the invitation, and the relatives on the back.
+ */
+import QRCode from 'qrcode';
+import '@fontsource/amita/700.css';
+import '../styles/global.css';
+import '../styles/patrika.css';
+import CoupleScene from '../components/CoupleScene.astro';
+import Ganesha from '../components/Ganesha.astro';
+import Jharokha from '../components/Jharokha.astro';
+import Kin from '../components/Kin.astro';
+import LineArt from '../components/LineArt.astro';
+import PanelFrame from '../components/PanelFrame.astro';
+import PdfButtons from '../components/PdfButtons.astro';
+import Person from '../components/Person.astro';
+import Scenery from '../components/Scenery.astro';
+import { formatTime, getDateParts, getPagePath, getPatrikaPath, getPdfPath, ui } from '../i18n/ui';
+import { getInvitation, groupByDay, toInlineJson, type Lang, type View } from '../lib/content';
+import { getPlaceStyle, PRINT_PLACES } from '../lib/print-places';
+
+interface Props { lang: Lang; view: View }
+const { lang, view } = Astro.props;
+const t = ui[lang];
+const { stage, wedding, family, kin, couple, names, events, venues, guestBook } = getInvitation(lang, view);
+const isDraft = stage === 'draft';
+const roles = view === 'bride' ? ['bride', 'groom'] as const : ['groom', 'bride'] as const;
+const vivah = events.find(({ id }) => id === 'vivah');
+/** One card for each date, with all its ceremonies. */
+const days = groupByDay(events);
+/** Up to this many ceremonies, a day's card also has room for their rites. */
+const ROOM_FOR_RITES = 2;
+const vivahDay = getDateParts(lang, vivah?.date ?? wedding.dates.last);
+const vivahVenue = venues.find(({ id }) => id === vivah?.venue);
+const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
+const pageUrl = new URL(getPagePath(lang, view), wedding.site).href;
+const qrCode = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, color: { dark: '#7a1622', light: '#0000' } });
+const places = PRINT_PLACES.card;
+/** The family's name inside a sentence. */
+const familyName = family.familyName[lang].replace(/^The /, 'the ');
+---
+<!doctype html>
+<html lang={lang} data-view={view}>
+  <head>
+    <meta charset="utf-8" />
+    {/* A little wider than the sheet, so a phone shows the whole card at once. */}
+    <meta name="viewport" content="width=850" />
+    <meta name="robots" content="noindex" />
+    <title>{`${names[0]} ${t.with} ${names[1]} · ${t.patrika}`}</title>
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="card">
+    <nav class="tools" aria-label={t.patrika}>
+      <PdfButtons lang={lang} href={getPdfPath(lang, view, 'card')} />
+      <button type="button" id="print">{t.print}</button>
+      <a href={getPagePath(lang, view)} data-keep-guest>{t.fullInvitation}</a>
+      <a href={getPatrikaPath(otherLang, view)} data-keep-guest lang={otherLang}>{t.other}</a>
+      <p>{t.howToPrint}</p>
+    </nav>
+
+    <section class="sheet panel panel--front">
+      <PanelFrame />
+      <Jharokha />
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <p class="shloka" lang="hi">{wedding.doha.text}</p>
+      <div class="idol"><Ganesha /></div>
+      <h1 class="display">{t.wedding}</h1>
+      <p class="couple-line display"><span>{names[0]}</span> <small>{t.with}</small> <span>{names[1]}</span></p>
+      <p class="day">{vivahDay.day} {vivahDay.month} {vivahDay.year}, {vivahDay.weekday}</p>
+      <p class="couplet" lang="hi">{wedding.couplet.text}</p>
+      <div class="address-box">
+        <p>{t.to}</p>
+        <div class="ruled"><span>{t.addressee}</span></div>
+      </div>
+      <div class="guest-place" style={getPlaceStyle(places.address)}>
+        <p class="display" data-guest="address" hidden></p>
+      </div>
+      <div class="front-foot">
+        <LineArt name="kalash" />
+        <div class="sender">
+          <p class="affection display">{t.affection.replace('{family}', familyName)}</p>
+          <p><b>{t.sender}:</b> {kin.people.hosts.length ? kin.people.hosts.map((name) => name[lang]).join(', ') : isDraft ? <i class="blank" /> : family.familyName[lang]}</p>
+          {(kin.sender.address || (isDraft && view !== 'both')) && <p>{kin.sender.address?.[lang] ?? <i class="blank" />}</p>}
+          {kin.sender.phone && <p>{t.phone} {kin.sender.phone}</p>}
+        </div>
+        <LineArt name="kalash" />
+      </div>
+    </section>
+
+    <section class="sheet panel panel--ceremonies">
+      <PanelFrame />
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <p class="shloka" lang="sa">{wedding.mangal.text}</p>
+      <h2 class="display">{t.cardEvents}</h2>
+      <ol class="banners" style={`--rows:${Math.max(4, Math.ceil(days.length / 2))}`}>
+        {days.map((day) => {
+          const { day: date, month, year, weekday } = getDateParts(lang, day[0]!.date);
+          const tithi = day.find((event) => event.tithi)?.tithi;
+          return (
+            <li class:list={[day.length > 1 && 'shared', day.length > 3 && 'crowded']}>
+              <LineArt name="banner" />
+              <p><b>{date} {month} {year}, {weekday}</b></p>
+              {tithi && <p>{tithi[lang]}</p>}
+              {day.map(({ title, start, part, rites }) => {
+                const time = start ? formatTime(lang, start) : part && t.parts[part];
+                return (
+                  <Fragment>
+                    <h3 class:list={['display', title[lang].length > 20 && 'long']}>{title[lang]}{time && <small> ({time})</small>}</h3>
+                    {day.length <= ROOM_FOR_RITES && rites.length > 0 && <p class="rites">{rites.map((rite) => rite[lang]).join(' · ')}</p>}
+                  </Fragment>
+                );
+              })}
+            </li>
+          );
+        })}
+      </ol>
+      {(vivahVenue || isDraft) && <p class="venue"><b>{t.weddingVenue}:</b> {vivahVenue ? [vivahVenue.name, vivahVenue.address].flatMap((line) => line?.[lang] ?? []).join(', ') : <i class="blank" />}</p>}
+      {kin.note && <p class="note">{kin.note[lang]}</p>}
+    </section>
+
+    <section class="sheet panel panel--invitation">
+      <PanelFrame />
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <div class="verse"><LineArt name="swastik" /><p class="shloka" lang="sa">{wedding.shloka.text}</p><LineArt name="swastik" /></div>
+      <h2 class="display">{t.wedding}</h2>
+      <p class="salutation">{family.card.salutation[lang]}</p>
+      <p class="opening-line">{family.card.opening[lang]}</p>
+      <div class="couple-names">
+        <Person lang={lang} person={couple[0]!} role={roles[0]} stage={stage} />
+        <div class="tied"><p class="display">{t.with}</p><LineArt name="knot" /></div>
+        <Person lang={lang} person={couple[1]!} role={roles[1]} stage={stage} />
+      </div>
+      <p class="request">{family.card.request[lang]}</p>
+      <p class="auspicious"><b class="display">{t.wedding}</b> <span>{vivahDay.weekday}, {vivahDay.day} {vivahDay.month} {vivahDay.year}{vivah?.start ? `, ${formatTime(lang, vivah.start)}` : vivah?.part && ` (${t.parts[vivah.part]})`}</span>{vivah?.tithi && <span>{vivah.tithi[lang]}</span>}</p>
+      <div class="scene"><LineArt name="dhol" /><CoupleScene /><LineArt name="dhol" /></div>
+      <LineArt name="divider" />
+      <Kin lang={lang} people={kin.people} groups={['hosts']} stage={stage} />
+      <p class="from">{t.andFamily.replace('{family}', familyName)}</p>
+    </section>
+
+    <section class="sheet panel panel--back">
+      <PanelFrame />
+      <LineArt name="swastik" />
+      <div class="kin-groups"><Kin lang={lang} people={kin.people} groups={['remembered', 'welcoming', 'eager']} stage={stage} /></div>
+      <div class="children">
+        <h3 class="display">{t.children}</h3>
+        <p>{kin.children.line[lang]}</p>
+        {kin.children.names.length ? <p class="children-names">{kin.children.names.map((name) => name[lang]).join(', ')}</p> : isDraft && <p><i class="blank" /></p>}
+      </div>
+      <Scenery light="dusk" sceneName="" />
+      <div class="qr" style={getPlaceStyle(places.qr)} set:html={qrCode} />
+      <div class="scan"><p>{t.scan}</p><a href={pageUrl}>{pageUrl.replace('https://', '')}</a></div>
+    </section>
+    <script type="application/json" id="guests" set:html={toInlineJson(guestBook)} />
+    <script>import '../scripts/patrika.ts';</script>
+  </body>
+</html>

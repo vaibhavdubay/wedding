@@ -1,0 +1,51 @@
+# Basic facts. Change "status" to confirmed only when both families agree.
+# stage: draft shows everything with a "Draft" label. live hides unconfirmed items
+# and refuses to build while required details are missing.
+stage: draft
+site: https://wedding.vaibhavdubay.com
+
+groom:
+  status: draft            # the family name is written Dubey; is Vaibhav's own spelling Dubay?
+  first: { hi: वैभव, en: Vaibhav }
+  full: { hi: वैभव दुबे, en: Vaibhav Dubay }
+  # Printed under the name, as on every patrika. Write them as they should read, for example
+  # grandparents: { hi: स्व. श्री ... एवं श्रीमती ..., en: ... }
+  grandparents: null
+  parents: { hi: श्रीमती सविता दुबे एवं श्री अनिल दुबे, en: Smt. Savita Dubey and Shri Anil Dubey }
+  home: { hi: "बिल्हा, बिलासपुर", en: "Bilha, Bilaspur" } # village or city and district only, never a full address
+bride:
+  status: draft
+  first: { hi: प्रिया, en: Priya }
+  full: { hi: प्रिया मिश्रा, en: Priya Mishra }
+  grandparents: null
+  parents: { hi: श्री सुनील मिश्रा, en: Shri Sunil Mishra } # add her mother's name
+  home: { hi: "यदुनंदन नगर, बिलासपुर", en: "Yadunandan Nagar, Bilaspur" }
+
+dates:
+  status: confirmed        # February 2027, given by the groom on 19 Dec 2026
+  first: 2027-02-22
+  last: 2027-02-28
+
+# The verses, all for an elder or the panditji to approve.
+# shloka opens the site and the invitation, mangal opens the list of ceremonies,
+# doha invites Shri Ganesha first and couplet calls the guest, both on the front of the patrika.
+shloka:
+  status: draft
+  text: |-
+    वक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ ।
+    निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+mangal:
+  status: draft
+  text: |-
+    मङ्गलं भगवान् विष्णुर्मङ्गलं गरुडध्वजः ।
+    मङ्गलं पुण्डरीकाक्षो मङ्गलायतनो हरिः ॥
+doha:
+  status: draft
+  text: |-
+    विघ्न हरण मंगल करण, श्री गणपति महाराज ।
+    प्रथम निमंत्रण आपको, पूरन कीजै काज ॥
+couplet:
+  status: draft
+  text: |-
+    भेज रहे हैं स्नेह निमंत्रण, प्रियवर तुम्हें बुलाने को ।
+    हे मानस के राजहंस, तुम भूल न जाना आने को ॥

@@ -1,0 +1,16 @@
+---
+/* The bride or groom as a patrika names them: whose grandchild, whose child, and from where. */
+import { ui } from '../i18n/ui';
+import type { Lang, Stage } from '../lib/content';
+import type { Person } from '../lib/schema';
+interface Props { lang: Lang; person: Person; role: 'groom' | 'bride'; stage: Stage }
+const { lang, person, role, stage } = Astro.props;
+const t = ui[lang].lineage[role];
+const lines = [[t.grandparents, person.grandparents], [t.parents, person.parents], [t.home, person.home]] as const;
+---
+<div class={`person person--${role}`}>
+  <p class="person-name display"><small>{t.honorific}</small> {person.first[lang]}</p>
+  {lines.map(([label, value]) => (value || stage === 'draft') && (
+    <p class="lineage"><span>{label}</span> {value ? <em>{value[lang]}</em> : <i class="blank" />}</p>
+  ))}
+</div>

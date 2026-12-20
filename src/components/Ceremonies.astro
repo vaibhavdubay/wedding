@@ -1,0 +1,73 @@
+---
+import JoiningThread from './JoiningThread.astro';
+import Emblem from './Emblem.astro';
+import Ganesha from './Ganesha.astro';
+import Hangings from './Hangings.astro';
+import Mandala from './Mandala.astro';
+import Sky from './Sky.astro';
+import Scenery from './Scenery.astro';
+import CoupleScene from './CoupleScene.astro';
+import { formatTime, getDateParts, ui } from '../i18n/ui';
+import type { Lang } from '../lib/content';
+import type { Venue, WeddingEvent } from '../lib/schema';
+interface Props { lang: Lang; events: WeddingEvent[]; venues: Venue[] }
+const { lang, events, venues } = Astro.props;
+const t = ui[lang];
+---
+<section class="ceremonies" aria-labelledby="ceremonies">
+  <h2 id="ceremonies" class="display"><span>{t.events}</span></h2>
+  <ol>
+    {events.map((event, i) => {
+      const venue = venues.find((v) => v.id === event.venue);
+      const isVivah = event.thread === 'gathbandhan';
+      const date = getDateParts(lang, event.date);
+      const others = events.filter((other) => other !== event && other.date === event.date);
+      const previousLight = events[i - 1]?.light ?? 'paper';
+      return (
+        <li
+          id={event.id}
+          class:list={['band', `light-${event.light}`, `after-${previousLight}`, isVivah && 'band--vivah', events[i - 1]?.date === event.date && 'same-day']}
+          style={`--light:var(--light-${event.light});--previous-light:var(--light-${previousLight})`}
+        >
+          <Sky light={event.light} />
+          <Hangings light={event.light} />
+          <Scenery light={event.light} sceneName={event.title[lang]} />
+          {isVivah ? (
+            <div class="join wrap" aria-hidden="true" data-stop={t.knot}>
+              <JoiningThread courses={['left', 'right']} />
+            </div>
+          ) : (
+            <div class="wrap rail" aria-hidden="true">
+              {events[i - 1]?.thread === 'gathbandhan' && <JoiningThread courses={['onward']} />}
+              <span class={`cord cord--${event.thread}`}></span><span class="knot"></span>
+            </div>
+          )}
+          <article class="wrap event">
+            <div class="frame" data-stop={event.title[lang]}>
+              <div class="words">
+              <p class="when">
+                <strong>{date.day}</strong>
+                <span>{date.month}<br />{date.weekday}{event.part && !event.start && `, ${t.parts[event.part]}`}{event.tithi && <small>{event.tithi[lang]}</small>}</span>
+              </p>
+              <h3 class="display">{event.title[lang]}</h3>
+              <p class="about">{event.text[lang]}</p>
+              {event.rites.length > 0 && <ul class="rites">{event.rites.map((rite) => <li>{rite[lang]}</li>)}</ul>}
+              {(event.start || venue) && (
+                <dl>
+                  {event.start && (<div><dt>{t.time}</dt><dd>{formatTime(lang, event.start)}</dd></div>)}
+                  {venue && (<div><dt>{t.venue}</dt><dd>{venue.name[lang]}{venue.mapUrl && <a href={venue.mapUrl}>{t.map}</a>}</dd></div>)}
+                </dl>
+              )}
+              {others.length > 0 && <p class="others">{t.sameDay}: {others.map((other) => <a href={`#${other.id}`}>{other.title[lang]}</a>)}</p>}
+              {event.status === 'draft' && <p class="pending">{t.unconfirmed}</p>}
+            </div>
+            <div class:list={['art', isVivah && 'art--couple']}>
+              {isVivah ? <CoupleScene /> : (<><Mandala />{event.emblem === 'ganesh' ? <Ganesha /> : <Emblem name={event.emblem} />}</>)}
+            </div>
+            </div>
+          </article>
+        </li>
+      );
+    })}
+  </ol>
+</section>

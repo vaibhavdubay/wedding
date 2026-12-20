@@ -1,0 +1,8 @@
+---
+/* A lit clay lamp. The class decides where it stands and how it moves. */
+interface Props { class: string; style?: string }
+---
+<svg class={Astro.props.class} style={Astro.props.style} viewBox="0 0 40 40" aria-hidden="true">
+  <path class="flame" style="transform-origin:20px 24px" d="M20 4c7 8 7 18 0 20c-7-2-7-12 0-20" fill="#F0A02E" />
+  <path d="M4 24h32c-2 14-30 14-32 0" fill="#A5593A" /><path d="M6 36h28" stroke="#FFF3C4" stroke-width="2" opacity=".7" />
+</svg>

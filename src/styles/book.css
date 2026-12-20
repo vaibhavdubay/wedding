@@ -1,0 +1,80 @@
+/* The website as pages the shape of a phone screen. Builds on global.css; every .leaf and .band is one page. */
+@page { size: 120mm 213mm; margin: 0; }
+.book { --rail: 26px; width: 120mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+/* Paper does not move, and shadows or fades would turn sharp drawings into pixels and make the file huge. Sparks and fireworks need movement to be seen. */
+.book * { animation: none !important; filter: none !important; mask: none !important; }
+.book :is(.sparks, .bursts, .note-up, .sparkle:nth-of-type(n + 9), .page-turn) { display: none; }
+/* Plain shapes in place of repeated backgrounds and soft glows, for the same reason. */
+.book :is(.stars, .bulbs, .fireflies) i { box-shadow: none; }
+.book .stars { display: none; }
+.book :is(.idol, .lamp) { background: none; }
+.book .hanging::before { width: 0; margin-left: -2px; border-left: 4px dotted #e07f1c; background: none; }
+.leaf, .book .band { position: relative; width: 120mm; height: 213mm; overflow: hidden; break-after: page; }
+.leaf { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--ivory); }
+.leaf:last-of-type { break-after: auto; }
+.leaf > * { position: relative; }
+.leaf > .toran { flex: none; width: 120mm; }
+.leaf > :is(.guest-place, .scenery) { position: absolute; }
+
+.leaf--cover > .mandala { position: absolute; top: 12mm; left: -15mm; width: 150mm; opacity: .25; }
+.leaf--cover .ganesha { width: 62mm; }
+.leaf--cover .lamp { width: 12mm; }
+.leaf--cover .invocation { font-size: 1.1rem; }
+.leaf--cover .kicker { color: var(--maroon); font-size: 1.3rem; margin-top: .6rem; }
+.leaf--cover .names { font-size: 4.2rem; line-height: 1.25; display: flex; align-items: baseline; gap: 1rem; }
+.leaf--cover .names small { font-size: 1.3rem; }
+.leaf--cover .names span:first-child { color: var(--accent); }
+.leaf--cover .names span:last-child { color: var(--accent-2); }
+
+.leaf--letter { padding-inline: 14mm 10mm; background: linear-gradient(var(--ivory) 55%, var(--light-morning)); }
+.leaf--letter > .toran { margin-left: -14mm; margin-right: -10mm; }
+.leaf--letter .shloka { margin-top: 1rem; }
+.leaf--letter h2 { color: var(--maroon); font-size: 2.3rem; margin-top: .6rem; }
+.leaf--letter .invite { margin-top: .3rem; text-wrap: balance; }
+/* The thread that the ceremonies hang on begins here. */
+.leaf--letter > .cord { position: absolute; left: var(--rail); top: 108mm; bottom: 0; translate: -50%; border-radius: 5px 5px 0 0; }
+
+/* The ceremonies keep their layout from the site. */
+.book .ceremonies h2 { display: none; }
+.book .event { padding-top: 8.5rem; padding-bottom: 0; }
+.book .frame { gap: 1.3rem; }
+.book .art { width: 58mm; }
+.book .knot { top: 10.2rem; }
+.book :is(.light-dusk, .light-sangeet, .light-royal) .event { padding-top: 13rem; }
+.book :is(.light-dusk, .light-sangeet, .light-royal) .knot { top: 14.7rem; }
+/* The groom on his horse is picture enough for the baraat, and needs the room. */
+.book .light-dusk .art { display: none; }
+.book .after-fire .event { padding-top: 14rem; }
+.book .after-fire .knot { top: 15.7rem; }
+.book .after-fire .art { width: 50mm; }
+.book .parade { height: 14.5rem; }
+.book .parade svg { width: 64rem; transform: translateX(-12.5rem); }
+.book .birds { transform: translate(60mm, 12mm); }
+.book .band--vivah .join { height: 15rem; }
+.book .band--vivah .join .course { height: 9rem; }
+.book .band--vivah .gathbandhan { width: 120px; top: 6.6rem; }
+.book .band--vivah .event { padding: 0 1rem; }
+.book .band--vivah h3 { color: #ffc15e; font-size: 3.6rem; background: none; }
+.book .band--vivah .art--couple { width: 90mm; }
+
+.leaf--family { background: linear-gradient(#fbd3b4, var(--ivory) 30%); }
+.leaf--family .join { width: 100%; height: 8.6rem; flex: none; }
+.leaf--family .join .course { height: 5.2rem; }
+.leaf--family .gathbandhan { width: 88px; top: 3.3rem; }
+.leaf--family .family { padding: 0 9mm; }
+.leaf--family .family h2 { font-size: 1.9rem; }
+.leaf--family .family .shloka { display: none; }
+.leaf--family .couple-names { grid-template-columns: 1fr 1fr; gap: .7rem; }
+.leaf--family .person { padding: 1.4rem .5rem .8rem; }
+.leaf--family .person-name { font-size: 1.6rem; }
+.leaf--family .family-people { margin-top: 1rem; }
+.leaf--family .kin-groups { grid-template-columns: 1fr 1fr; gap: .8rem .6rem; }
+.leaf--family .children { margin-top: 1rem; padding: .7rem 1rem; }
+.book .family :is(p, h3) { line-height: 1.5; }
+.book .family p:not(.display) { font-size: .95rem; }
+
+.leaf--closing h2 { color: var(--maroon); font-size: 2.2rem; margin-top: 3rem; }
+.leaf--closing > .scan { position: absolute; top: 135mm; line-height: 1.6; }
+.leaf--closing .scan a { color: var(--maroon); font-size: .95rem; }
+/* Fixed elements repeat on every printed page, which is what a draft mark should do. */
+.book .draft { top: auto; bottom: 3mm; left: auto; right: 3mm; font-size: .7rem; opacity: .75; }

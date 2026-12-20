@@ -1,0 +1,44 @@
+---
+/* What hangs over each ceremony, as in a decorated mandap: temple bells, umbrellas, tassels or lanterns. */
+interface Props { light: string }
+type Ornament = 'bell' | 'umbrella' | 'tassel' | 'lantern';
+const ornaments: Record<string, [Ornament, Ornament]> = {
+  morning: ['bell', 'tassel'], earth: ['tassel', 'umbrella'], turmeric: ['umbrella', 'tassel'],
+  saffron: ['bell', 'tassel'], leaf: ['lantern', 'bell'], dusk: ['lantern', 'umbrella'],
+  henna: ['umbrella', 'tassel'], sangeet: ['lantern', 'umbrella'], rose: ['tassel', 'bell'], royal: ['lantern', 'tassel'], fire: ['lantern', 'tassel'],
+};
+const pair = ornaments[Astro.props.light];
+/** x is a percentage of the width, drop the length of the string in rem. */
+const sides = [[3.5, 12], [9.5, 6.5], [15.5, 3], [84.5, 3], [90.5, 6.5], [96.5, 12]];
+/** Narrow screens have room only above the words, and none at the Vivah, where two threads cross. */
+const above = Astro.props.light === 'fire' ? [] : [[56, 1], [75, 3.4], [93, 1.6]];
+const strings = [...sides.map((place) => [...place, 'side']), ...above.map((place) => [...place, 'above'])] as [number, number, string][];
+---
+{pair && (
+  <div class="hangings" aria-hidden="true">
+    {strings.map(([x, drop, position], i) => {
+      const ornament = pair[i % 3 === 1 ? 1 : 0];
+      return (
+        <div class={`hanging hanging--${position}`} style={`left:${x}%;--drop:${drop}rem;--i:${i}`}>
+          <svg viewBox="0 0 80 96">
+            {ornament === 'bell' && (
+              <g><path d="M40 0v12" stroke="#8F6A2B" stroke-width="3" /><circle cx="40" cy="14" r="6" fill="none" stroke="#C49A50" stroke-width="4" /><path d="M16 70c10-8 6-44 24-50c18 6 14 42 24 50z" fill="#D9A441" /><path d="M46 23c12 8 9 38 18 47H50c2-18 2-34-4-47" fill="#B07F2C" /><path d="M25 52h30M28 44h24" stroke="#8F6A2B" stroke-width="2.500" /><rect x="11" y="69" width="58" height="7" rx="3.500" fill="#C08C34" /><circle cx="40" cy="83" r="7" fill="#8F6A2B" /></g>
+            )}
+            {ornament === 'umbrella' && (
+              <g><path d="M40 0v84" stroke="#C49A50" stroke-width="3" /><path d="M4 50C6 2 74 2 76 50q-6-9-12 0q-6-9-12 0q-6-9-12 0q-6-9-12 0q-6-9-12 0q-6-9-12 0" fill="#C0392B" /><path d="M28 50C28 28 34 18 40 14c6 4 12 14 12 36q-6-9-12 0q-6-9-12 0" fill="#F0B93A" /><path d="M8 38C12 34 20 33 26 36M54 36c6-3 14-2 18 2" stroke="#F6D27A" stroke-width="3" stroke-dasharray=".1 5" stroke-linecap="round" fill="none" />
+                {[4, 16, 28, 40, 52, 64, 76].map((tx, t) => <g><path d={`M${tx} 50v9`} stroke="#F0B93A" stroke-width="1.500" /><path d={`M${tx - 3} 70l3-12l3 12z`} fill={t % 2 ? '#2F6B5B' : '#E9962B'} /></g>)}
+                <circle cx="40" cy="12" r="5" fill="#F0B93A" /><circle cx="40" cy="86" r="4" fill="#C49A50" /></g>
+            )}
+            {ornament === 'tassel' && (
+              <g><circle cx="40" cy="8" r="9" fill="#E9962B" /><circle cx="40" cy="8" r="4.500" fill="#F6D27A" /><circle cx="40" cy="24" r="8" fill="#F0B93A" /><path d="M20 46c0-20 40-20 40 0z" fill="#B5282B" /><path d="M20 46h40" stroke="#F6D27A" stroke-width="4" stroke-dasharray=".1 6" stroke-linecap="round" />
+                {[22, 31, 40, 49, 58].map((tx, t) => <path d={`M${tx} 49v${t % 2 ? 30 : 22}`} stroke={t % 2 ? '#B5282B' : '#2F6B5B'} stroke-width="5" stroke-linecap="round" />)}</g>
+            )}
+            {ornament === 'lantern' && (
+              <g><path d="M40 0v10" stroke="#C49A50" stroke-width="3" /><path d="M22 28C26 14 36 12 40 8c4 4 14 6 18 20z" fill="#B07F2C" /><path d="M20 28h40v5H20zM20 70h40v6H20z" fill="#C49A50" /><path d="M23 33h34l-3 37H26z" fill="#FFDF94" /><path class="glow" d="M40 42c7 9 6 20 0 21c-6-1-7-12 0-21" fill="#F08A24" /><path d="M34 33l1 37M46 33l-1 37M24 33l2 37M56 33l-2 37" stroke="#B07F2C" stroke-width="2.500" /><path d="M40 76v8M36 94l4-11l4 11z" stroke="#B5282B" stroke-width="2" fill="#B5282B" /></g>
+            )}
+          </svg>
+        </div>
+      );
+    })}
+  </div>
+)}

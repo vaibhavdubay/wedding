@@ -1,0 +1,25 @@
+---
+/* Film controls. Hidden until the script is ready, so nobody meets dead buttons. */
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].player;
+---
+<div class="player" id="player" role="group" aria-label={t.name} hidden>
+  <input type="range" id="seek" min="0" max="1000" step="5" value="0" aria-label={t.seek} />
+  <div class="keys">
+    <p id="scene" class="scene"></p>
+    <button type="button" id="prev" aria-label={t.prev}><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z" /></svg></button>
+    <button type="button" id="play" aria-label={t.play} data-play={t.play} data-pause={t.pause}>
+      <svg viewBox="0 0 24 24"><path class="i-play" d="M7 4l13 8-13 8z" /><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" /></svg>
+    </button>
+    <button type="button" id="next" aria-label={t.next}><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5l9.5 7L5 19z" /></svg></button>
+    <button type="button" id="speed" aria-label={`${t.speed}: 1×`} data-label={t.speed}>1×</button>
+    <button type="button" id="sound" aria-label={t.sound} aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4.5v15L8 15H4z" /><path class="i-on" d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="i-off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+    <button type="button" id="flowers" aria-label={t.flowers} hidden>
+      <svg viewBox="0 0 24 24">{[0, 60, 120, 180, 240, 300].map((a) => <path d="M12 11C8 7 9.5 2.5 12 1.5C14.5 2.5 16 7 12 11" transform={`rotate(${a} 12 12)`} />)}</svg>
+    </button>
+  </div>
+</div>

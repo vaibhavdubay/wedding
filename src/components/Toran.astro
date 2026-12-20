@@ -1,0 +1,22 @@
+---
+/* Mango-leaf and marigold doorway garland. One tile, repeated to any width. */
+---
+<svg class="toran" width="100%" height="104" aria-hidden="true">
+  <defs>
+    <pattern id="toran" width="76" height="104" patternUnits="userSpaceOnUse">
+      <path d="M0 10Q38 32 76 10" fill="none" stroke="#B5282B" stroke-width="3" />
+      <path d="M17 17c-10 13-11 29-3 46c10-14 12-31 3-46M59 17c10 13 11 29 3 46c-10-14-12-31-3-46" fill="#315B43" />
+      <path d="M38 22c-12 18-11 42 0 62c11-20 12-44 0-62" fill="#3F6B48" />
+      <path d="M38 24v54" stroke="#274A35" stroke-width="1.2" />
+      {[0, 76].map((x) => (
+        <g>
+          <circle cx={x} cy="32" r="8" fill="#D9761F" /><circle cx={x} cy="32" r="4.5" fill="#F0B93A" />
+          <circle cx={x} cy="12" r="12" fill="#D9761F" /><circle cx={x} cy="12" r="8.5" fill="#E9962B" /><circle cx={x} cy="12" r="4" fill="#F0B93A" />
+        </g>
+      ))}
+      <circle cx="38" cy="22" r="6" fill="#E9962B" /><circle cx="38" cy="22" r="3" fill="#F0B93A" />
+    </pattern>
+  </defs>
+  {/* Shorter than the tile, so the next row of flowers never peeks in when scaled. */}
+  <rect width="100%" height="100" fill="url(#toran)" />
+</svg>

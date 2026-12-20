@@ -1,0 +1,8 @@
+# Add a venue, then use its id in events.yaml. Never add a private home address
+# unless the family wants it public. Example:
+# - id: main
+#   status: confirmed
+#   name: { hi: ..., en: ... }
+#   address: { hi: ..., en: ... }
+#   mapUrl: https://maps.app.goo.gl/...
+[]

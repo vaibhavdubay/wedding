@@ -1,0 +1,10 @@
+---
+/* Fine line mandala, turning slowly behind the names and the ceremony artwork. */
+const ring = (n: number) => Array.from({ length: n }, (_, i) => (360 / n) * i);
+---
+<svg class="mandala" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle cx="200" cy="200" r="104" /><circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="194" stroke-dasharray="1 9" stroke-width="4" stroke-linecap="round" />
+  {ring(24).map((a) => <path d="M200 50c-14 16-16 30 0 46c16-16 14-30 0-46" transform={`rotate(${a} 200 200)`} />)}
+  {ring(24).map((a) => <path d="M180 52c4-22 12-32 20-40c8 8 16 18 20 40" transform={`rotate(${a + 7.5} 200 200)`} />)}
+  {ring(12).map((a) => <path d="M200 96c-20 12-26 30-18 50M200 96c20 12 26 30 18 50" transform={`rotate(${a} 200 200)`} />)}
+</svg>

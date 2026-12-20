@@ -1,0 +1,81 @@
+---
+/*
+ * A copy of the website on paper: pages the shape of a phone, with the same thread, lights and artwork.
+ * Only scripts/make-pdfs.ts opens this page; guests get the PDF. View it in a window 454 pixels wide.
+ */
+import QRCode from 'qrcode';
+import '../styles/global.css';
+import '../styles/book.css';
+import Ceremonies from '../components/Ceremonies.astro';
+import Diya from '../components/Diya.astro';
+import FamilySection from '../components/FamilySection.astro';
+import Ganesha from '../components/Ganesha.astro';
+import JoiningThread from '../components/JoiningThread.astro';
+import Mandala from '../components/Mandala.astro';
+import Scenery from '../components/Scenery.astro';
+import Toran from '../components/Toran.astro';
+import { getDateParts, getPagePath, ui } from '../i18n/ui';
+import { getInvitation, type Lang, type View } from '../lib/content';
+import { getPlaceStyle, PRINT_PLACES } from '../lib/print-places';
+
+interface Props { lang: Lang; view: View }
+const { lang, view } = Astro.props;
+const t = ui[lang];
+const invitation = getInvitation(lang, view);
+const { stage, wedding, family, names, events, venues } = invitation;
+const firstDay = getDateParts(lang, wedding.dates.first);
+const lastDay = getDateParts(lang, wedding.dates.last);
+const pageUrl = new URL(getPagePath(lang, view), wedding.site).href;
+const qrCode = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, color: { dark: '#5a1822', light: '#0000' } });
+const places = PRINT_PLACES.book;
+---
+<!doctype html>
+<html lang={lang} data-view={view}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=454" />
+    <meta name="robots" content="noindex" />
+    <title>{`${names[0]} ${t.with} ${names[1]} · ${t.wedding}`}</title>
+    <link rel="canonical" href={pageUrl} />
+  </head>
+  <body class="book">
+    <section class="leaf leaf--cover">
+      <Toran />
+      <Mandala />
+      <div class="idol"><Diya class="lamp" /><Ganesha /><Diya class="lamp" /></div>
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <p class="kicker">{t.wedding}</p>
+      <h1 class="names display"><span>{names[0]}</span> <small>{t.with}</small> <span>{names[1]}</span></h1>
+      <p class="dates"><strong>{firstDay.day}–{lastDay.day}</strong> <span>{lastDay.month} {lastDay.year}</span></p>
+      <div class="guest-place" style={getPlaceStyle(places.address)}></div>
+    </section>
+
+    <section class="leaf leaf--letter">
+      <Toran />
+      <p class="shloka" lang="sa">{wedding.shloka.text}</p>
+      <h2 class="display">{t.letter}</h2>
+      <p class="invite">{family.invitation[lang]}</p>
+      <p class="from">{family.familyName[lang]}</p>
+      <div class="guest-place" style={getPlaceStyle(places.message!)}></div>
+      <Scenery light="morning" sceneName="" />
+      <span class="cord cord--mauli" aria-hidden="true"></span>
+    </section>
+
+    <Ceremonies lang={lang} events={events} venues={venues} />
+
+    <section class="leaf leaf--family">
+      <div class="join wrap" aria-hidden="true"><JoiningThread courses={['left']} /></div>
+      <FamilySection lang={lang} view={view} invitation={invitation} />
+    </section>
+
+    <section class="leaf leaf--closing">
+      <Toran />
+      <h2 class="display">{t.close}</h2>
+      <p class="from">{family.familyName[lang]}</p>
+      <div class="qr" style={getPlaceStyle(places.qr)} set:html={qrCode} />
+      <div class="scan"><p>{t.scan}</p><a href={pageUrl}>{pageUrl.replace('https://', '')}</a></div>
+      <Scenery light="dawn" sceneName="" />
+    </section>
+    {stage === 'draft' && <p class="draft">{t.draft}</p>}
+  </body>
+</html>

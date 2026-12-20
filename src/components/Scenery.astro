@@ -1,0 +1,78 @@
+---
+import Diya from './Diya.astro';
+/* Painted backdrops: a riverside temple town, the walking baraat, and the river at dawn. */
+interface Props { light: string; sceneName: string }
+const { light, sceneName } = Astro.props;
+const hasTown = ['morning', 'dusk', 'dawn'].includes(light);
+
+/** A temple shikhara of width w and height h, with its finial and flag. */
+const spire = (x: number, w: number, h: number) =>
+  `M${x - w / 2} 240V${240 - h * 0.34}C${x - w / 2} ${240 - h * 0.66} ${x - w * 0.15} ${240 - h * 0.88} ${x - 3} ${240 - h}h6C${x + w * 0.15} ${240 - h * 0.88} ${x + w / 2} ${240 - h * 0.66} ${x + w / 2} ${240 - h * 0.34}V240z` +
+  `M${x - w * 0.13} ${240 - h}a${w * 0.13} 4 0 1 0 ${w * 0.26} 0a${w * 0.13} 4 0 1 0 ${-w * 0.26} 0M${x - 1.5} ${240 - h - 22}h3v22h-3zM${x + 1} ${240 - h - 22}l17 6l-17 6z`;
+/** A domed riverside pavilion. */
+const chhatri = (x: number, y: number) => `M${x - 22} ${y}c0-28 44-28 44 0zM${x - 18} ${y}h5v34h-5zM${x + 13} ${y}h5v34h-5zM${x - 26} ${y + 34}h52V240h-52zM${x - 1.5} ${y - 34}h3v16h-3z`;
+const far = [[90, 90, 150], [250, 70, 118], [430, 100, 172], [640, 76, 126], [820, 96, 160], [1010, 72, 120], [1140, 86, 144]].map((s) => spire(s[0]!, s[1]!, s[2]!)).join('');
+const near = [[170, 74, 112], [560, 88, 130], [930, 74, 108]].map((s) => spire(s[0]!, s[1]!, s[2]!)).join('') +
+  [[40, 160], [330, 168], [730, 160], [1080, 166]].map((s) => chhatri(s[0]!, s[1]!)).join('') + 'M0 214h1200v26H0zM0 204h420v12H0zM620 206h580v10H620z';
+
+type Role = 'lamp' | 'dhol' | 'horn' | 'dance' | 'groom';
+const walkers: { role: Role; x: number; kurta: string; turban: string }[] = [
+  { role: 'lamp', x: 40, kurta: '#8E3B46', turban: '#F0B93A' }, { role: 'dance', x: 112, kurta: '#C84B32', turban: '#F6D27A' }, { role: 'groom', x: 250, kurta: '#FFF3DC', turban: '#E9962B' },
+  { role: 'dance', x: 388, kurta: '#3F7D62', turban: '#E9962B' }, { role: 'lamp', x: 458, kurta: '#8E3B46', turban: '#F0B93A' }, { role: 'horn', x: 530, kurta: '#B5282B', turban: '#F6D27A' },
+  { role: 'dhol', x: 606, kurta: '#D98A1E', turban: '#B5282B' }, { role: 'dance', x: 684, kurta: '#A6527A', turban: '#F0B93A' }, { role: 'dhol', x: 758, kurta: '#3F7D62', turban: '#E9962B' }, { role: 'lamp', x: 834, kurta: '#8E3B46', turban: '#F0B93A' },
+];
+---
+{hasTown && (
+  <div class={`scenery town town--${light}`} aria-hidden="true">
+    {/* Repeated rather than stretched, so a wide screen shows more of the town instead of cutting off its spires. */}
+    {Object.entries({ far, near }).map(([distance, outline]) => (
+      <svg class={distance}>
+        <defs><pattern id={`town-${distance}-${light}`} width="1200" height="240" patternUnits="userSpaceOnUse"><path d={outline} /></pattern></defs>
+        <rect width="100%" height="240" fill={`url(#town-${distance}-${light})`} />
+      </svg>
+    ))}
+  </div>
+)}
+{light === 'dusk' && (
+  <div class="scenery parade" aria-hidden="true" data-stop={sceneName}>
+    <svg viewBox="0 0 880 190">
+      {walkers.map((w, i) => (
+        <g transform={`translate(${w.x} 182)`}>
+          <g class="step" style={`--i:${i}`}>
+            {w.role === 'groom' ? (
+              <g>
+                <path d="M2-150v-28" stroke="#C49A50" stroke-width="3" /><path d="M-42-148c4-44 84-44 88 0q-11-8-22 0q-11-8-22 0q-11-8-22 0q-11-8-22 0" fill="#B5282B" /><circle cx="2" cy="-181" r="4" fill="#F0B93A" />
+                <g stroke="#E9DCC6" stroke-width="8" stroke-linecap="round"><path class="leg" d="M-36-52L-42-2" /><path class="leg leg--b" d="M-24-50L-20-2" /><path class="leg" d="M22-50L28-2" /><path class="leg leg--b" d="M32-54L24-2" /></g>
+                <path d="M-44-72c-16 8-14 30-18 46" stroke="#CDBB9E" stroke-width="7" stroke-linecap="round" fill="none" />
+                <path d="M-46-58c-4-20 18-26 52-22c16 0 24-18 32-34l8-10l5 9c12 5 20 14 23 24l-10 5l-13-5c-3 18-7 32-15 42c-24 10-66 8-82-9" fill="#FFF8EC" />
+                <path d="M38-112c-10 8-16 20-20 32" stroke="#B5282B" stroke-width="5" stroke-dasharray="3 4" fill="none" /><circle cx="56" cy="-105" r="2" fill="#30251F" /><path d="M-30-80h42l6 24h-50z" fill="#B5282B" /><path d="M-31-57h48" stroke="#F0B93A" stroke-width="4" stroke-dasharray=".1 7" stroke-linecap="round" />
+                <path d="M-14-112q12-8 24 0l6 34h-34z" fill={w.kurta} /><path d="M10-104l18 18" stroke={w.kurta} stroke-width="7" stroke-linecap="round" /><path d="M-6-112l12 34" stroke="#D9761F" stroke-width="5" />
+                <circle cx="0" cy="-123" r="10" fill="#B97C52" /><path d="M-12-125c-3-19 26-21 25-2q-12-7-25 2" fill={w.turban} /><path d="M4-136c-2-10 4-15 9-16c1 8-3 13-9 16" fill="#FFF8EC" />
+              </g>
+            ) : (
+              <g>
+                <g stroke="#F3E3C3" stroke-width="7" stroke-linecap="round"><path class="leg" d="M-5-36L-8-2" /><path class="leg leg--b" d="M5-36L8-2" /></g>
+                <path d="M-11-84q11-6 22 0l7 52h-36z" fill={w.kurta} />
+                {w.role === 'dance' && <g class="arms" stroke={w.kurta} stroke-width="7" stroke-linecap="round" fill="none"><path d="M-9-78L-24-96L-18-114" /><path d="M9-78L24-92L22-112" /></g>}
+                {w.role === 'dhol' && (<g><path d="M-10-82L14-50" stroke="#F0B93A" stroke-width="3" /><ellipse cx="4" cy="-54" rx="22" ry="12" fill="#8A4329" /><path d="M-17-54a5 11 0 1 0 1 0M25-54a5 11 0 1 0 1 0" fill="#FFF3DC" /><path class="beat" d="M10-76L30-60" stroke={w.kurta} stroke-width="7" stroke-linecap="round" /></g>)}
+                {w.role === 'horn' && (<g><path d="M9-76L20-88" stroke={w.kurta} stroke-width="7" stroke-linecap="round" /><path d="M8-92L34-104l6-12l7 22l-11-2L10-88z" fill="#F0B93A" /></g>)}
+                {w.role === 'lamp' && (<g><path d="M10-78L14-104M14-104v-24" stroke="#C49A50" stroke-width="4" /><circle class="glow" cx="14" cy="-138" r="20" fill="#FFD36B" opacity=".3" /><path d="M2-128h24l-5-20H7z" fill="#FFE9A8" /></g>)}
+                <circle cx="0" cy="-95" r="9.5" fill="#A86F48" /><path d="M-12-96c-2-18 25-20 24-2q-12-7-24 2" fill={w.turban} />
+              </g>
+            )}
+          </g>
+        </g>
+      ))}
+    </svg>
+  </div>
+)}
+{light === 'dawn' && (
+  <>
+    <div class="scenery river" aria-hidden="true">
+      {[12, 38, 61, 84].map((x, i) => <Diya class="diya" style={`--i:${i};left:${x}%`} />)}
+    </div>
+    <svg class="birds" viewBox="0 0 120 50" aria-hidden="true" fill="none" stroke="#7D202C" stroke-width="2.2" stroke-linecap="round">
+      {[[14, 30, 1], [44, 14, 0.8], [66, 34, 0.7], [94, 20, 0.9]].map((b, i) => <g transform={`translate(${b[0]} ${b[1]}) scale(${b[2]})`}><path class="wing" style={`--i:${i}`} d="M-12-5Q-5-9 0 0Q5-9 12-5" /></g>)}
+    </svg>
+  </>
+)}

@@ -1,0 +1,11 @@
+---
+/* A "श्री" medallion: the auspicious mark that heads a printed patrika. */
+const petals = Array.from({ length: 16 }, (_, i) => i * 22.5);
+---
+<svg class="shri" viewBox="0 0 120 120" aria-hidden="true">
+  <g fill="none" stroke="#C49A50">
+    {petals.map((a) => <path d="M60 18c-7-6-6-12 0-16c6 4 7 10 0 16" transform={`rotate(${a} 60 60)`} stroke-width="1.3" />)}
+    <circle cx="60" cy="60" r="40" stroke-width="1.3" /><circle cx="60" cy="60" r="36.5" stroke-width=".7" />
+  </g>
+  <text x="60" y="72" text-anchor="middle" font-size="36" fill="#A92E26" font-family="'Tiro Devanagari Hindi', serif">श्री</text>
+</svg>

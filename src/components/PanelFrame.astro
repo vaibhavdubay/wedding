@@ -1,0 +1,22 @@
+---
+/* The printed border of one A5 panel of the patrika, in millimetres: a red band with gold beads, a row of leaves and paisley corners.
+   The leaves are written out one by one, because a repeating pattern makes the PDF twenty times larger. */
+const LEAF = 4;
+const repeat = (count: number, draw: (offset: number) => string) => Array.from({ length: count }, (_, i) => draw(i * LEAF)).join('');
+const leaves = `M10.25 9.500${repeat(32, () => 'q2-5 4 0')}M9.500 13${repeat(46, () => 'q-5 2 0 4')}`;
+const seeds = repeat(32, (x) => `M${12.25 + x} 8.800h0`) + repeat(46, (y) => `M8.800 ${15 + y}h0`);
+const corners = ['', 'translate(148.5 0) scale(-1 1)', 'translate(0 210) scale(1 -1)', 'translate(148.5 210) scale(-1 -1)'];
+---
+<svg class="panel-frame" viewBox="0 0 148.5 210" aria-hidden="true" fill="none" stroke="currentColor">
+  <path d="M4.200 4.200h140.100v201.600H4.200z" stroke-width="3" /><path d="M4.200 4.200h140.100v201.600H4.200z" stroke="#f0bb45" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.500" /><path d="M6.300 6.300h135.900v197.400H6.300z" stroke="#e0a236" stroke-width=".5" /><path d="M9.800 9.800h128.900v190.400H9.800z" stroke-width=".3" />
+  {[undefined, 'rotate(180 74.25 105)'].map((transform) => (
+    <g transform={transform} stroke-linecap="round"><path d={leaves} stroke-width=".35" /><path d={seeds} stroke-width=".9" /></g>
+  ))}
+  {corners.map((transform) => (
+    <g transform={transform} stroke-linecap="round">
+      <path class="corner-paper" d="M6.700 6.700h15.800v3.500q-9 3-12.300 12.300H6.700z" stroke="none" />
+      <path d="M8.500 8.500c9-2.600 15.500 3.200 13 9c-2 4.500-9 4-9-1c0-3.200 3.900-4.200 5.200-2M8.500 8.500c1.600 3.200 3.800 5.200 6.500 5.800M8.500 8.500c3.900 0 7.100 1 9.700 3.200" stroke-width=".6" fill="#f0bb45" fill-opacity=".55" />
+      <circle cx="17" cy="16.500" r="1.300" fill="currentColor" stroke="none" /><path d="M24 12q5-2 8 2q-5 2-8-2M12 24q-2 5 2 8q2-5-2-8" fill="currentColor" stroke="none" />
+    </g>
+  ))}
+</svg>

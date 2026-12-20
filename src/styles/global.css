@@ -1,0 +1,635 @@
+/* Contents: fonts and tokens, thread, opening, Shri Ganesha, names, ceremonies, living artwork, backdrops,
+   film controls, Vivah, closing, wide screens, motion, link maker. */
+@import '@fontsource/tiro-devanagari-hindi/400.css';
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+:root {
+  /* The light of each ceremony. Names match "light" in content/events.yaml. */
+  --light-paper: #fff8ec; --light-morning: #fdebc8; --light-earth: #e3b48d; --light-turmeric: #f4c551; --light-saffron: #ee9f45;
+  --light-leaf: #28503a; --light-dusk: #40284f; --light-fire: #2b0d11; --light-dawn: #fbd3b4;
+  --light-henna: #ccd394; --light-sangeet: #571c4b; --light-rose: #f6c8bd; --light-royal: #1d2f52;
+  --ivory: #fff8ec; --ink: #30251f; --maroon: #7d202c; --green: #315b43; --gold: #c49a50; --red: #a92e26;
+  --accent: var(--maroon); --accent-2: var(--green);
+  --display: 'Cormorant Garamond', 'Tiro Devanagari Hindi', serif;
+  --body: 'Alegreya Sans', 'Noto Sans Devanagari Variable', sans-serif;
+  --page: 61.25rem; --rail: max(26px, 7.2vw); --ease: cubic-bezier(.2, .7, .2, 1);
+  --mauli: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Cpath fill='%23b5282b' d='M0 0h10v18H0z'/%3E%3Cpath d='M-2 8 12-2M-2 26 12 16' stroke='%23f0b93a' stroke-width='3.4'/%3E%3Cpath d='M-2 17 12 7' stroke='%23821a22' stroke-width='3'/%3E%3C/svg%3E");
+  --mauli-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath fill='%23b5282b' d='M0 0h18v10H0z'/%3E%3Cpath d='M8-2-2 12M26-2 16 12' stroke='%23f0b93a' stroke-width='3.4'/%3E%3Cpath d='M17-2 7 12' stroke='%23821a22' stroke-width='3'/%3E%3C/svg%3E");
+}
+[data-view='both'] .names { --accent: #315b43; --accent-2: #a92e26; }
+[data-view='groom'] { --accent: #315b43; --accent-2: #a84714; }
+[data-view='bride'] { --accent: #a92e26; --accent-2: #7d202c; }
+:lang(hi) {
+  --display: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif;
+  --body: 'Noto Sans Devanagari Variable', 'Alegreya Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ivory); color: var(--ink); font: 400 1.125rem/1.65 var(--body); overflow-x: clip; }
+html:lang(hi) body { font-size: 1.0625rem; line-height: 1.8; }
+.display { font-family: var(--display); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+:lang(hi) .display { font-weight: 400; line-height: 1.45; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+ol { list-style: none; padding: 0; }
+.wrap { width: min(100%, var(--page)); margin-inline: auto; position: relative; }
+.invocation { font-family: 'Tiro Devanagari Hindi', serif; color: var(--red); line-height: 1.6; }
+
+/* The sacred thread */
+.cord { display: block; width: 10px; background: var(--mauli) center top / 10px 18px repeat-y; border-radius: 5px; box-shadow: 1px 2px 4px #30251f55; }
+.cord--janeu {
+  width: 22px; box-shadow: none; filter: drop-shadow(1px 2px 1px #7a3d0c88);
+  background: linear-gradient(90deg, #fff 0 4px, transparent 4px 9px, #fff 9px 13px, transparent 13px 18px, #fff 18px);
+}
+
+/* A gold bead covers each place where one section's thread meets the next. */
+.rail::before, .join::before { content: ''; position: absolute; z-index: 1; left: var(--rail); top: 0; width: 26px; height: 13px; translate: -50%; border-radius: 7px; background: linear-gradient(#f8dc92, #c98f2b 55%, #8f6120); box-shadow: 0 2px 3px #0004; }
+
+/* Closed patrika */
+.opening { display: none; transition: opacity .7s; }
+.closed, .closed body { overflow: hidden; }
+.closed .opening {
+  --cloth-a: #5a1822; --cloth-b: #23432f;
+  display: grid; place-content: center; justify-items: center; gap: .6rem; position: fixed; inset: 0; z-index: 10; padding: 1rem;
+  background:
+    radial-gradient(circle at 50% 42%, #ffdf9a33, transparent 60%),
+    repeating-linear-gradient(45deg, #0000000f 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, #ffffff08 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, var(--cloth-b) 50%, var(--cloth-a) 50%);
+}
+[data-view='groom'].closed .opening { --cloth-a: #23432f; }
+[data-view='bride'].closed .opening { --cloth-b: #5a1822; }
+.patrika { position: relative; width: min(80vw, 350px, 46svh); aspect-ratio: 5 / 7.4; perspective: 1400px; filter: drop-shadow(0 18px 26px #0007); cursor: pointer; }
+.inside, .face {
+  --smear: #e0a11bcc, #f0b93a55 13%, transparent 25%;
+  background:
+    radial-gradient(circle at 0 0, var(--smear)), radial-gradient(circle at 100% 0, var(--smear)),
+    radial-gradient(circle at 0 100%, var(--smear)), radial-gradient(circle at 100% 100%, var(--smear)), var(--ivory);
+}
+.inside { position: absolute; inset: 0; padding: 12%; display: grid; align-content: center; gap: 1.4rem; text-align: center; }
+.ask { font-size: clamp(1.35rem, 6vw, 1.8rem); color: var(--maroon); }
+.ask:focus { outline: none; }
+.choices { display: grid; gap: .7rem; }
+.choice { padding: .6rem 1rem; border-radius: 3px; color: #fff; font-weight: 600; text-decoration: none; background: var(--c); box-shadow: inset 0 0 0 3px var(--c), inset 0 0 0 4px #f0d9a5; }
+.choice--groom { --c: #315b43; }
+.choice--bride { --c: #a92e26; }
+.choice--both { --c: #fff8ec; color: var(--maroon); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.flap { position: absolute; inset-block: 0; width: 50%; overflow: hidden; backface-visibility: hidden; transition: transform 1.1s .55s var(--ease); }
+.flap--left { left: 0; transform-origin: left; box-shadow: inset -1px 0 #c49a5088; }
+.flap--right { right: 0; transform-origin: right; }
+.face { position: absolute; inset-block: 0; width: 200%; padding: 11% 8% 9%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.face::after, .inside::after { content: ''; position: absolute; inset: 10px; border: 1.5px solid var(--gold); outline: 1px solid #c49a5077; outline-offset: -5px; pointer-events: none; }
+.flap--right .face { right: 0; }
+.face .invocation { font-size: .95rem; }
+.shri { width: 36%; }
+.face .ganesha { width: 33%; margin-top: 2%; }
+.cover-kicker { color: var(--maroon); font-size: 1.05rem; margin-top: 2%; }
+.cover-names { margin-top: auto; display: grid; color: var(--maroon); font-size: clamp(1.7rem, 8.4vw, 2.35rem); }
+.opening .cover-names { line-height: 1.25; }
+[hidden] { display: none !important; }
+.cover-to { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: 1rem; line-height: 1.7; animation: appear .6s both; }
+.cover-to small { color: var(--red); font-size: .85em; margin-right: .2em; }
+.inside .shri { justify-self: center; margin: 0; }
+.inside-guest { color: var(--red); font-size: 1.1rem; line-height: 1.6; text-wrap: balance; }
+.ask small { display: block; font: 400 1rem/1.7 var(--body); color: var(--ink); }
+.tie { position: absolute; inset: 56% -7% auto; height: 10px; }
+.cord-h { position: absolute; top: 0; height: 10px; width: 50%; background: var(--mauli-h) 0 0 / 18px 10px; box-shadow: 0 3px 5px #0005; transition: transform .7s .3s ease-in, opacity .3s .75s; }
+.cord-h--left { left: 0; border-radius: 5px 0 0 5px; }
+.cord-h--right { right: 0; border-radius: 0 5px 5px 0; }
+.bow { position: absolute; left: 50%; top: 50%; width: 118px; translate: -50% -31%; filter: drop-shadow(0 3px 3px #0004); transition: transform .55s ease-in, opacity .25s .35s; }
+.untie, .skip { font: inherit; border: 0; cursor: pointer; background: none; color: #fff3da; min-height: 44px; }
+.untie { padding: .45rem 1.7rem; border-radius: 99px; background: #f0b93a; color: #4a121b; font-weight: 700; margin-top: 1.1rem; }
+.skip { font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
+.untied .bow { transform: translateY(70px) scale(.5) rotate(14deg); opacity: 0; }
+.untied .cord-h--left { transform: translateX(-120%); opacity: 0; }
+.untied .cord-h--right { transform: translateX(120%); opacity: 0; }
+.untied .flap--left { transform: rotateY(-128deg); }
+.untied .flap--right { transform: rotateY(128deg); }
+.untied .untie { visibility: hidden; }
+.untied .patrika { cursor: default; }
+/* The untied thread and the open flaps must not catch taps meant for the choices under them. */
+.untied :is(.tie, .flap) { pointer-events: none; }
+.leaving .opening { opacity: 0; pointer-events: none; }
+.petals { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 11; pointer-events: none; }
+
+.lang { position: fixed; top: .7rem; right: .7rem; z-index: 5; display: grid; place-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--gold); border-radius: 99px; background: var(--ivory); color: var(--maroon); font-size: .94rem; line-height: 1.4; text-decoration: none; }
+
+/* Shri Ganesha */
+.ganesha { display: block; overflow: visible; }
+.aura { transform-origin: 200px 150px; animation: turn 80s linear infinite; }
+.ear { transform-origin: 156px 140px; animation: ear 3.6s ease-in-out infinite alternate; }
+.ear--b { transform-origin: 244px 140px; animation-name: ear-b; }
+.nod { transform-origin: 200px 205px; animation: nod 6s ease-in-out infinite alternate; }
+.eyelid { animation: blink 5.5s linear infinite; }
+.blessing { transform-origin: 136px 232px; animation: bless 4.5s ease-in-out infinite alternate; }
+.grace { transform-origin: 106px 236px; animation: grace 4.5s calc(var(--i) * 2.25s) ease-out infinite; }
+.held-lotus { transform-origin: 354px 190px; animation: sway 4s ease-in-out infinite alternate; }
+/* Mooshak: a small hop now and then, and busy with his modak in between. */
+.mouse { transform-origin: 336px 424px; animation: hop 7s ease-in-out infinite; }
+.mouse-tail { transform-origin: 356px 422px; animation: wag 1.1s ease-in-out infinite alternate; }
+.mouse-head { transform-origin: 336px 396px; animation: nibble 7s ease-in-out infinite; }
+.mouse-ears { transform-origin: 326px 382px; animation: twitch 2.9s ease-in-out infinite; }
+.whiskers { transform-origin: 314px 391px; animation: twitch .7s ease-in-out infinite alternate; }
+.nibbled { transform-origin: 304px 418px; animation: nibbled 7s ease-in-out infinite; }
+@keyframes nod { 0%, 20% { transform: rotate(-1.6deg); } 60% { transform: rotate(1.2deg) translateY(2px); } 100% { transform: rotate(1.8deg); } }
+@keyframes blink { 0%, 90%, 97%, 100% { opacity: 0; } 92%, 95% { opacity: 1; } }
+@keyframes bless { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-4px); } }
+@keyframes grace { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: .8; } 80%, 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes hop { 0%, 78%, 90%, 100% { transform: none; } 80% { transform: scale(1.06, .9); } 85% { transform: translateY(-15px) scale(.96, 1.05); } }
+@keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+@keyframes nibble { 0%, 12%, 24%, 36%, 72%, 100% { transform: none; } 6%, 18%, 30% { transform: rotate(-7deg) translateY(2px); } 50%, 64% { transform: rotate(9deg); } }
+@keyframes twitch { 0%, 70%, 100% { transform: none; } 80% { transform: scaleY(.8) rotate(-3deg); } }
+@keyframes nibbled { 0% { transform: none; } 6% { transform: scale(.94); } 18% { transform: scale(.87); } 30%, 72% { transform: scale(.8); } 85%, 100% { transform: none; } }
+@keyframes ear { from { transform: rotate(1.5deg); } to { transform: rotate(-3deg); } }
+@keyframes ear-b { from { transform: rotate(-1.5deg); } to { transform: rotate(3deg); } }
+.idol { display: flex; justify-content: center; align-items: end; gap: .4rem; }
+.idol .ganesha { width: min(64vw, 38svh, 340px); }
+/* Glows are gradients, because a filter over moving artwork is redrawn every frame and slows phones down. */
+.idol { background: radial-gradient(closest-side, #f6c65266, transparent); }
+.lamp { width: clamp(38px, 11vw, 58px); background: radial-gradient(circle at 50% 35%, #ffb83d88, transparent 65%); }
+.mangal .invocation { margin-top: 1rem; font-size: 1.15rem; }
+.shloka { font-family: 'Tiro Devanagari Hindi', serif; line-height: 1.8; white-space: pre-line; color: var(--maroon); }
+.title { margin-top: 2.4rem; }
+
+/* Names */
+.hero { position: relative; text-align: center; padding-bottom: 9rem; }
+.toran { display: block; }
+.hero-body { padding: 1.6rem 1.4rem 0; width: min(100%, 720px); margin-inline: auto; position: relative; }
+.hero-body > * { position: relative; }
+.mandala { color: var(--gold); pointer-events: none; }
+.hero { overflow-x: clip; }
+.hero-body > .mandala { position: absolute; top: -2rem; left: 50%; width: min(150vw, 820px); margin-left: calc(min(150vw, 820px) / -2); opacity: .3; }
+.hero .names { color: var(--accent); font-size: clamp(4rem, 21vw, 8.5rem); margin-block: .1em .18em; line-height: 1; }
+:lang(hi) .hero .names { line-height: 1.28; }
+.names:focus { outline: none; }
+.names span { display: block; }
+.names span:last-child { color: var(--accent-2); }
+.names small { font-size: .26em; color: var(--ink); display: flex; justify-content: center; align-items: center; gap: .6rem; line-height: 1.5; }
+/* Two lengths of the thread reach in from either side and meet at the word between the names. */
+.name-thread { width: clamp(3rem, 16vw, 6rem); height: 5px; border-radius: 3px; background: repeating-linear-gradient(115deg, var(--red) 0 7px, #e9962b 7px 10px); transform-origin: 0 50%; animation: reach 5s ease-in-out infinite alternate; }
+.name-thread:last-child { transform-origin: 100% 50%; }
+/* Light passes over each name in turn. */
+.hero .names span { --name: var(--accent); padding-block: .12em; margin-block: -.12em; background: linear-gradient(100deg, var(--name) 42%, #f3c04b 49%, #fff0bd 51%, var(--name) 58%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 7s 3s ease-in-out infinite; }
+.hero .names span:last-child { --name: var(--accent-2); animation-delay: 3.7s; }
+.title > .sky { inset: -2rem -1.4rem -5rem; }
+.title > :not(.sky) { position: relative; }
+@keyframes reach { from { transform: scaleX(.55) rotate(-2deg); } to { transform: scaleX(1) rotate(2deg); } }
+@keyframes shine { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
+.dates { display: inline-grid; line-height: 1.4; font-size: 1.2rem; }
+/* Written out, because the build moves a "font" shorthand to the end, where it would undo the numerals. */
+:is(.dates, .when) strong { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-variant-numeric: lining-nums; }
+.dates strong { font-size: 2.7rem; line-height: 1.1; color: var(--maroon); }
+.week { display: flex; justify-content: center; gap: clamp(.1rem, 1.2vw, .6rem); margin: .9rem -1rem 0; padding: 0; list-style: none; }
+.week li { flex: 0 1 3.3rem; animation: lift-day 5.6s calc(var(--i) * .35s) ease-in-out infinite; }
+.week a { display: grid; place-content: center; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--gold); background: #fffdf8; color: var(--maroon); text-decoration: none; line-height: 1.15; }
+.week b { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-variant-numeric: lining-nums; }
+.week small { font-size: .72rem; color: var(--ink); }
+.week .week-vivah a { background: var(--red); border-color: #f0b93a; box-shadow: 0 0 0 3px #f0b93a66; color: #fff3da; }
+.week-vivah small { color: inherit; }
+.countdown { display: flex; justify-content: center; gap: .5rem; margin-top: 1.1rem; color: var(--red); font-weight: 600; }
+.countdown[hidden] { display: none; }
+.countdown p { width: 4.1rem; padding: .35rem 0 .4rem; border-radius: 8px; background: var(--maroon); color: #ffe9bd; line-height: 1.25; }
+.countdown span { display: block; overflow: hidden; font-size: 1.7rem; font-variant-numeric: tabular-nums lining-nums; }
+.countdown b { display: block; animation: tick .35s ease-out; }
+.countdown small { font-size: .8rem; font-weight: 400; }
+@keyframes tick { from { transform: translateY(-70%); opacity: 0; } }
+@keyframes lift-day { 0%, 18%, 100% { transform: none; } 8% { transform: translateY(-7px); } }
+.personal { margin: 2.2rem auto 0; max-width: 34rem; padding: 1.5rem 1.3rem; background: #fffdf8; border: 1px solid var(--gold); outline: 1px solid #c49a5066; outline-offset: -6px; box-shadow: 0 10px 24px -14px #30251f88; }
+.personal .display { color: var(--red); font-size: 1.55rem; }
+.personal p + p { margin-top: .35rem; text-wrap: pretty; }
+.closing-guest { color: var(--red); font-weight: 600; }
+.invite { margin: 1.8rem auto 0; max-width: 34rem; text-wrap: pretty; }
+.from { margin-top: .9rem; font-weight: 700; color: var(--accent); }
+.hero-cord { position: absolute; bottom: 0; height: 6.5rem; left: max(var(--rail), calc(50% - var(--page) / 2 + var(--rail))); translate: -50%; border-radius: 5px 5px 0 0; }
+
+/* Ceremonies: each band carries the light of its hour into the next */
+.ceremonies h2 { color: var(--maroon); font-size: clamp(2.1rem, 9vw, 3.4rem); height: 0; }
+.ceremonies h2 span { display: block; width: min(100%, var(--page)); margin-inline: auto; translate: 0 -5.6rem; padding: 0 1rem 0 calc(var(--rail) + 2.2rem); position: relative; }
+.light-saffron { --head: #641821; }
+.light-leaf { --ink: #fff8ec; --head: #ffe2a0; }
+.light-dusk { --ink: #fff3e4; --head: #ffcf8a; }
+.light-fire { --ink: #fff0dc; --head: #ffc15e; }
+.light-henna { --head: #4d5a1e; }
+.light-sangeet { --ink: #fff0f4; --head: #ffc7a6; }
+.light-royal { --ink: #eef3ff; --head: #f6d27a; }
+.band { position: relative; color: var(--ink); background: linear-gradient(var(--previous-light), var(--light) 9rem) var(--light); }
+.rail { position: absolute; inset: 0; }
+.rail .cord { position: absolute; inset-block: 0; left: var(--rail); translate: -50%; border-radius: 0; }
+.knot { position: absolute; left: var(--rail); top: 11.2rem; width: 26px; height: 22px; translate: -50%; border-radius: 11px; background: repeating-linear-gradient(12deg, #8e1d25 0 4px, #b5282b 4px 7px, #f0b93a 7px 8.5px); box-shadow: 0 2px 4px #0005; }
+/* A second ceremony on the same day is tied with a smaller knot. */
+.same-day .knot { scale: .72; }
+.cord--janeu + .knot { width: 34px; background: repeating-linear-gradient(8deg, #fff 0 4px, #d9b383 4px 5.5px); }
+.event { padding: 9.5rem 1.3rem 4rem calc(var(--rail) + 2.2rem); }
+.frame { display: grid; gap: 1.8rem; }
+.art { position: relative; width: min(60vw, 250px); }
+.art :is(.emblem, .ganesha) { display: block; width: 100%; position: relative; }
+/* A painted shadow: a filter would be worked out again for every frame of the artwork. */
+.art:not(.art--couple)::after { content: ''; position: absolute; z-index: 0; inset: auto 8% -2%; height: 12%; background: radial-gradient(closest-side, #30251f3d, transparent); }
+.art .mandala { position: absolute; inset: -14%; width: 128%; color: var(--head, var(--maroon)); opacity: .2; }
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky i { position: absolute; border-radius: 50%; }
+.stars { bottom: 45%; mask: linear-gradient(transparent 12%, #000 40%, transparent); }
+.stars i { width: 3px; height: 3px; background: #ffe9c2; }
+.bulbs { height: 8rem; top: 8.2rem; }
+.bulbs i { left: calc(var(--i) * 100% / 21); top: var(--sag); width: 9px; height: 11px; margin-left: -4px; background: #ffd36b; box-shadow: 0 0 12px 3px #ffb83d99; }
+.bulbs svg { position: absolute; inset: 0 0 auto; width: 100%; height: 46px; fill: none; stroke: #f6c65f66; overflow: visible; }
+.bulbs path { vector-effect: non-scaling-stroke; }
+.bulbs i:nth-child(3n) { background: #ff8f5a; box-shadow: 0 0 12px 3px #ff6a3d88; }
+.sparks { top: auto; height: 26rem; bottom: 9rem; z-index: 1; }
+.sparks i { left: calc(50% + var(--x)); bottom: 0; width: 4px; height: 4px; background: #ffc15e; box-shadow: 0 0 6px 1px #ff8a2b; opacity: 0; }
+.rays { position: absolute; left: 78%; top: 50%; width: 80rem; margin: -40rem; fill: #fff3c8; opacity: .2; mask: radial-gradient(circle, #000 12%, transparent 62%); }
+.falling i { top: 0; width: 13px; height: 9px; border-radius: 80% 0 80% 0 !important; background: linear-gradient(120deg, #f08a1d, #fbd05a); }
+.falling--henna i { background: linear-gradient(120deg, #5d7029, #93a353); }
+.falling--rose i { background: linear-gradient(120deg, #c9506b, #f2a3b0); }
+.fireflies i { width: 5px; height: 5px; background: #f7e58a; box-shadow: 0 0 10px 3px #e9d65a88; }
+/* On a phone the words fill the width, so the fireworks keep to the sky above them. */
+@media (max-width: 759px) { .bursts { bottom: auto; height: 13rem; } .bursts svg { width: 7rem; margin: -3.5rem; } }
+.bursts svg { position: absolute; width: 11rem; margin: -5.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 5 4; opacity: 0; }
+.when { display: flex; align-items: center; gap: .8rem; line-height: 1.4; }
+.when small { display: block; font-size: .86rem; opacity: .85; }
+/* What happens that day, strung like flowers on a thread. */
+.rites { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: .7rem; padding: 0; font-weight: 600; color: var(--head, var(--maroon)); }
+.rites li { position: relative; }
+.rites li + li::before { content: ''; position: absolute; left: -1rem; top: .72em; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #f6c65f 35%, #e07f1c 40%); }
+.band--vivah .rites { justify-content: center; }
+.when strong { font-size: 4.4rem; line-height: .9; color: var(--head, var(--maroon)); }
+.event h3 { font-size: clamp(2rem, 9vw, 3.2rem); color: var(--head, var(--maroon)); margin: .7rem 0 .4rem; }
+.about { max-width: 30rem; text-wrap: pretty; }
+.event dl { margin-top: 1rem; display: grid; gap: .3rem; }
+.event dl div { display: flex; gap: .7rem; }
+dd { margin: 0; font-weight: 600; }
+dd a { margin-left: .7rem; }
+.others { margin-top: .6rem; font-size: .95rem; }
+.others a { display: inline-block; margin-left: .5rem; padding: .05rem .8rem; border: 1px solid currentColor; border-radius: 99px; text-decoration: none; }
+.pending { display: inline-block; margin-top: .9rem; padding: .05rem .7rem; border: 1px dashed currentColor; border-radius: 4px; font-size: .88rem; }
+.after-fire { background: linear-gradient(var(--previous-light), #8f4a3a 6rem, var(--light) 14rem) var(--light); }
+.after-fire .event { padding-top: 15rem; }
+/* One thread now, in both colours, from under the mandap back to the edge. */
+.course--onward { top: 0; height: 13rem; }
+.course--onward .twist { stroke: #e9962b; stroke-dasharray: 9 9; }
+.course--onward .twist--dark { stroke: #8e1d25; stroke-dasharray: 2 16; stroke-dashoffset: -11; }
+.after-fire .rail .cord { top: 13rem; }
+.after-fire .rail::before { left: 50%; }
+.after-fire .knot { top: 16.7rem; }
+
+/* Vivah: two threads, one knot */
+.join { height: 25rem; }
+.join { z-index: 1; }
+.join svg, .course { position: absolute; overflow: visible; }
+.join .course { top: 0; height: 17rem; }
+.course--left, .course--onward { left: var(--rail); width: calc(50% - var(--rail)); }
+/* The other family's thread comes in from the edge of the screen. */
+.course--right { right: calc(50% - 50vw); width: 50vw; transform: scaleX(-1); }
+.strand, .twist { fill: none; vector-effect: non-scaling-stroke; stroke-width: 10px; }
+.strand { stroke: #b5282b; stroke-linecap: round; }
+.twist { stroke: #f0b93a; stroke-dasharray: 3.5 14.5; }
+.twist--dark { stroke: #821a22; stroke-dashoffset: -9; }
+.course--right .strand { stroke: #e9962b; }
+.course--right .twist { stroke: #8e1d25; }
+.course--right .twist--dark { stroke: #f6c65f; }
+.gathbandhan { width: 170px; left: 50%; top: 13.4rem; translate: -50%; }
+.band--vivah { background: radial-gradient(60rem 26rem at 50% calc(100% - 26rem), #b3431a77, transparent), linear-gradient(var(--previous-light), var(--light) 9rem) var(--light); }
+.band--vivah .event { padding: 0 .6rem 6rem; text-align: center; }
+.band--vivah .frame { justify-items: center; }
+.band--vivah .art--couple { width: min(100%, 560px); }
+.couple { display: block; width: 100%; }
+.band--vivah .when { justify-content: center; text-align: left; }
+.band--vivah h3 { font-size: clamp(3rem, 15vw, 6rem); margin-block: .5rem; }
+.band--vivah .about { margin-inline: auto; }
+:is(.light-dusk, .light-sangeet, .light-royal) .event { padding-top: 14.5rem; }
+:is(.light-dusk, .light-sangeet, .light-royal) .knot { top: 16.2rem; }
+
+/* Hung from above. The string is a garland of marigolds, painted as a repeating background. */
+.hangings { position: absolute; inset: 0 0 auto; height: 22rem; pointer-events: none; mask: linear-gradient(transparent, #000 4.5rem); overflow: hidden; }
+.hanging { position: absolute; top: -1rem; width: 4.2rem; margin-left: -2.1rem; padding-top: calc(var(--drop) + 1rem); transform-origin: 50% 0; animation: sway calc(3.4s + var(--i) * .23s) calc(var(--i) * -.9s) ease-in-out infinite alternate; }
+.hanging::before { content: ''; position: absolute; left: 50%; top: 0; height: calc(var(--drop) + 1rem); width: 10px; margin-left: -5px; background: radial-gradient(circle, #f6c65f 2px, #e07f1c 2.500px 4.500px, transparent 5px) 50% 100% / 10px 10px repeat-y; }
+.hanging svg { display: block; width: 100%; overflow: visible; }
+.hanging--above { width: 2.9rem; margin-left: -1.45rem; }
+.hanging--side { display: none; }
+@media (min-width: 1200px) { .hanging--side { display: block; } .hanging--above { display: none; } }
+
+/* Backdrops */
+.scenery { position: absolute; inset: auto 0 0; pointer-events: none; overflow: hidden; }
+/* Its foot melts into the ground, so the next ceremony does not begin with a line. */
+.town { height: 240px; mask: linear-gradient(#000 72%, transparent); }
+.town svg { position: absolute; bottom: 0; left: -4%; width: 108%; height: 240px; }
+.town--morning { color: #c98a4b; opacity: .3; }
+.town--dusk { color: #1c0f2b; opacity: .85; }
+.town--dawn { color: #b5653f; opacity: .42; bottom: 5rem; }
+.town .far { opacity: .5; }
+.town path { fill: currentColor; }
+.light-morning .event, .light-dawn .event { padding-bottom: 15rem; }
+.light-dusk .event { padding-bottom: 21rem; }
+.parade { height: 13rem; }
+.parade svg { position: absolute; bottom: .4rem; left: 0; width: 60rem; height: auto; animation: march 34s -13s linear infinite; }
+.river { height: 5.2rem; background: linear-gradient(#e79a6b, #b5653f); }
+.river::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 9px, #ffe6c455 9px 10.5px); animation: ripple 3s ease-in-out infinite alternate; }
+.diya { position: absolute; width: 38px; top: 18%; animation: float 5s calc(var(--i) * -1.3s) ease-in-out infinite alternate; filter: drop-shadow(0 0 10px #ffd36b); }
+.diya:nth-child(odd) { top: 46%; }
+.birds { position: absolute; top: 9rem; left: 0; width: 130px; animation: fly 26s linear infinite; }
+.wing { animation: flap .5s calc(var(--i) * -.17s) ease-in-out infinite alternate; }
+.step { animation: step .42s calc(var(--i) * -.13s) ease-in-out infinite alternate; }
+.leg { transform-box: fill-box; transform-origin: top center; animation: stride .42s ease-in-out infinite alternate; }
+.leg--b { animation-direction: alternate-reverse; }
+.arms { transform-origin: 0 -78px; animation: sway .6s ease-in-out infinite alternate; }
+.beat { transform-box: fill-box; transform-origin: top left; animation: beat .21s ease-in-out infinite alternate; }
+.glow { animation: twinkle .9s ease-in-out infinite alternate; }
+.breathe { transform-origin: 240px 300px; animation: breathe 3.2s ease-in-out infinite alternate; }
+@keyframes march { from { transform: translateX(-62rem); } to { transform: translateX(100vw); } }
+@keyframes ripple { to { transform: translateY(5px); } }
+@keyframes float { from { transform: translate(-14px, 0) rotate(-3deg); } to { transform: translate(14px, 4px) rotate(3deg); } }
+@keyframes fly { from { transform: translate(-140px, 40px); } to { transform: translate(100vw, -50px); } }
+@keyframes flap { to { transform: scaleY(-.35); } }
+@keyframes step { to { transform: translateY(-4px); } }
+@keyframes stride { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes beat { to { transform: rotate(-24deg); } }
+@keyframes breathe { to { transform: scaleY(1.012); } }
+
+/* Film controls */
+.player { position: fixed; inset: auto 0 0; z-index: 6; padding: 0 .6rem max(.3rem, env(safe-area-inset-bottom)); background: #2b1214; color: #fff3da; }
+.keys { display: flex; align-items: center; width: min(100%, 720px); margin-inline: auto; }
+.scene { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .95rem; line-height: 1.7; }
+.keys button { flex: none; display: grid; place-items: center; width: 44px; height: 46px; padding: 0; border: 0; background: none; color: inherit; font: 700 1rem 'Alegreya Sans', sans-serif; cursor: pointer; }
+.keys svg { width: 23px; fill: currentColor; }
+.keys #play { background: #f0b93a; color: #4a121b; border-radius: 50%; width: 44px; height: 44px; margin: .3rem .15rem; }
+.player:not(.playing) .i-pause, .playing .i-play, [aria-pressed='false'] > svg > .i-on, [aria-pressed='true'] > svg > .i-off { display: none; }
+.keys [aria-pressed='true'] { color: #f0b93a; }
+#seek { display: block; appearance: none; width: calc(100% + 1.2rem); height: 32px; margin: -14px -.6rem -13px; background: linear-gradient(90deg, #f0b93a var(--played, 0%), #8a5a50 0) center / 100% 4px no-repeat; cursor: pointer; }
+#seek::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #f0b93a; border: 3px solid #8e1d25; }
+#seek::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #f0b93a; border: 3px solid #8e1d25; }
+/* Every button keeps the size of a fingertip; on the smallest phones the scene's name gives way instead. */
+@media (max-width: 380px) { .scene { font-size: .85rem; } }
+@media (max-width: 359px) { .scene { display: none; } .keys { justify-content: space-between; } }
+
+/* Living artwork. Paused until its ceremony is on screen. */
+.flame { transform-origin: 120px 150px; animation: flicker 2.6s ease-in-out infinite alternate; }
+.mandala { animation: turn 90s linear infinite; }
+.sway { animation: sway 3.4s ease-in-out infinite alternate; }
+.swing { animation: sway 2.2s ease-in-out infinite alternate; }
+.bob { animation: bob 1.1s ease-in-out infinite alternate; }
+.carry { transform-origin: 120px 50px; animation: carry 2.4s ease-in-out infinite alternate; }
+.sprout { stroke-dasharray: 1; animation: grow 1.4s calc(var(--i) * .16s + .3s) var(--ease) both; }
+.janeu > * { stroke-dasharray: 640; animation: wind 3s var(--ease) both; }
+.stars i { animation: twinkle 3s ease-in-out infinite alternate; }
+.bulbs i { animation: twinkle 1.3s calc(var(--i) * -.23s) ease-in-out infinite alternate; }
+.sparks i { animation: rise 3.4s linear infinite; }
+.rays { animation: turn 120s linear infinite; }
+.falling i { animation: petal-fall 10s linear infinite; }
+.fireflies i { animation: wander 6.4s ease-in-out infinite; }
+.bursts svg { animation: burst 5.5s calc(var(--i) * -1.1s) ease-out infinite; }
+/* Moving parts of the ceremony artwork */
+:is(.drop, .grain, .sparkle, .note-up, .footprint, .butterfly, .steam) { transform-box: fill-box; transform-origin: center; }
+.steam { animation: steam 4.2s calc(var(--i) * -.9s) ease-in-out infinite; }
+.grain { animation: grain 2.6s calc(var(--i) * -.67s) ease-in infinite; }
+.drop { animation: drop-up 2.4s calc(var(--i) * -.61s) ease-out infinite; }
+.paste { animation: stir 3.6s ease-in-out infinite alternate; }
+.flutter { animation: flutter 7s calc(var(--i) * -3s) ease-in-out infinite alternate; }
+.butterfly { animation: wings .32s ease-in-out infinite alternate; }
+.curtain { animation: curtain 2.4s ease-in-out infinite alternate; }
+.henna > * { stroke-dasharray: 1; animation: henna 9s ease-in-out infinite; }
+.henna > :nth-child(n + 11) { animation-delay: .8s; }
+.cone { animation: cone 9s ease-in-out infinite; }
+.twirl { animation: twirl 1.5s ease-in-out infinite alternate; }
+.arms-up { animation: sway 1.5s ease-in-out infinite alternate; }
+.note-up { animation: note-up 3.6s calc(var(--i) * -.9s) ease-in-out infinite; }
+.ring-left { animation: ring 3s ease-in-out infinite alternate; }
+.ring-right { animation: ring 3s ease-in-out infinite alternate-reverse; }
+.sparkle { animation: sparkle 2.4s calc(var(--i) * -.6s) ease-in-out infinite; }
+.writing > * { stroke-dasharray: 1; animation: writing 8s calc(var(--i) * .5s) linear infinite; }
+.quill { animation: quill .5s ease-in-out infinite alternate; }
+.lift-a { animation: lift-gift 2.2s ease-in-out infinite alternate; }
+.lift-b { animation: lift-gift 2.2s -1.1s ease-in-out infinite alternate; }
+.halo { animation: turn 40s linear infinite; }
+.page-turn { animation: page-turn 6s ease-in-out infinite; }
+.tip { animation: tip 5s ease-in-out infinite; }
+.footprint { animation: footprint 5s calc(var(--i) * .35s) ease-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 45% { opacity: .75; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.5); } }
+@keyframes grain { 0% { opacity: 0; transform: translateY(-34px); } 20%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(84px) rotate(160deg); } }
+@keyframes drop-up { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 45% { transform: translate(calc(var(--drift) * .6), -44px); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--drift), 4px) scale(.6); } }
+@keyframes stir { from { transform: scaleX(.94) skewX(-5deg); } to { transform: scaleX(1.04) skewX(6deg); } }
+@keyframes flutter { from { transform: translate(-12px, 10px) rotate(-14deg); } 50% { transform: translate(16px, -16px) rotate(10deg); } to { transform: translate(34px, 8px) rotate(-4deg); } }
+@keyframes wings { to { transform: scaleX(.45); } }
+@keyframes curtain { from { transform: scaleX(1.05); } to { transform: scaleX(.82) skewY(2deg); } }
+@keyframes henna { 0% { stroke-dashoffset: 1; } 55%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes cone { 0% { transform: none; } 14% { transform: translate(-22px, -10px) rotate(8deg); } 28% { transform: translate(6px, -44px) rotate(-6deg); } 42% { transform: translate(34px, -60px) rotate(4deg); } 55% { transform: translate(8px, 14px) rotate(-4deg); } 64%, 100% { transform: translate(42px, 26px); } }
+@keyframes twirl { from { transform: skewX(-7deg) scaleX(.94); } to { transform: skewX(7deg) scaleX(1.06); } }
+@keyframes note-up { 0% { opacity: 0; transform: translateY(18px) rotate(-10deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) rotate(14deg); } }
+@keyframes ring { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes writing { 0% { stroke-dashoffset: 1; } 14%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes quill { from { transform: translate(-3px, 0); } to { transform: translate(4px, -3px) rotate(2deg); } }
+@keyframes lift-gift { to { transform: translateY(-5px); } }
+@keyframes page-turn { 0%, 30% { transform: scaleX(1); opacity: 1; } 70% { transform: scaleX(-1); opacity: 1; } 85%, 100% { transform: scaleX(-1); opacity: 0; } }
+@keyframes tip { 0%, 25% { transform: none; } 45%, 80% { transform: rotate(38deg); } 100% { transform: none; } }
+@keyframes footprint { 0%, 30% { opacity: 0; transform: scale(.4); } 42%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes petal-fall { 0% { opacity: 0; transform: translateY(-2rem); } 12%, 80% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--drift), 44rem) rotate(540deg); } }
+@keyframes wander { 0%, 100% { opacity: 0; transform: none; } 30% { opacity: 1; } 55% { opacity: .25; } 75% { opacity: 1; } 85% { transform: translate(var(--drift), -3rem); } }
+@keyframes burst { 0%, 45% { opacity: 0; transform: scale(.08); } 52% { opacity: 1; } 78% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12) translateY(8%); } }
+:is(.hero, .mangal, .title, .band):not(.awake) * { animation-play-state: paused; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes bob { to { transform: translateY(-7px) rotate(1.2deg); } }
+@keyframes carry { from { transform: rotate(-2.2deg) translateY(0); } to { transform: rotate(2.2deg) translateY(-5px); } }
+@keyframes grow { from { stroke-dashoffset: 1; } }
+@keyframes wind { from { stroke-dashoffset: 640; } to { stroke-dashoffset: 0; } }
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes rise { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--drift), -22rem) scale(.4); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes flicker {
+  35% { transform: scale(.97, 1.05) skewX(1.5deg); }
+  70% { transform: scale(1.03, .97) skewX(-1.5deg); }
+  100% { transform: scale(.99, 1.03); }
+}
+
+.closing { text-align: center; padding: 0 0 11rem; background: linear-gradient(#b5653f, #f6dcc0 3rem, var(--ivory) 10rem); }
+/* The thread from the last ceremony leaves the edge and is tied off in the middle. */
+.closing .join { height: 17.5rem; }
+.closing .join .course { height: 10rem; }
+.closing .gathbandhan { width: 120px; top: 7.6rem; }
+.closing > p { padding-inline: 1.4rem; }
+
+/* The families */
+.family { padding: 0 1.2rem 4rem; width: min(100%, var(--page)); margin-inline: auto; text-align: center; }
+.family h2 { color: var(--maroon); font-size: clamp(2rem, 8vw, 3rem); margin: .6rem 0 1rem; }
+.family h3 { color: var(--red); font-size: 1.35rem; }
+.couple-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
+.person { padding: 1.4rem 1rem 1.2rem; background: #fffdf8; border: 1px solid var(--gold); outline: 1px solid #c49a5066; outline-offset: -6px; border-radius: 9rem 9rem 6px 6px; }
+.person-name { color: var(--maroon); }
+.family .person-name { font-size: 2.3rem; }
+.person-name small { font-size: .55em; }
+.lineage span { color: var(--red); font-weight: 600; margin-right: .3rem; }
+.blank { display: inline-block; width: 9rem; max-width: 60%; height: 1em; border-bottom: 2px dotted var(--gold); }
+.family .kin .blank { display: block; margin: 0 auto; }
+.family-people { margin-top: 2.4rem; }
+.kin-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.6rem; }
+.children { margin: 2.2rem auto 0; max-width: 36rem; padding: 1.1rem 1.4rem; border-radius: 1.4rem; background: #fdebc8; text-wrap: balance; }
+.children-names { color: var(--red); font-weight: 600; }
+.note { margin-top: 1.2rem; }
+.closing > .display { color: var(--maroon); font-size: clamp(1.8rem, 8vw, 2.8rem); }
+.downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; padding: 1.6rem 1.4rem 0; }
+.downloads > * { display: inline-grid; place-items: center; min-height: 48px; padding: .3rem 1.4rem; border: 1px solid var(--maroon); border-radius: 4px; background: var(--maroon); color: #fff8ec; font: inherit; text-decoration: none; cursor: pointer; }
+.downloads > :not(:first-child) { background: none; color: var(--maroon); }
+[aria-busy='true'] { opacity: .7; cursor: progress !important; }
+.draft { position: fixed; left: .7rem; top: 1rem; z-index: 4; padding: .1rem .8rem; border-radius: 4px; background: #30251f; color: #fff8ec; font-size: .85rem; }
+
+/* Wide screens, and phones held sideways: the words beside the artwork. */
+@media (min-width: 760px), (min-width: 560px) and (orientation: landscape) {
+  /* Shri Ganesha has the first screen to himself: its height less the garland and the controls. */
+  .mangal { min-height: calc(100svh - 12rem); display: grid; align-content: center; }
+  .idol .ganesha { width: min(50svh, 440px); }
+  :root { --rail: 3.75rem; }
+  .event { padding-left: 8.1rem; }
+  .frame { grid-template-columns: 1fr 18.75rem; align-items: center; gap: 3rem; }
+  .art { width: 18.75rem; }
+  .ceremonies h2 span { padding-left: 8.1rem; }
+  .band--vivah .frame { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* Large monitors: everything grows, so the page does not look lost in the middle. Sizes are in rem. */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  html { font-size: 130%; }
+  .band--vivah .art--couple { width: min(100%, 46rem); }
+}
+
+/* Laptops and phones held sideways: too short to show the Vivah words above the couple. */
+@media (min-width: 760px) and (max-height: 900px), (min-width: 560px) and (max-height: 520px) and (orientation: landscape) {
+  .band--vivah .frame { grid-template-columns: 2fr 3fr; }
+  .band--vivah h3 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); }
+  .band--vivah .join { height: 29rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .closed .opening { grid-template-columns: auto auto; column-gap: 2rem; }
+  .patrika { grid-row: 1 / 3; width: min(62vw, 128svh); aspect-ratio: 3 / 2; }
+  .untie { align-self: end; margin: 0; }
+  .skip { align-self: start; }
+  .patrika .shri { display: none; }
+  .face .ganesha { width: 15%; margin-top: 0; }
+  .idol .ganesha { width: 150px; }
+  .face { padding: 6% 8% 7%; }
+  .cover-names { display: flex; gap: 1.2rem; font-size: 2.1rem; }
+  .inside { padding: 7%; gap: .8rem; }
+  .choices { grid-template-columns: repeat(3, 1fr); }
+  .choice { display: grid; place-items: center; padding: .5rem; line-height: 1.5; }
+  .hero-body { padding-top: .4rem; }
+  .hero .names { display: flex; justify-content: center; align-items: baseline; gap: 1.2rem; font-size: 5.2rem; }
+  .art { width: 200px; justify-self: center; }
+  .event h3 { font-size: 2.2rem; margin-top: .4rem; }
+  .when strong { font-size: 3.2rem; }
+  .pending { margin-top: .4rem; }
+  .band--vivah .art--couple { width: min(100%, 92svh); }
+  .band--vivah .join { height: 19rem; }
+  .band--vivah .join .course { height: 9rem; }
+  .band--vivah .gathbandhan { width: 120px; top: 6.6rem; }
+}
+
+/* Scroll motion, where the browser supports it. Without it, everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Moving between sides and languages: the two names glide to their new places. Switched on in Invitation.astro. */
+  .names span:first-child { view-transition-name: name-groom; }
+  .names span:last-child { view-transition-name: name-bride; }
+  [data-view='bride'] .names span:first-child { view-transition-name: name-bride; }
+  [data-view='bride'] .names span:last-child { view-transition-name: name-groom; }
+  ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+  /* Arrival, played once when the patrika has opened. */
+  :root:is(:not(.closed), .leaving):not(.settled) {
+    .toran { animation: drop 1.3s .1s var(--ease) both; }
+    .idol { animation: rise-in 1.2s .3s var(--ease) both; }
+    .shloka { animation: rise-in .9s 1.3s var(--ease) both; }
+    .hero .names span { animation: write 1.5s .15s var(--ease) both, shine 7s 3s ease-in-out infinite; }
+    .hero .names span:last-child { animation-delay: .6s, 3.7s; }
+    .hero .invocation { animation: rise-in .9s 1.3s var(--ease) both; }
+    .names small, .dates, .week, .countdown { animation: rise-in .9s .5s var(--ease) both; }
+    .dates { animation-delay: .8s; }
+    .week { animation-delay: 1s; }
+    .countdown { animation-delay: 1.2s; }
+    .personal, .invite, .from { animation: rise-in 1s 2.2s var(--ease) both; }
+  }
+  @keyframes drop { 0% { transform: translateY(-105%); } 55% { transform: translateY(6%); } 100% { transform: none; } }
+  @keyframes write { from { clip-path: inset(-10% 100% -10% -5%); opacity: .2; } to { clip-path: inset(-10% -5% -10% -5%); opacity: 1; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } }
+
+  /* A band of light crosses the Vivah title. */
+  .band--vivah h3 { margin-block: .3rem 0; padding-block: .08em; background: linear-gradient(100deg, #ffc15e 42%, #fff6dc 50%, #ffc15e 58%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: gleam 5s ease-in-out infinite; }
+  @keyframes gleam { 0%, 35% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+
+  @supports (animation-timeline: view()) {
+    /* Every length of thread is uncovered down to the same line, 22% above the foot of the screen. That keeps
+       it one unbroken thread however tall each section is. Its knots are inside, so none waits without a thread. */
+    .hero-cord, .rail, .join { animation: draw linear both; animation-timeline: view(block 0% 22%); animation-range: entry-crossing 0% entry-crossing 100%; }
+    .words > :not(.band--vivah h3) { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 220%; }
+    .far { animation: pan-far linear both; animation-timeline: view(); }
+    .near { animation: pan-near linear both; animation-timeline: view(); }
+    .art, .person, .kin, .children { animation: arrive linear both; animation-timeline: view(); animation-range: entry 5% entry 90%; }
+    /* These follow the scroll, so they must never be paused with the rest of a sleeping section. */
+    .hero-cord, .rail, .join, .words > *, .far, .near, .art, .person, .kin, .children { animation-play-state: running !important; }
+  }
+  @keyframes pan-far { from { transform: translate(-1.5%, 12%); } to { transform: translateX(1.5%); } }
+  @keyframes pan-near { from { transform: translate(3%, 30%); } to { transform: translateX(-3%); } }
+  @keyframes lift { from { opacity: 0; transform: translateY(34px); } }
+  @keyframes draw {
+    from { clip-path: inset(0 -100vw 100%); }
+    to { clip-path: inset(0 -100vw 0); }
+  }
+  @keyframes arrive { from { opacity: 0; transform: translateY(40px) scale(.94); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* Link maker, for the families */
+.maker main { width: min(100%, 560px); margin-inline: auto; padding: 2rem 1.2rem 4rem; }
+.maker .ganesha { width: 130px; margin: 0 auto 1rem; }
+.maker h1 { color: var(--maroon); font-size: 2.1rem; }
+.maker [lang='en'] { opacity: .8; font-size: .92em; }
+.maker form { display: grid; gap: 1.2rem; margin: 1.6rem 0; }
+.maker fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.maker legend { font-weight: 600; }
+.maker label { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; }
+.maker .field { display: grid; gap: .2rem; font-weight: 600; }
+.maker input:is([type='radio'], [type='checkbox']) { width: 20px; height: 20px; accent-color: var(--maroon); }
+.maker select, .maker input:not([type]) , .maker input[name='name'] { font: inherit; font-weight: 400; width: 100%; min-height: 48px; padding: .4rem .7rem; border: 1px solid #8f6a2b; border-radius: 4px; background: #fff; color: inherit; }
+.result { padding: 1.4rem 1.2rem; background: #fffdf8; border: 1px solid var(--gold); }
+.result .display { color: var(--red); font-size: 1.5rem; }
+.result p:empty { display: none; }
+.result h2 { margin-top: 1.6rem; font-size: 1.15rem; color: var(--maroon); }
+.result h2 + .actions { margin: .7rem 0; }
+.hint { font-size: .92rem; }
+.result output { display: block; margin: 1rem 0; padding: .6rem .7rem; background: #f6ead2; overflow-wrap: anywhere; font: 1rem/1.5 ui-monospace, monospace; user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.actions > * { font: inherit; display: inline-grid; place-items: center; min-height: 48px; padding: 0 1.1rem; border-radius: 4px; border: 1px solid var(--green); background: none; color: var(--green); text-decoration: none; cursor: pointer; }
+.actions > :first-child { background: var(--green); color: #fff; }
+
+.kin p { text-wrap: balance; }
+.lineage em { font-style: normal; }
+
+/* Short phones held upright: the artwork and headings follow the height, so each scene fits between the top and the controls. */
+@media (max-width: 759px) and (max-height: 700px) and (orientation: portrait) {
+  .art { width: min(56vw, 250px, 29svh); }
+  .event h3 { font-size: clamp(1.9rem, 6.2svh, 2.4rem); }
+  .frame { gap: .9rem; }
+  .band--vivah .art--couple { width: min(100%, 60svh); }
+}
+/* Phones held sideways */
+@media (max-height: 520px) and (orientation: landscape) {
+  .art { width: min(18.75rem, 52svh); }
+  .hero .names { font-size: 4.2rem; margin-block: 0; }
+  .dates { display: inline-flex; align-items: baseline; gap: .7rem; }
+  .dates strong { font-size: 2.2rem; }
+  .week { margin-top: .4rem; }
+  .countdown { margin-top: .6rem; }
+  .countdown p { padding: .15rem 0 .2rem; }
+  .countdown span { font-size: 1.3rem; }
+  .family h2 { margin: .2rem 0 .6rem; }
+  .family .shloka { display: none; }
+  .person { padding: .8rem 1rem .7rem; }
+  .family .person-name { font-size: 1.9rem; }
+  .family-people { margin-top: 1.4rem; }
+  .kin-groups { gap: 1rem; }
+}

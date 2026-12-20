@@ -1,0 +1,393 @@
+# One entry per ceremony. Guests see them by date, and in the order of this file within a day.
+# A ceremony with "date: null" is not shown anywhere. The second half of the file holds more ceremonies,
+# ready to use: give one a date and it appears on the website, in the PDF and on the patrika.
+# Several ceremonies may share a day, such as Mehndi and Sangeet; each then names the others.
+#   status     draft | confirmed
+#   start/end  24-hour time such as 19:30, or null until known
+#   endDate    only if it ends on a later day
+#   part       morning | noon | evening | night, for when the exact time is not known yet
+#   tithi      the day in the Hindu calendar, or null
+#   sides      which family's page shows it
+#   rites      what takes place, in order; shown on the site, in the PDF and on the patrika
+#   groom/bride  optional title, text or rites for that side only
+#   light, thread, emblem  the artwork; safe to leave alone
+
+# The tithis are those at sunrise, worked out by calculation; the panditji should check them.
+# The rites follow common UP custom. Remove or reword any that your families do not do.
+
+- id: tilak
+  status: draft
+  date: 2027-02-22
+  tithi: { hi: फाल्गुन कृष्ण द्वितीया, en: "Phalgun Krishna 2" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: morning
+  thread: mauli
+  emblem: tilak
+  title: { hi: तिलक, en: Tilak }
+  text:
+    hi: वधू पक्ष वर का तिलक कर मंगल संबंध का शुभारंभ करता है।
+    en: The bride's family honours the groom with the tilak, and the celebrations begin.
+  rites: [{ hi: गणेश पूजन, en: Ganesh Pujan }, { hi: तिलकोत्सव, en: Tilakotsav }]
+  groom:
+    text:
+      hi: मिश्रा परिवार का हमारे आँगन में स्वागत है। चि. वैभव के तिलक में आप भी आशीर्वाद देने पधारें।
+      en: We welcome the Mishra family to our home. Join us in blessing Vaibhav at his tilak.
+  bride:
+    text:
+      hi: हमारा परिवार चि. वैभव का तिलक चढ़ाने जाएगा। इस शुभारंभ में आपका साथ चाहिए।
+      en: Our family goes to offer the tilak to Vaibhav. We would love to have you with us.
+
+- id: mangar-mati
+  status: draft
+  date: 2027-02-23
+  tithi: { hi: फाल्गुन कृष्ण तृतीया, en: "Phalgun Krishna 3" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: earth
+  thread: mauli
+  emblem: mati
+  title: { hi: मांगर माटी, en: Manger Mati }
+  text:
+    hi: मंगल गीतों के बीच घर की स्त्रियाँ शुभ माटी लाती हैं।
+    en: With songs and music, the women of the house bring home the auspicious earth.
+  rites: [{ hi: माटी पूजन, en: Mati Pujan }, { hi: मंगल गीत, en: Mangal Geet }]
+
+- id: haldi
+  status: draft
+  date: 2027-02-24
+  tithi: { hi: फाल्गुन कृष्ण चतुर्थी, en: "Phalgun Krishna 4" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: turmeric
+  thread: mauli
+  emblem: haldi
+  title: { hi: हल्दी, en: Haldi }
+  text:
+    hi: हल्दी, हँसी और अपनों का स्नेह।
+    en: Turmeric, laughter and the affection of family.
+  rites: [{ hi: तेल पूजन, en: Tel Pujan }, { hi: हरिद्रालेपन, en: Haldi }]
+  groom:
+    text:
+      hi: चि. वैभव को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
+      en: Come and put haldi on Vaibhav. Yellow clothes are very welcome.
+  bride:
+    text:
+      hi: आयु. प्रिया को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
+      en: Come and put haldi on Priya. Yellow clothes are very welcome.
+
+- id: upanayan
+  status: draft
+  date: 2027-02-25
+  tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom]
+  light: saffron
+  thread: janeu
+  emblem: upanayan
+  title: { hi: उपनयन संस्कार, en: Upanayan Sanskar }
+  text:
+    hi: चि. वैभव का यज्ञोपवीत (जनेऊ) संस्कार। आपका आशीर्वाद प्रार्थनीय है।
+    en: Vaibhav receives the sacred thread, the janeu. We ask for your blessings.
+  rites: [{ hi: यज्ञोपवीत धारण, en: Yagyopavit }, { hi: भिक्षाटन, en: Bhikshatan }]
+
+- id: mehndi
+  status: draft             # added on the bride's free day; the date is a suggestion
+  date: 2027-02-25
+  tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
+  part: noon
+  start: null
+  end: null
+  venue: null
+  sides: [bride]
+  light: henna
+  thread: mauli
+  emblem: mehndi
+  title: { hi: मेहंदी, en: Mehndi }
+  text:
+    hi: आयु. प्रिया के हाथों में मेहंदी रचेगी। गीत, गपशप और ढेर सारी हँसी के बीच आप भी हाथ सजाइए।
+    en: Henna for Priya, and for you too, with songs, stories and a lot of laughter.
+  rites: [{ hi: मेहंदी रस्म, en: Mehndi }, { hi: मंगल गीत, en: Mangal Geet }]
+
+- id: sangeet
+  status: draft             # same day as the Mehndi; also a suggestion
+  date: 2027-02-25
+  tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
+  part: evening
+  start: null
+  end: null
+  venue: null
+  sides: [bride]
+  light: sangeet
+  thread: mauli
+  emblem: sangeet
+  title: { hi: संगीत, en: Sangeet }
+  text:
+    hi: ढोलक की थाप पर नाच-गाना और सुरों से सजी शाम। अपना एक गीत तैयार रखिए।
+    en: An evening of dholak, dance and song. Keep one song of your own ready.
+  rites: [{ hi: ढोलक गीत, en: Dholak Geet }, { hi: नृत्य, en: Dance }]
+
+- id: mandap
+  status: draft             # added to follow UP tradition; was a rest day
+  date: 2027-02-26
+  tithi: { hi: फाल्गुन कृष्ण षष्ठी, en: "Phalgun Krishna 6" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: leaf
+  thread: mauli
+  emblem: mandap
+  title: { hi: मंडप एवं मातृ पूजन, en: Mandap and Matri Pujan }
+  text:
+    hi: मंडप सजता है और मातृ शक्ति तथा पूर्वजों का आशीर्वाद लिया जाता है।
+    en: The mandap is raised, and the blessings of the mothers and ancestors are sought.
+  rites: [{ hi: मंडपाच्छादन, en: Mandapachchhadan }, { hi: मातृका पूजन, en: Matrika Pujan }, { hi: मायन, en: Mayan }]
+
+- id: baraat
+  status: draft
+  date: 2027-02-27
+  tithi: { hi: फाल्गुन कृष्ण सप्तमी, en: "Phalgun Krishna 7" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: dusk
+  thread: mauli
+  emblem: baraat
+  title: { hi: बारात, en: Baraat }
+  text:
+    hi: ढोल-बाजे के साथ बारात चलती है और वधू पक्ष द्वार पर स्वागत करता है।
+    en: The baraat sets out to the sound of drums, and the bride's family welcomes it at the door.
+  rites: [{ hi: परछन, en: Parchhan }, { hi: बारात, en: Baraat }, { hi: द्वारचार, en: Dwarchar }]
+  groom:
+    title: { hi: बारात प्रस्थान, en: Baraat Prasthan }
+    text:
+      hi: ढोल-बाजे तैयार हैं। वर के संग बारात में चलिए।
+      en: The drums are ready. Come, walk with the groom.
+    rites: [{ hi: परछन, en: Parchhan }, { hi: बारात प्रस्थान, en: Baraat sets out }]
+  bride:
+    title: { hi: बारात स्वागत एवं द्वारपूजा, en: Baraat Swagat and Dwar Puja }
+    text:
+      hi: द्वार पर बारात का स्वागत करने हमारे साथ खड़े रहिए।
+      en: Stand with us at the door as we welcome the baraat.
+    rites: [{ hi: बारात स्वागत, en: Baraat Swagat }, { hi: द्वारचार, en: Dwarchar }, { hi: प्रीतिभोज, en: Preetibhoj }]
+
+- id: vivah
+  status: draft             # added; the night of the 27th is an assumption
+  date: 2027-02-27
+  endDate: 2027-02-28
+  tithi: { hi: फाल्गुन कृष्ण सप्तमी, en: "Phalgun Krishna 7" }
+  part: night
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: fire
+  thread: gathbandhan
+  emblem: havan
+  title: { hi: शुभ विवाह, en: Shubh Vivah }
+  text:
+    hi: अग्नि को साक्षी मानकर दो जीवन एक सूत्र में बँधेंगे।
+    en: With the sacred fire as witness, two lives are tied by one thread.
+  rites: [{ hi: जयमाल, en: Jaimal }, { hi: पाणिग्रहण, en: Panigrahan }, { hi: सप्तपदी, en: Saptapadi }, { hi: सिंदूरदान, en: Sindoordan }]
+
+- id: bidai
+  status: draft
+  date: 2027-02-28
+  tithi: { hi: फाल्गुन कृष्ण अष्टमी, en: "Phalgun Krishna 8" }
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: dawn
+  thread: mauli
+  emblem: doli
+  title: { hi: विदाई, en: Bidai }
+  text:
+    hi: आशीर्वाद और शुभकामनाओं के साथ नए जीवन की ओर।
+    en: With blessings and good wishes, towards a new life.
+  rites: [{ hi: आशीर्वाद, en: Ashirwad }, { hi: विदाई, en: Bidai }]
+  groom:
+    text:
+      hi: आयु. प्रिया को स्नेह और सम्मान के साथ अपने घर लाने की बेला।
+      en: The hour to bring Priya home with love and honour.
+    rites: [{ hi: विदाई, en: Bidai }, { hi: वधू प्रवेश, en: Vadhu Pravesh }]
+  bride:
+    text:
+      hi: आँगन की लाड़ली को आशीर्वाद देने की बेला।
+      en: The hour to bless the beloved daughter of our home.
+
+# ---------------------------------------------------------------------------------------------------
+# More ceremonies, not shown until they have a date. A date outside 22-28 February also needs the dates
+# in wedding.yaml to be changed.
+
+- id: roka
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: rose
+  thread: mauli
+  emblem: shagun
+  title: { hi: वरीक्षा, en: Roka }
+  text:
+    hi: दोनों परिवार शगुन देकर इस संबंध को पक्का करते हैं।
+    en: Both families exchange shagun and give their word.
+  rites: [{ hi: शगुन, en: Shagun }, { hi: मिलनी, en: Milni }]
+
+- id: sagai
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: rose
+  thread: mauli
+  emblem: rings
+  title: { hi: सगाई, en: Sagai }
+  text:
+    hi: अँगूठियाँ बदलेंगी और दो परिवार एक-दूसरे के हो जाएँगे।
+    en: Rings are exchanged, and two families become one another's.
+  rites: [{ hi: गोद भराई, en: Godh Bharai }, { hi: अँगूठी रस्म, en: Ring ceremony }]
+
+- id: lagan
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: morning
+  thread: mauli
+  emblem: scroll
+  title: { hi: लगन लेखन, en: Lagan }
+  text:
+    hi: पंडितजी शुभ लग्न लिखते हैं और लग्न पत्रिका वर पक्ष को भेजी जाती है।
+    en: The panditji writes the auspicious hour, and the lagna patrika goes to the groom's family.
+  rites: [{ hi: लग्न पूजन, en: Lagna Pujan }, { hi: पत्रिका लेखन, en: Patrika Lekhan }]
+
+- id: ganesh-pujan
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: morning
+  thread: mauli
+  emblem: ganesh
+  title: { hi: गणेश पूजन, en: Ganesh Pujan }
+  text:
+    hi: विघ्नहर्ता श्री गणेश के आवाहन से मंगल कार्यों का आरंभ।
+    en: The celebrations begin by invoking Shri Ganesha, the remover of obstacles.
+  rites: [{ hi: कलश स्थापना, en: Kalash Sthapana }, { hi: गणेश पूजन, en: Ganesh Pujan }]
+
+- id: katha
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: saffron
+  thread: mauli
+  emblem: granth
+  title: { hi: कथा एवं हवन, en: Katha and Havan }
+  text:
+    hi: श्री सत्यनारायण कथा अथवा अखंड रामायण पाठ के साथ प्रभु का आशीर्वाद।
+    en: The Satyanarayan Katha or Akhand Ramayan, to seek the Lord's blessings.
+  rites: [{ hi: कथा, en: Katha }, { hi: हवन, en: Havan }, { hi: प्रसाद, en: Prasad }]
+
+- id: bhaat
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: turmeric
+  thread: mauli
+  emblem: bhaat
+  title: { hi: भात, en: Bhaat }
+  text:
+    hi: मामा पक्ष वस्त्र और उपहार लेकर स्नेह का भात भरने आता है।
+    en: The mother's brothers arrive with clothes, gifts and their affection.
+  rites: [{ hi: भात, en: Bhaat }, { hi: मामा स्वागत, en: Mama Swagat }]
+
+- id: griha-pravesh
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom]
+  light: leaf
+  thread: mauli
+  emblem: griha
+  title: { hi: वधू प्रवेश एवं मुँह दिखाई, en: Griha Pravesh }
+  text:
+    hi: नववधू के शुभ चरण घर में पड़ेंगे। स्वागत में आप भी साथ रहिए।
+    en: The new bride takes her first steps into our home. Help us welcome her.
+  rites: [{ hi: गृह प्रवेश, en: Griha Pravesh }, { hi: मुँह दिखाई, en: Munh Dikhai }, { hi: कंगना, en: Kangana }]
+
+- id: reception
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: royal
+  thread: mauli
+  emblem: feast
+  title: { hi: आशीर्वाद समारोह एवं प्रीतिभोज, en: Reception }
+  text:
+    hi: नवदंपती को आशीर्वाद देने और साथ भोजन करने पधारें।
+    en: Join us for dinner and give the newlyweds your blessings.
+  rites: [{ hi: आशीर्वाद समारोह, en: Blessings }, { hi: प्रीतिभोज, en: Preetibhoj }]
+
+- id: chauthi
+  status: draft
+  date: null
+  tithi: null
+  part: null
+  start: null
+  end: null
+  venue: null
+  sides: [bride]
+  light: rose
+  thread: mauli
+  emblem: doli
+  title: { hi: चौथी, en: Chauthi }
+  text:
+    hi: बिटिया पहली बार मायके लौटेगी, दामाद जी के साथ।
+    en: Our daughter comes home for the first time, with her husband.
+  rites: [{ hi: पग फेरा, en: Pag Phera }]

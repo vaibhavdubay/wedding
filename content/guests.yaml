@@ -1,0 +1,63 @@
+# Personal invitations: /groom/?to=mama.Ramesh
+#
+#   ?to=mama             relation only
+#   ?to=Ramesh           name only
+#   ?to=mama.Ramesh      both
+#   ?to=mama.Ramesh.f    both, "and family"
+#
+# Make links at /link/ instead of typing them. To add a relation, copy a line below.
+# {name} is where the guest's name goes; it is dropped when the link has none.
+# "also" lists other spellings that work in the link.
+
+messages:
+  elder:
+    hi: आपके आशीर्वाद के बिना यह मंगल कार्य अधूरा है। आप पधारें, यही हमारा सौभाग्य होगा।
+    en: This day would not be complete without your blessings. Your presence would be our good fortune.
+  sibling:
+    hi: यह घर का उत्सव है और आप घर के हैं। मेहमान बनकर नहीं, अपने बनकर आइए।
+    en: This is a celebration at home, and you are family. Come as one of us, not as a guest.
+  friend:
+    hi: इतनी यादें साथ बनाई हैं, यह सबसे ख़ास याद आपके बिना कैसे बनेगी? आना ही होगा!
+    en: We have made so many memories together. The biggest one cannot happen without you!
+  child:
+    hi: मिठाई, ढोल और ढेर सारी मस्ती आपका इंतज़ार कर रही है। जल्दी आना!
+    en: Sweets, drums and a lot of fun are waiting for you. Come soon!
+  guru:
+    hi: आपके मार्गदर्शन और आशीष से ही यह शुभ घड़ी आई है। आपका सान्निध्य प्रार्थनीय है।
+    en: Your guidance and blessings have brought us to this day. We humbly request your presence.
+  guest:
+    hi: इस शुभ अवसर पर आपकी उपस्थिति हमारी ख़ुशियाँ बढ़ाएगी। आप अवश्य पधारें।
+    en: Your presence on this happy occasion would mean a great deal to us. Please do come.
+
+relations:
+  dada:     { group: elder,   label: { hi: दादाजी, en: Dada ji },   address: { hi: "पूज्य {name} दादाजी", en: "Respected {name} Dada ji" } }
+  dadi:     { group: elder,   label: { hi: दादीजी, en: Dadi ji },   address: { hi: "पूज्य {name} दादीजी", en: "Respected {name} Dadi ji" } }
+  nana:     { group: elder,   label: { hi: नानाजी, en: Nana ji },   address: { hi: "पूज्य {name} नानाजी", en: "Respected {name} Nana ji" } }
+  nani:     { group: elder,   label: { hi: नानीजी, en: Nani ji },   address: { hi: "पूज्य {name} नानीजी", en: "Respected {name} Nani ji" } }
+  tau:      { group: elder,   label: { hi: ताऊजी, en: Tau ji },     address: { hi: "आदरणीय {name} ताऊजी", en: "Respected {name} Tau ji" }, also: [bade-papa] }
+  tai:      { group: elder,   label: { hi: ताईजी, en: Tai ji },     address: { hi: "आदरणीय {name} ताईजी", en: "Respected {name} Tai ji" }, also: [badi-maa] }
+  chacha:   { group: elder,   label: { hi: चाचाजी, en: Chacha ji }, address: { hi: "आदरणीय {name} चाचाजी", en: "Dear {name} Chacha ji" }, also: [kaka] }
+  chachi:   { group: elder,   label: { hi: चाचीजी, en: Chachi ji }, address: { hi: "आदरणीय {name} चाचीजी", en: "Dear {name} Chachi ji" }, also: [kaki] }
+  mama:     { group: elder,   label: { hi: मामाजी, en: Mama ji },   address: { hi: "आदरणीय {name} मामाजी", en: "Dear {name} Mama ji" } }
+  mami:     { group: elder,   label: { hi: मामीजी, en: Mami ji },   address: { hi: "आदरणीय {name} मामीजी", en: "Dear {name} Mami ji" } }
+  mausa:    { group: elder,   label: { hi: मौसाजी, en: Mausa ji },  address: { hi: "आदरणीय {name} मौसाजी", en: "Dear {name} Mausa ji" }, also: [mausha] }
+  mausi:    { group: elder,   label: { hi: मौसीजी, en: Mausi ji },  address: { hi: "आदरणीय {name} मौसीजी", en: "Dear {name} Mausi ji" }, also: [maushi, masi] }
+  bua:      { group: elder,   label: { hi: बुआजी, en: Bua ji },     address: { hi: "आदरणीय {name} बुआजी", en: "Dear {name} Bua ji" } }
+  phupha:   { group: elder,   label: { hi: फूफाजी, en: Phupha ji }, address: { hi: "आदरणीय {name} फूफाजी", en: "Dear {name} Phupha ji" }, also: [fufa, foofa] }
+  uncle:    { group: elder,   label: { hi: अंकल, en: Uncle },       address: { hi: "आदरणीय {name} अंकल", en: "Dear {name} Uncle" } }
+  aunty:    { group: elder,   label: { hi: आंटी, en: Aunty },       address: { hi: "आदरणीय {name} आंटी", en: "Dear {name} Aunty" }, also: [auntie] }
+  bhaiya:   { group: sibling, label: { hi: भैया (बड़े भाई), en: Bhaiya (elder brother) }, address: { hi: "प्रिय {name} भैया", en: "Dear {name} Bhaiya" } }
+  bhabhi:   { group: sibling, label: { hi: भाभी, en: Bhabhi },      address: { hi: "प्रिय {name} भाभी", en: "Dear {name} Bhabhi" } }
+  didi:     { group: sibling, label: { hi: दीदी (बड़ी बहन), en: Didi (elder sister) }, address: { hi: "प्रिय {name} दीदी", en: "Dear {name} Didi" } }
+  jija:     { group: sibling, label: { hi: जीजाजी, en: Jija ji },   address: { hi: "आदरणीय {name} जीजाजी", en: "Dear {name} Jija ji" } }
+  brother:  { group: sibling, label: { hi: भाई, en: Brother },      address: { hi: "प्रिय भाई {name}", en: "Dear brother {name}" }, also: [bhai] }
+  sister:   { group: sibling, label: { hi: बहन, en: Sister },       address: { hi: "प्रिय बहन {name}", en: "Dear sister {name}" }, also: [behen, bahan] }
+  friend:   { group: friend,  label: { hi: मित्र, en: Friend },     address: { hi: "प्रिय मित्र {name}", en: "Dear friend {name}" }, also: [dost, mitra] }
+  saheli:   { group: friend,  label: { hi: सहेली, en: Saheli },     address: { hi: "प्यारी सहेली {name}", en: "Dear friend {name}" } }
+  beta:     { group: child,   label: { hi: बेटा, en: Young boy },   address: { hi: "प्यारे {name}", en: "Dear little {name}" }, also: [bhatija, bhanja] }
+  beti:     { group: child,   label: { hi: बेटी, en: Young girl },  address: { hi: "प्यारी {name}", en: "Dear little {name}" }, also: [bhatiji, bhanji] }
+  guruji:   { group: guru,    label: { hi: गुरुजी, en: Guru ji },   address: { hi: "परम आदरणीय {name} गुरुजी", en: "Respected {name} Guru ji" }, also: [teacher] }
+  panditji: { group: guru,    label: { hi: पंडितजी, en: Pandit ji }, address: { hi: "परम आदरणीय {name} पंडितजी", en: "Respected {name} Pandit ji" } }
+  shri:     { group: guest,   label: { hi: श्री, en: Shri },        address: { hi: "आदरणीय श्री {name} जी", en: "Dear Shri {name} ji" }, also: [sir] }
+  shrimati: { group: guest,   label: { hi: श्रीमती, en: Shrimati }, address: { hi: "आदरणीया श्रीमती {name} जी", en: "Dear Shrimati {name} ji" }, also: [madam] }
+  parivar:  { group: guest,   label: { hi: पूरा परिवार, en: Whole family }, address: { hi: "आदरणीय {name} परिवार", en: "Dear {name} family" }, also: [family] }

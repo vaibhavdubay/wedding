@@ -1,0 +1,32 @@
+---
+/*
+ * Lengths of thread that leave the straight line at the edge of the page: from either side into the knot in
+ * the middle, or "onward" from under the mandap back to the edge for the ceremonies that follow.
+ */
+type Course = 'left' | 'right' | 'onward';
+interface Props { courses: Course[] }
+/** In a 100 by 100 box that is stretched to fit. The right side is mirrored by the stylesheet. */
+const paths: Record<Course, string> = {
+  left: 'M0 0C0 62 100 30 100 100',
+  right: 'M0 6C55 2 100 34 100 100',
+  onward: 'M100 0C100 70 0 34 0 100',
+};
+const { courses } = Astro.props;
+---
+{courses.map((course) => (
+  <svg class={`course course--${course}`} viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path class="strand" d={paths[course]} /><path class="twist twist--dark" d={paths[course]} /><path class="twist" d={paths[course]} />
+  </svg>
+))}
+{courses.includes('left') && (
+  <svg class="gathbandhan" viewBox="0 0 180 170">
+    <g fill="none" stroke-linecap="round" stroke-width="11">
+      <path d="M90 60C60 6 6 18 16 52s52 24 74 8" stroke="#B5282B" />
+      <path d="M90 60c30-54 84-42 74-8s-52 24-74 8" stroke="#E9962B" />
+      <path d="M86 64c-6 40-30 52-34 92" stroke="#E9962B" />
+      <path d="M94 64c6 40 30 52 34 92" stroke="#B5282B" />
+    </g>
+    <rect x="72" y="42" width="36" height="34" rx="13" fill="#8E1D25" />
+    <path d="M75 52q15 9 30 0m-30 11q15 9 30 0" stroke="#F0B93A" stroke-width="3" fill="none" />
+  </svg>
+)}

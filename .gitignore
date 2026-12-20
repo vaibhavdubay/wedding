@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/pdf/
+.astro/
+.wrangler/
+.env*
+e2e/results/
+e2e/screens/

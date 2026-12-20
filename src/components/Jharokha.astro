@@ -1,0 +1,26 @@
+---
+/* The carved temple window in which Shri Ganesha sits on the front of the patrika, in millimetres of that panel. */
+const half = 'M33 85V55A7 7 0 0 1 38.500 45A8 8 0 0 1 48.500 38.500A9 9 0 0 1 61 35Q69.500 35.500 74.250 30.500';
+const arch = `${half}Q79 35.500 87.500 35A9 9 0 0 1 100 38.500A8 8 0 0 1 110 45A7 7 0 0 1 115.500 55V85`;
+const petals = Array.from({ length: 8 }, (_, i) => i * 45);
+const mirrored = [undefined, 'translate(148.5 0) scale(-1 1)'];
+---
+<svg class="jharokha" viewBox="0 0 148.5 210" aria-hidden="true" fill="none" stroke-linecap="round">
+  <path d="M20 28h108.500v57H20z" fill="#9a1f2a" /><path d="M21.500 29.500h105.500v55" stroke="#e6ad3c" stroke-width=".5" /><path d="M21.500 29.500v55" stroke="#e6ad3c" stroke-width=".5" />
+  <path d={`${arch}z`} fill="#fde7a9" /><path d={arch} stroke="#e6ad3c" stroke-width="1.300" />
+  {/* Marigolds along the arch. */}
+  <path d={arch} stroke="#d9761f" stroke-width="3" stroke-dasharray="0 3.150" /><path d={arch} stroke="#f6c445" stroke-width="1.300" stroke-dasharray="0 3.150" />
+  {mirrored.map((transform) => (
+    <g transform={transform}>
+      {/* A lotus medallion in the corner of the window. */}
+      {petals.map((angle) => <path d="M31.500 39.500q-3-3.500 0-7.500q3 4 0 7.500" transform={`rotate(${angle} 31.500 39.500)`} fill="#e6ad3c" />)}
+      <circle cx="31.500" cy="39.500" r="2" fill="#9a1f2a" /><circle cx="31.500" cy="39.500" r="1.100" fill="#f6c445" />
+      <g fill="#f6c445">{[[45, 33], [51, 32], [57, 32], [63, 32], [25, 49], [25, 54]].map(([x, y]) => <circle cx={x} cy={y} r=".9" />)}</g>
+      {/* Pillar. */}
+      <path d="M23.500 61h7v20h-7z" fill="#e6ad3c" /><path d="M22.500 58.500h9v3h-9zM22.500 80.500h9V85h-9z" fill="#f6c445" /><path d="M25.200 63v16M27 63v16M28.800 63v16" stroke="#9a1f2a" stroke-width=".5" />
+      {/* Hanging flowers and a bell inside. */}
+      <path d="M40 46v12" stroke="#d9761f" stroke-width="1.800" stroke-dasharray="0 2" /><path d="M37 65c0-8 6-8 6 0zM36.300 65.400h7.400" fill="#c98a24" stroke="#8f5f17" stroke-width=".5" /><circle cx="40" cy="67" r="1" fill="#8f5f17" />
+    </g>
+  ))}
+  <path d="M17 85h114.500v3H17z" fill="#e6ad3c" /><path d="M19 86.500h110.500" stroke="#9a1f2a" stroke-width="1" stroke-dasharray="0 2.500" />
+</svg>

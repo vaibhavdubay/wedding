@@ -1,0 +1,58 @@
+---
+/* The closed patrika tied with mauli. Shown only when the script in Invitation.astro marks the page closed. */
+import Ganesha from './Ganesha.astro';
+import Shri from './Shri.astro';
+import { getPagePath, ui } from '../i18n/ui';
+import type { Lang, View } from '../lib/content';
+interface Props { lang: Lang; view: View; names: [string, string]; family: string }
+const { lang, view, names, family } = Astro.props;
+const t = ui[lang];
+const bowPath = 'M80 46C52 4 10 16 18 40s40 18 62 6M80 46c28-42 70-30 62-6s-40 18-62 6M78 50C70 84 48 92 44 136M82 50c6 30 30 44 32 78';
+---
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-label={t.wedding}>
+  <div class="patrika">
+    <div class="inside">
+      {view === 'both' ? (
+        <>
+          <p class="display ask" id="ask" tabindex="-1">{t.ask}</p>
+          <div class="choices">
+            {(['groom', 'bride', 'both'] as const).map((v) => (
+              <a class={`choice choice--${v}`} href={getPagePath(lang, v)} data-side={v}>{t[v]}</a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <Shri />
+          <p class="inside-guest" data-guest="address" hidden></p>
+          <p class="display ask">{family}<small>{t.from}</small></p>
+        </>
+      )}
+    </div>
+    {/* Each flap shows half of the same cover, so the design runs unbroken across the fold. */}
+    {['left', 'right'].map((half) => (
+      <div class={`flap flap--${half}`} aria-hidden={half === 'right' ? 'true' : undefined}>
+        <div class="face">
+          <p class="invocation" lang="sa">{t.invocation}</p>
+          <Ganesha />
+          <p class="cover-kicker">{t.wedding}</p>
+          <p class="cover-to" hidden data-guest="cover"><small>{t.to}</small> <span data-guest="address"></span></p>
+          <p class="cover-names display"><span>{names[0]}</span><span>{names[1]}</span></p>
+        </div>
+      </div>
+    ))}
+    <div class="tie" aria-hidden="true">
+      <span class="cord-h cord-h--left"></span><span class="cord-h cord-h--right"></span>
+      <svg class="bow" viewBox="0 0 160 150" fill="none" stroke-linecap="round">
+        <path d={bowPath} stroke="#6E1620" stroke-width="9" />
+        <path d={bowPath} stroke="#B5282B" stroke-width="6.5" />
+        <path d={bowPath} stroke="#F0B93A" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="butt" />
+        <path d="M44 134l-6 13m7-12l0 14m2-14l6 12M114 126l-5 14m7-13l1 15m2-15l6 12" stroke="#B5282B" stroke-width="2.5" />
+        <ellipse cx="80" cy="47" rx="12" ry="10" fill="#8E1D25" />
+        <path d="M71 43q9 5 18 0m-18 7q9 5 18 0" stroke="#F0B93A" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+  <button class="untie" id="untie" type="button">{t.untie}</button>
+  <button class="skip" id="skip" type="button">{t.skip}</button>
+</div>

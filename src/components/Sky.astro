@@ -1,0 +1,52 @@
+---
+/* What is in the air at each hour: rays of the morning sun, turmeric petals, fireflies around the mandap,
+   leaves and rose petals, lights and fireworks for the baraat and the reception, stars and sparks for the Vivah. */
+interface Props { light: string }
+const { light } = Astro.props;
+/** A repeatable stand-in for Math.random, from 0 to 1, so every build draws the same sky. */
+const seededRandom = (seed: number) => Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1;
+/** Scattered points; x and y are percentages, delay is in seconds. */
+const scatter = (count: number, seed: number) =>
+  Array.from({ length: count }, (_, i) => ({
+    x: seededRandom(seed + i) * 100, y: seededRandom(seed + i + 100) * 100, delay: seededRandom(seed + i + 200) * 4,
+  }));
+const FIREWORKS = [[14, 26, '#ffd36b'], [72, 18, '#ff8f5a'], [44, 34, '#f7a8c4'], [88, 40, '#9fe0c0'], [30, 12, '#ffe9c2']] as const;
+---
+{(light === 'morning' || light === 'saffron') && (
+  <div class="sky" aria-hidden="true"><svg class="rays" viewBox="-100 -100 200 200">{Array.from({ length: 18 }, (_, i) => <path d="M0 0L-6-100H6z" transform={`rotate(${i * 20})`} />)}</svg></div>
+)}
+{['turmeric', 'henna', 'rose'].includes(light) && (
+  <div class={`sky falling falling--${light}`} aria-hidden="true">
+    {scatter(16, 31).map((petal) => <i style={`left:${petal.x.toFixed(1)}%;--drift:${(petal.y - 50).toFixed(0)}px;animation-delay:-${(petal.delay * 2.5).toFixed(1)}s`} />)}
+  </div>
+)}
+{light === 'leaf' && (
+  <div class="sky fireflies" aria-hidden="true">
+    {scatter(18, 43).map((fly) => <i style={`left:${fly.x.toFixed(1)}%;top:${fly.y.toFixed(1)}%;--drift:${(fly.x - 50).toFixed(0)}px;animation-delay:-${(fly.delay * 1.6).toFixed(1)}s`} />)}
+  </div>
+)}
+{['dusk', 'royal'].includes(light) && (
+  <div class="sky bursts" aria-hidden="true">
+    {FIREWORKS.map(([x, y, color], i) => (
+      <svg viewBox="-50 -50 100 100" style={`left:${x}%;top:${y}%;--i:${i};color:${color}`}>
+        {Array.from({ length: 14 }, (_, ray) => <path d="M0-14V-42" transform={`rotate(${(ray * 360) / 14})`} />)}
+      </svg>
+    ))}
+  </div>
+)}
+{['dusk', 'fire', 'sangeet', 'royal'].includes(light) && (
+  <div class="sky stars" aria-hidden="true">
+    {scatter(32, light === 'dusk' ? 7 : 19).map((star) => <i style={`left:${star.x.toFixed(1)}%;top:${star.y.toFixed(1)}%;animation-delay:-${star.delay.toFixed(1)}s`} />)}
+  </div>
+)}
+{['dusk', 'sangeet', 'royal'].includes(light) && (
+  <div class="sky bulbs" aria-hidden="true">
+    <svg viewBox="0 0 63 46" preserveAspectRatio="none"><path d={`M${Array.from({ length: 64 }, (_, i) => `${i} ${(Math.abs(Math.sin((i / 63) * Math.PI * 3)) * 46).toFixed(1)}`).join('L')}`} /></svg>
+    {Array.from({ length: 22 }, (_, i) => <i style={`--i:${i};--sag:${(Math.abs(Math.sin((i / 21) * Math.PI * 3)) * 46).toFixed(0)}px`} />)}
+  </div>
+)}
+{light === 'fire' && (
+  <div class="sky sparks" aria-hidden="true">
+    {scatter(18, 5).map((spark) => <i style={`--x:${(spark.x - 50).toFixed(0)}px;--drift:${(spark.y - 50).toFixed(0)}px;animation-delay:-${spark.delay.toFixed(1)}s`} />)}
+  </div>
+)}

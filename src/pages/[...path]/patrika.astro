@@ -1,0 +1,8 @@
+---
+import Patrika from '../../layouts/Patrika.astro';
+import { getInvitationRoutes } from '../../i18n/ui';
+
+export const getStaticPaths = getInvitationRoutes;
+const { lang, view } = Astro.props;
+---
+<Patrika lang={lang} view={view} />

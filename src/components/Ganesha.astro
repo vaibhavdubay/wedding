@@ -1,0 +1,163 @@
+---
+/*
+ * Shri Ganesha, seated on a lotus. He blesses with his right hand and holds modaks in his left, and his
+ * trunk turns to his own left, the form kept in homes and on wedding cards. The vahana sits at his feet.
+ * He nods, blinks and blesses, and Mooshak nibbles his modak; the movements are in global.css.
+ */
+interface Props { label?: string }
+const { label = 'श्री गणेश' } = Astro.props;
+const SKIN = '#EFA05C';
+const SHADE = '#C96F35';
+const LINE = '#8A3B1E';
+const GOLD = '#F2BC3D';
+const DEEP_GOLD = '#B57A1C';
+const RED = '#B5282B';
+const rays = Array.from({ length: 32 }, (_, i) => i * 11.25);
+
+/** A round limb: a dark outline under a skin-coloured stroke. */
+const limbs = (d: string, width: number) => [{ d, width: width + 4, color: LINE }, { d, width, color: SKIN }];
+---
+<svg class="ganesha" viewBox="0 0 400 440" role="img" aria-label={label} stroke-linecap="round" stroke-linejoin="round">
+  <g class="aura">
+    <circle cx="200" cy="150" r="118" fill="#F6C652" opacity=".2" />
+    {rays.map((angle, i) => <path d="M200 30q-5-9 0-20q5 11 0 20" fill={i % 2 ? RED : GOLD} transform={`rotate(${angle} 200 150)`} />)}
+    <circle cx="200" cy="150" r="118" fill="none" stroke={DEEP_GOLD} stroke-width="2.5" />
+    <circle cx="200" cy="150" r="111" fill="none" stroke={GOLD} stroke-width="5" stroke-dasharray=".1 11" />
+  </g>
+
+  {/* Lotus seat */}
+  <g fill="#E8798A" stroke="#A23A52" stroke-width="2">
+    {[-132, -88, -44, 0, 44, 88, 132].map((x) => <path d={`M${200 + x} 432c-34-8-38-36-${x ? 22 : 18}-58c${x ? 12 : 18}-8 ${x ? 32 : 18}-8 ${x ? 44 : 36} 0c16 22 12 50-22 58z`} />)}
+    {[-110, -66, -22, 22, 66, 110].map((x) => <path fill="#F4A3AE" d={`M${200 + x} 434c-26-8-30-28-16-46q16-14 32 0c14 18 10 38-16 46z`} />)}
+  </g>
+
+  {/* Upper arms, with the goad and the lotus */}
+  <path d="M46 196V92" stroke="#7A4A22" stroke-width="7" />
+  <path d="M46 96c-24-2-32-18-30-36c10 10 20 12 30 11c18 0 24-8 26-20c10 22-4 42-26 45z" fill="#D9DDE0" stroke="#6C747A" stroke-width="2" />
+  <path d="M42 68h8v34h-8z" fill={GOLD} stroke={DEEP_GOLD} stroke-width="1.5" />
+  <g class="held-lotus">
+  <path d="M354 190c2-26 2-40-2-62" stroke="#3F7D4E" stroke-width="5" fill="none" />
+  <g fill="#E8798A" stroke="#A23A52" stroke-width="1.8">
+    <path d="M352 126c-26 2-36-12-38-30c14 2 24 8 30 18zM352 126c26 2 36-12 38-30c-14 2-24 8-30 18z" />
+    <path fill="#F4A3AE" d="M352 128c-18-6-24-22-18-42c10 6 16 14 18 24c2-10 8-18 18-24c6 20 0 36-18 42z" />
+    <path d="M352 128c-12-12-12-32 0-50c12 18 12 38 0 50z" />
+  </g>
+  </g>
+  {['M136 226C104 238 72 232 58 198', 'M264 226C296 238 328 232 346 198'].flatMap((d) => limbs(d, 24)).map((limb) => (
+    <path d={limb.d} stroke={limb.color} stroke-width={limb.width} fill="none" />
+  ))}
+  {[[50, 188, 1], [354, 186, -1]].map(([x, y, side]) => (
+    <g transform={`translate(${x} ${y}) scale(${side} 1)`}>
+      <path d="M-13 4c-4-14 4-20 12-19c12-1 18 7 15 19c-2 10-24 11-27 0z" fill={SKIN} stroke={LINE} stroke-width="2" />
+      <path d="M-11-4h15M-12 2h15" stroke={LINE} stroke-width="1.5" />
+      <path d="M-3 20q14 4 22-6" stroke={GOLD} stroke-width="6" fill="none" />
+    </g>
+  ))}
+
+  {/* Legs, folded under a yellow pitambar */}
+  <g stroke={LINE} stroke-width="2">
+    <path d="M134 300C80 306 44 340 56 368c10 22 60 24 112 18l96 0c52 6 90 4 100-18c12-28-44-62-98-68z" fill="#F4B92F" />
+    <path d="M152 388c-6-18 14-30 48-30s54 12 48 30z" fill="#E09A1E" />
+  </g>
+  <path d="M62 352c36-26 74-30 112-22M338 352c-36-26-74-30-112-22M58 366c36-14 70-16 100-10M342 366c-36-14-70-16-100-10" fill="none" stroke="#D08F1B" stroke-width="3" />
+  <path d="M60 374c30 14 70 14 104 8M340 374c-30 14-70 14-104 8" fill="none" stroke={RED} stroke-width="6" />
+  <path d="M60 374c30 14 70 14 104 8M340 374c-30 14-70 14-104 8" fill="none" stroke={GOLD} stroke-width="1.8" stroke-dasharray=".1 7" />
+  {[1, -1].map((side) => (
+    <g transform={`translate(200 0) scale(${side} 1)`}>
+      <path d="M-78 372c10-14 34-16 50-8c10 6 8 18-4 20c-18 4-40 4-46-2z" fill={SKIN} stroke={LINE} stroke-width="2" />
+      <path d="M-30 366q4 8-2 14M-38 364q4 9-1 17" stroke={LINE} stroke-width="1.5" fill="none" />
+      <path d="M-76 372q10 0 12 11" stroke={GOLD} stroke-width="5" fill="none" />
+    </g>
+  ))}
+
+  {/* Body */}
+  <path d="M142 214c-22 26-32 60-22 92c10 30 42 46 80 46s70-16 80-46c10-32 0-66-22-92c-30-18-86-18-116 0z" fill={SKIN} stroke={LINE} stroke-width="2.2" />
+  <path d="M132 316c16 22 40 30 68 30s52-8 68-30c-18 12-42 18-68 18s-50-6-68-18z" fill={SHADE} opacity=".45" />
+  <path d="M200 318q5 4 0 9q-5-5 0-9" fill={LINE} />
+  <path d="M122 310c22 22 50 30 78 30s56-8 78-30l4 14c-20 24-50 34-82 34s-62-10-82-34z" fill={RED} stroke="#7D1420" stroke-width="1.5" />
+  <path d="M126 320c22 18 46 26 74 26s52-8 74-26" fill="none" stroke={GOLD} stroke-width="3.5" stroke-dasharray=".1 9" />
+  {/* Janeu, then the angavastra over both shoulders */}
+  <path d="M146 222c6 48 40 84 100 94" fill="none" stroke="#FFF8EC" stroke-width="3.4" />
+  <path d="M152 220c8 46 42 78 98 88" fill="none" stroke="#FFF8EC" stroke-width="1.8" />
+  <path d="M150 212c8 42 92 42 100 0" fill="none" stroke={DEEP_GOLD} stroke-width="9" />
+  <path d="M150 212c8 42 92 42 100 0" fill="none" stroke={GOLD} stroke-width="6" />
+  <path d="M142 216c4 78 112 78 116 0" fill="none" stroke={RED} stroke-width="5" stroke-dasharray=".1 8" />
+
+  {/* Lower arms: blessing on his right, modaks in his left */}
+  <g class="blessing">
+  {[0, 1].map((i) => <circle class="grace" style={`--i:${i}`} cx="106" cy="236" r="30" fill="none" stroke={GOLD} stroke-width="4" opacity="0" />)}
+  {limbs('M136 232C104 252 92 284 106 292C116 296 112 276 104 258', 26).map((limb) => <path d={limb.d} stroke={limb.color} stroke-width={limb.width} fill="none" />)}
+  <path d="M92 262q12 8 27 0" stroke={DEEP_GOLD} stroke-width="8" fill="none" /><path d="M92 262q12 8 27 0" stroke={GOLD} stroke-width="5" fill="none" />
+  <path d="M90 250c-8-12-8-20-5-24c4-3 7 0 9 6l-2-24c0-7 8-7 9 0l1 12l1-16c1-7 9-7 9 0l0 16l3-13c2-6 9-5 8 2l-3 22l5-6c5-4 10 0 7 5l-12 22c-6 10-24 10-30-2z" fill={SKIN} stroke={LINE} stroke-width="2" />
+  <circle cx="106" cy="244" r="6.5" fill="none" stroke={RED} stroke-width="2" /><circle cx="106" cy="244" r="2" fill={RED} />
+  </g>
+  {limbs('M264 232C300 252 312 284 290 298', 26).map((limb) => <path d={limb.d} stroke={limb.color} stroke-width={limb.width} fill="none" />)}
+  <path d="M292 282q12 4 18-6" stroke={DEEP_GOLD} stroke-width="8" fill="none" /><path d="M292 282q12 4 18-6" stroke={GOLD} stroke-width="5" fill="none" />
+  <g stroke={LINE} stroke-width="1.8">
+    {[[256, 276], [278, 276], [267, 264]].map(([x, y]) => <path d={`M${x} ${y! - 15}q3 8 9 12q4 13-9 13t-9-13q6-4 9-12z`} fill="#FFF1D2" />)}
+    <path d="M238 284h60c-2 18-12 26-30 26s-28-8-30-26z" fill={GOLD} />
+  </g>
+  <path d="M243 293h50" stroke={RED} stroke-width="3" stroke-dasharray=".1 7" />
+  <path d="M272 310c2-8 12-12 22-10c8 2 8 12 0 14c-10 3-20 3-22-4z" fill={SKIN} stroke={LINE} stroke-width="2" />
+  <path d="M134 222q-10 12-4 24M266 222q10 12 4 24" stroke={DEEP_GOLD} stroke-width="9" fill="none" /><path d="M134 222q-10 12-4 24M266 222q10 12 4 24" stroke={GOLD} stroke-width="6" fill="none" />
+
+  <g class="nod">
+  {/* Ears */}
+  {[1, -1].map((side) => (
+    <g class={side === 1 ? 'ear' : 'ear ear--b'}>
+      <g transform={`translate(200 0) scale(${side} 1)`}>
+        <path d="M-46 122c-22-28-66-26-74 8c-6 30 10 62 34 76c14 6 22-4 26-16c6-12 14-22 18-36z" fill={SKIN} stroke={LINE} stroke-width="2.2" />
+        <path d="M-54 132c-18-18-48-16-54 8c-4 22 8 42 24 52c8 2 12-6 14-14c4-12 12-20 18-32z" fill="#E27C5E" opacity=".75" />
+        <circle cx="-84" cy="208" r="7" fill={GOLD} stroke={DEEP_GOLD} stroke-width="1.8" /><path d="M-84 216v7" stroke={RED} stroke-width="6" />
+      </g>
+    </g>
+  ))}
+
+  {/* One whole tusk and one broken: Ekadanta. Their roots are hidden by the face. */}
+  <path d="M162 166c-6 12-12 26-10 42c16-4 30-16 38-30z" fill="#FFFDF3" stroke={LINE} stroke-width="2" />
+  <path d="M238 166c5 8 8 16 9 25l-6-2l-3 7l-6-2c-4-5-8-10-10-16z" fill="#FFFDF3" stroke={LINE} stroke-width="2" />
+
+  {/* Head and trunk, drawn as one shape */}
+  <path d="M148 128c0-26 22-40 52-40s52 14 52 40c2 22-6 38-18 50c-6 8-6 18-6 30c0 18 4 32 16 34c10 2 14-8 8-16c12-2 20 8 18 20c-2 16-18 24-34 20c-26-6-36-30-38-56c-2-14-12-24-24-32c-16-10-26-28-26-50z" fill={SKIN} stroke={LINE} stroke-width="2.2" />
+  <path d="M203 196q12-5 24-2M203 207q12-5 24-3M204 219q12-6 24-4M208 231q12-8 22-8M215 243q9-9 17-13" fill="none" stroke={SHADE} stroke-width="2.4" />
+  <path d="M170 96c-6 10-6 18-2 26M230 96c6 10 6 18 2 26" fill="none" stroke={SHADE} stroke-width="2.5" opacity=".7" />
+  {/* Eyes, tilak */}
+  {[1, -1].map((side) => (
+    <g transform={`translate(200 0) scale(${side} 1)`}>
+      <path d="M-40 147c7-6 18-6 25 0c-7 6-18 6-25 0z" fill="#FFFDF3" stroke="#3A1B12" stroke-width="2" />
+      <path d="M-44 146c9-8 22-8 30 1" fill="none" stroke="#3A1B12" stroke-width="3.2" /><path d="M-41 139c8-5 18-5 25 1" fill="none" stroke={SHADE} stroke-width="1.8" />
+      <circle cx="-26.500" cy="147" r="3.7" fill="#3A1B12" /><circle cx="-25" cy="146" r="1.1" fill="#fff" />
+      <path class="eyelid" d="M-42 147c7-8 22-8 29 0c-7 7-22 7-29 0z" fill={SKIN} stroke={LINE} stroke-width="1.500" opacity="0" />
+      <path d="M-43 133c8-8 20-9 28-3" fill="none" stroke={LINE} stroke-width="2.4" />
+    </g>
+  ))}
+  <path d="M193 112c-1 16 2 26 7 30c5-4 8-14 7-30" fill="none" stroke="#FFF8EC" stroke-width="3.5" /><path d="M200 114v20" stroke={RED} stroke-width="5" />
+
+  {/* Mukut */}
+  <path d="M146 110c-4-12-2-20 4-26c14 8 86 8 100 0c6 6 8 14 4 26c-30-12-78-12-108 0z" fill={GOLD} stroke={DEEP_GOLD} stroke-width="2.200" />
+  <path d="M152 84c2-24 20-34 30-46c8-10 12-18 18-30c6 12 10 20 18 30c10 12 28 22 30 46c-26 8-70 8-96 0z" fill={GOLD} stroke={DEEP_GOLD} stroke-width="2.200" />
+  <path d="M166 82c4-18 16-24 24-36M234 82c-4-18-16-24-24-36" fill="none" stroke={DEEP_GOLD} stroke-width="2" />
+  <path d="M200 38c12 12 14 26 0 40c-14-14-12-28 0-40z" fill={RED} stroke={DEEP_GOLD} stroke-width="2" />
+  <circle cx="200" cy="60" r="4" fill="#F9DE93" />
+  <path d="M152 98c30-10 66-10 96 0" fill="none" stroke={RED} stroke-width="5" stroke-dasharray=".1 10" />
+  <g fill="#2F7A55" stroke={DEEP_GOLD} stroke-width="1.200"><circle cx="172" cy="70" r="4.500" /><circle cx="228" cy="70" r="4.500" /></g>
+  <circle cx="200" cy="8" r="5" fill={RED} stroke={DEEP_GOLD} stroke-width="1.500" />
+
+  </g>
+
+  {/* Mooshak, with a modak */}
+  <g class="mouse">
+  <g stroke="#4B3A33" stroke-width="1.800">
+    <path class="mouse-tail" d="M356 422c20 4 30-8 26-22" fill="none" stroke-width="3.500" />
+    <path d="M318 424c-4-20 8-36 24-36c16 0 24 16 18 36z" fill="#8C776B" />
+    <g class="mouse-head">
+    <g class="mouse-ears"><circle cx="334" cy="372" r="7" fill="#C49C90" /><circle cx="318" cy="373" r="6" fill="#C49C90" /></g>
+    <path d="M306 388c4-12 18-18 28-12c10 6 8 20-4 22c-10 2-20-2-28-6z" fill="#8C776B" />
+    <path class="whiskers" d="M312 391l-9 6M314 393l-6 8M311 388l-10 0" fill="none" stroke-width="1" />
+    <circle cx="318" cy="385" r="2" fill="#1E1411" stroke="none" /><circle cx="304" cy="389" r="2.200" fill="#1E1411" stroke="none" />
+    </g>
+    <path class="nibbled" d="M304 402q2 6 6 8q3 9-6 9t-6-9q4-2 6-8z" fill="#FFF1D2" />
+    <path d="M322 404q-8 0-12 6" stroke="#8C776B" stroke-width="5" fill="none" />
+  </g>
+  </g>
+</svg>

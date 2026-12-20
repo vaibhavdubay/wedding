@@ -1,0 +1,30 @@
+---
+/* After the ceremonies: the couple with their parents' names, the people who invite, and the children's line. */
+import Kin from './Kin.astro';
+import Person from './Person.astro';
+import { ui } from '../i18n/ui';
+import type { getInvitation, Lang, View } from '../lib/content';
+interface Props { lang: Lang; view: View; invitation: ReturnType<typeof getInvitation> }
+const { lang, view, invitation } = Astro.props;
+const { stage, couple, wedding, kin } = invitation;
+const t = ui[lang];
+const roles = view === 'bride' ? ['bride', 'groom'] as const : ['groom', 'bride'] as const;
+---
+<section class="family" aria-labelledby="family">
+  <div class="family-top" data-stop={t.family}>
+    <p class="shloka" lang="sa">{wedding.mangal.text}</p>
+    <h2 id="family" class="display">{t.family}</h2>
+    <div class="couple-names">
+      {couple.map((person, i) => <Person lang={lang} person={person} role={roles[i]!} stage={stage} />)}
+    </div>
+  </div>
+  <div class="family-people" data-stop={t.children}>
+    <div class="kin-groups"><Kin lang={lang} people={kin.people} groups={['hosts', 'welcoming', 'eager', 'remembered']} stage={stage} /></div>
+    <div class="children">
+      <h3 class="display">{t.children}</h3>
+      <p>{kin.children.line[lang]}</p>
+      {kin.children.names.length > 0 && <p class="children-names">{kin.children.names.map((name) => name[lang]).join(', ')}</p>}
+    </div>
+    {kin.note && <p class="note">{kin.note[lang]}</p>}
+  </div>
+</section>

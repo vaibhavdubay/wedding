@@ -1,0 +1,123 @@
+/* The posted card: four upright A4 pages. Printed as a booklet they make one A4 sheet, folded to A5. Builds on global.css. */
+@page { size: A4; margin: 0; }
+.card { --ink-red: #8c1c28; --paper: #fff; --gold: #e6a431; --title: 'Amita', 'Tiro Devanagari Hindi', serif; color: #42171b; background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body.card, html:lang(hi) body.card { font-size: 13.3pt; line-height: 1.65; }
+/* Paper does not move, and shadows would turn sharp drawings into pixels. */
+.card * { animation: none !important; filter: none !important; }
+.card .display { font-family: var(--title); font-weight: 700; line-height: 1.45; color: var(--ink-red); }
+
+.sheet { width: 210mm; height: 297mm; break-after: page; background: var(--paper); }
+.sheet:last-of-type { break-after: auto; }
+.panel { position: relative; padding: 18.4mm 19.8mm 17mm; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
+.panel > * { position: relative; }
+.panel > .panel-frame { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink-red); }
+.corner-paper { fill: var(--paper); }
+.line-art { display: block; color: var(--ink-red); }
+.card .invocation { font-size: 14.1pt; line-height: 1.5; color: var(--ink-red); }
+.card .shloka { font-size: 13.3pt; line-height: 1.5; margin: 0; }
+.card h2 { font-size: 32.5pt; }
+.card h3 { font-size: 17.7pt; }
+.card .blank { display: inline-block; width: 48.1mm; max-width: 100%; height: 1.1em; border-bottom: 0.42mm dotted currentColor; }
+.card b { font-weight: 650; }
+
+/* The second ink of the card. */
+.card .line-art [fill-opacity] { fill: var(--gold); fill-opacity: .55; }
+
+/* Front */
+.panel > .jharokha { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel > .idol { position: absolute; top: 50.2mm; background: none; }
+.panel--front .idol .ganesha { display: block; width: 63.6mm; }
+.panel--front h1 { margin-top: 87.7mm; font-size: 41pt; line-height: 1.25; }
+.couplet { margin-top: 2.8mm; white-space: pre-line; font-size: 13.3pt; line-height: 1.5; font-weight: 600; }
+.couple-line { font-size: 35.4pt; display: flex; align-items: baseline; gap: 5.7mm; }
+.card .couple-line { line-height: 1.35; }
+.couple-line small { font-size: 18.4pt; }
+.day { margin-top: 0.71mm; padding: 0.57mm 9.9mm; background: #fde7a9; border: 0.49mm solid var(--ink-red); border-radius: 12.7mm; outline: 0.28mm solid var(--ink-red); outline-offset: 0.99mm; font-size: 14.8pt; line-height: 1.5; color: var(--ink-red); font-weight: 600; }
+.panel > .address-box { position: absolute; left: 33.9mm; right: 33.9mm; top: 195.2mm; height: 39.6mm; padding: 1.4mm 5.7mm; text-align: left; border: 0.57mm solid var(--ink-red); border-radius: 5.7mm; outline: 0.28mm solid var(--ink-red); outline-offset: -1.7mm; }
+.address-box > p { padding-left: 2.8mm; font-weight: 600; color: var(--ink-red); }
+.ruled { height: 21.9mm; margin-top: 1.4mm; padding-left: 2.8mm; background: linear-gradient(var(--ink-red), var(--ink-red)) 0 9.9mm / 100% 0.28mm no-repeat, linear-gradient(var(--ink-red), var(--ink-red)) 0 20.5mm / 100% 0.28mm no-repeat; }
+.panel > .guest-place { display: grid; place-content: center; }
+.guest-place .display { font-size: 19.8pt; }
+/* A printed name takes the place of the lines for writing one by hand. */
+.address-box:has(+ .guest-place [data-guest]:not([hidden])) .ruled { visibility: hidden; }
+.panel > .front-foot { position: absolute; left: 42.4mm; right: 42.4mm; bottom: 21.9mm; display: flex; justify-content: space-between; align-items: end; gap: 2.8mm; }
+.front-foot .line-art { width: 21.2mm; }
+.affection { font-size: 17pt; }
+.sender { flex: 1; line-height: 1.5; }
+.sender .blank { width: 42.4mm; }
+
+/* Back */
+.panel--back .line-art--swastik { width: 15.6mm; margin-top: 2.8mm; }
+.panel--back h3 { font-size: 22.6pt; }
+/* The baraat passes below the names. */
+.panel--back .scenery { position: absolute; inset: 159.8mm 19.8mm auto; height: 38.2mm; border-block: 0.42mm solid var(--ink-red); background: #f3d9a4; }
+.panel--back .town { display: none; }
+.panel--back .parade svg { width: 100%; bottom: 0; }
+.panel--back .kin-groups { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4.9mm 8.5mm; margin-top: 4.2mm; }
+.panel--back .kin--remembered { grid-column: 1 / -1; }
+.card .kin .blank { display: block; margin: 0 auto; }
+.panel--back .children { margin-top: 5.7mm; width: 100%; max-width: none; padding: 2.8mm 7.1mm 4.2mm; border: 0.49mm solid var(--ink-red); border-radius: 7.1mm; outline: 0.28mm solid var(--ink-red); outline-offset: -1.7mm; background: none; }
+.panel > .scan { position: absolute; top: 248.9mm; line-height: 1.5; }
+.scan a { color: var(--ink-red); }
+
+/* Ceremonies */
+.banners { width: 100%; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4.2mm; align-content: space-evenly; }
+/* Each card keeps its words in the middle of its inner frame, which lies between 13% and 79% of its height. */
+.banners li { --height: min(53mm, 214mm / var(--rows)); position: relative; display: flex; flex-direction: column; justify-content: center; height: var(--height); padding: calc(var(--height) * .13) 9mm calc(var(--height) * .21); line-height: 1.4; font-size: 11.3pt; }
+.banners li > * { position: relative; }
+.banners li > .line-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.banners li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 2.1mm); }
+.card .banners h3 { font-size: 18pt; line-height: 1.35; }
+.card .banners h3 small { font-size: 11.3pt; }
+/* Several ceremonies on one day share its card. */
+.card .shared { font-size: 10.4pt; line-height: 1.25; }
+.card .shared h3 { margin-top: .4mm; font-size: 14pt; line-height: 1.2; }
+/* Clear of the low strokes of the Hindi titles. */
+.card .banners .shared .rites { margin-top: 1.1mm; font-size: 9.4pt; }
+.card .banners .long { font-size: 14.5pt; }
+.card .banners .shared .long { font-size: 11.6pt; }
+.card .banners .rites:lang(en) { font-size: 9.4pt; }
+.card .crowded h3 { font-size: 12pt; }
+.card .banners .rites { display: block; margin: .9mm -2.8mm 0; font-size: 10.7pt; color: var(--ink-red); }
+.venue .blank { width: 84.9mm !important; }
+
+/* Invitation */
+.verse { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-inline: 16mm; }
+.verse .line-art { width: 12.7mm; }
+.card .salutation { align-self: start; font-weight: 600; color: var(--ink-red); }
+.card .couple-names { display: grid; grid-template-columns: 1fr 33.9mm 1fr; align-items: start; width: 100%; margin: 3.5mm 0; gap: 1.4mm; }
+.card .person { padding: 0; background: none; border: 0; outline: 0; }
+.card .person-name { font-size: 31.1pt; line-height: 1.5; }
+/* The lineage in two straight columns: what the relation is, then who. */
+.card .person { display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; row-gap: .8mm; align-items: baseline; text-align: left; }
+.card .person-name { grid-column: 1 / -1; text-align: center; }
+.card .lineage { display: contents; }
+.card .lineage > * { text-wrap: balance; font-size: 13pt; line-height: 1.45; }
+.card .lineage span { font-weight: 650; color: var(--ink-red); }
+.card .lineage .blank { width: 100%; }
+.tied .display { font-size: 17pt; }
+.panel--invitation { font-size: 14.8pt; }
+.auspicious { display: grid; margin-top: 2.8mm; padding: 0.85mm 12.7mm 1.7mm; border-block: 0.71mm double var(--gold); background: #fde7a9; line-height: 1.5; font-weight: 600; color: var(--ink-red); }
+.auspicious .display { font-size: 18.4pt; }
+.request, .opening-line { text-wrap: balance; padding-inline: 5.7mm; }
+.scene { flex: 0 1 70.7mm; min-height: 0; display: flex; align-items: end; justify-content: center; gap: 2.8mm; margin: auto 0; }
+.scene .couple { width: auto; height: 100%; }
+.scene .line-art { width: 28.3mm; }
+.scene .line-art:last-child { transform: scaleX(-1); }
+.panel--invitation .line-art--divider { width: 84.9mm; }
+.card .from { margin: 0; color: var(--ink-red); }
+
+/* In the PDF the card keeps the colour of its paper. Printing from this page leaves it white, to save ink. */
+.with-paper .card { --paper: #fff8e6; }
+@media print { .tools { display: none; } }
+@media screen {
+  .card { --paper: #fff8e6; min-width: 850px; padding-bottom: 8mm; background: #e6d5b8; }
+  .sheet { margin: 8mm auto; background: var(--paper); box-shadow: 0 6px 24px #30251f55; }
+  .tools { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .7rem 1rem; background: #5a1822; color: #fff3da; font-size: 1rem; }
+  .tools > :not(p) { display: inline-grid; place-items: center; min-height: 48px; padding: .2rem 1.2rem; border: 1px solid #f0c45c; border-radius: 4px; background: none; color: #fff3da; font: inherit; text-decoration: none; cursor: pointer; }
+  .tools > :first-child { background: #f0b93a; color: #4a121b; font-weight: 700; }
+  .tools p { width: 100%; text-align: center; }
+}
+/* A phone shows this page zoomed out, so its buttons are drawn larger. */
+/* A phone shows this page zoomed out, so its buttons are drawn larger, and they stay at the top to leave the screen to the card. */
+@media screen and (pointer: coarse) { .tools { position: static; font-size: 23pt; } .tools > :not(p) { min-height: 92px; } }
