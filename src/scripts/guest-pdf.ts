@@ -118,15 +118,16 @@ export async function makeGuestPdf({ lang, kind, pdfPath, invitationUrl, guest }
   await placePicture(pdf, address, isCard
     // Opaque, because this covers the lines for writing a name by hand.
     ? await drawText(address, [{ text: guest.address, font: CARD_TITLE, color: COLORS.cardInk, size: 7, lineHeight: 10.6 }], COLORS.cardPaper)
+    // Opaque too: the general copy has a welcome for everyone in this place.
     : await drawText(address, [
-      { text: ui[lang].to, font: body, color: COLORS.ink, size: 4, lineHeight: 7 },
-      { text: guest.address, font: display, color: COLORS.red, size: 6, lineHeight: 9 },
-    ]));
+      { text: ui[lang].to, font: body, color: COLORS.ink, size: 4, lineHeight: 6.5 },
+      { text: guest.address, font: display, color: COLORS.red, size: 7, lineHeight: 10 },
+    ], COLORS.sitePaper));
   if (message) {
     await placePicture(pdf, message, await drawText(message, [
       { text: guest.address, font: display, color: COLORS.red, size: 5.6, lineHeight: 9.5 },
       { text: guest.message, font: body, color: COLORS.ink, size: 4.2, lineHeight: 7.6 },
-    ]));
+    ], COLORS.sitePaper));
   }
   // An opaque background, because this one covers the general code.
   const qrCode = await QRCode.toDataURL(invitationUrl, { margin: 0, width: 1000, color: { dark: '#5a1822', light: isCard ? COLORS.cardPaper : COLORS.sitePaper } });

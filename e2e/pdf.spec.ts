@@ -29,7 +29,7 @@ test('the link page makes a PDF for one guest', async ({ page }) => {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-pdf=download]')]);
   expect(download.suggestedFilename()).toBe('vaibhav-priya-groom-hi-आदरणीय-रमेश-मामाजी-एवं-समस्त-परिवार.pdf');
   const { pageCount, links } = await readPdf(download);
-  expect(pageCount, 'cover, letter, eight ceremonies, family and closing').toBe(12);
+  expect(pageCount, 'A4 pages: cover, letter, three pages of ceremonies, and the families with the closing').toBe(6);
   expect(links).toEqual([(await page.locator('#link').innerText()).trim()]);
   await expect(page.locator('[data-pdf=download]')).toHaveAttribute('aria-busy', 'false');
 });

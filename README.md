@@ -41,7 +41,7 @@ The music is generated in the browser (`src/scripts/sound.ts`), so there is no r
 | Form | Where | What it is |
 |---|---|---|
 | Website | `/groom/` | The animated invitation |
-| Website PDF | Buttons at the end of the website, and `/link/` | A copy of the website in phone-shaped pages, for WhatsApp |
+| Website PDF | Buttons at the end of the website, and `/link/` | A copy of the website on A4 pages, to share on WhatsApp or print at home |
 | Patrika | `/groom/patrika/` | The traditional card for the post: four A4 pages, which also print as one folded sheet |
 
 Use `/bride/` or `/` in place of `/groom/`, and put `/en` in front for English. All three read the same content files.
