@@ -45,6 +45,13 @@ try {
             return isInPlace ? [`${about} enters the room kept for the guest`] : [];
           });
         });
+        // Each picture of a ceremony must stay inside its own panel, and so inside the page's border.
+        for (const art of document.querySelectorAll<HTMLElement>('.ceremony .art')) {
+          const box = art.getBoundingClientRect();
+          const panel = art.closest('.ceremony')!.getBoundingClientRect();
+          const isInside = box.left >= panel.left - 1 && box.right <= panel.right + 1 && box.top >= panel.top - 1 && box.bottom <= panel.bottom + 1;
+          if (!isInside) problems.push(`the picture for "${art.closest('.ceremony')!.querySelector('h3')!.textContent}" leaves its panel`);
+        }
         return { sheetCount: sheets.length, problems };
       });
       if (problems.length) throw new Error(`${path}: ${problems.join('; ')}.`);

@@ -32,20 +32,34 @@ const qrCode = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, color: {
 const places = PRINT_PLACES.book;
 const dateRange = `${firstDay.day}–${lastDay.day} ${lastDay.month} ${lastDay.year}`;
 
-/**
- * The ceremonies, a page at a time. A page holds three ceremonies; the Vivah takes the room of two, so that the
- * couple under the mandap can be drawn large.
- */
 const ROOM_ON_A_PAGE = 3;
 const isVivah = (event: WeddingEvent) => event.thread === 'gathbandhan';
+/** The Vivah takes the room of two ceremonies, so that the couple under the mandap can be drawn large. */
 const roomFor = (event: WeddingEvent) => (isVivah(event) ? 2 : 1);
-const ceremonyPages = events.reduce<WeddingEvent[][]>((pages, event) => {
-  const page = pages.at(-1);
-  const roomUsed = page?.reduce((sum, other) => sum + roomFor(other), 0) ?? ROOM_ON_A_PAGE;
-  if (roomUsed + roomFor(event) > ROOM_ON_A_PAGE) pages.push([event]);
-  else page!.push(event);
-  return pages;
-}, []);
+
+/**
+ * Shares the ceremonies out over pages, in order. Of the ways that use the fewest pages, it takes the most even one,
+ * so that no ceremony is left alone on a page while the pages before it are full.
+ */
+function layOutCeremonies(ceremonies: WeddingEvent[]): WeddingEvent[][] {
+  // A page costs more than any unevenness can, so fewer pages always win; empty room costs its square.
+  const PAGE_COST = 100;
+  // best[i] is the best layout of the first i ceremonies.
+  const best: { pages: WeddingEvent[][]; cost: number }[] = [{ pages: [], cost: 0 }];
+  for (let end = 1; end <= ceremonies.length; end++) {
+    let choice: (typeof best)[number] | undefined;
+    for (let start = end - 1; start >= 0; start--) {
+      const page = ceremonies.slice(start, end);
+      const emptyRoom = ROOM_ON_A_PAGE - page.reduce((sum, ceremony) => sum + roomFor(ceremony), 0);
+      if (emptyRoom < 0) break;
+      const cost = best[start]!.cost + PAGE_COST + emptyRoom ** 2;
+      if (!choice || cost < choice.cost) choice = { pages: [...best[start]!.pages, page], cost };
+    }
+    best.push(choice!);
+  }
+  return best.at(-1)!.pages;
+}
+const ceremonyPages = layOutCeremonies(events);
 const pageCount = 3 + ceremonyPages.length;
 
 /** The words for when a ceremony happens: its time once known, until then the part of the day. */
@@ -125,7 +139,7 @@ const getWhen = (event: WeddingEvent) => (event.start ? formatTime(lang, event.s
     </section>
 
     {ceremonyPages.map((pageEvents, pageIndex) => (
-      <section class="page page--ceremonies">
+      <section class:list={['page page--ceremonies', pageEvents.reduce((sum, event) => sum + roomFor(event), 0) < ROOM_ON_A_PAGE && 'page--roomy']}>
         <p class="running-head"><svg class="bud"><use href="#bud" /></svg>{t.events}<svg class="bud"><use href="#bud" /></svg></p>
         <span class="cord cord--mauli" aria-hidden="true"></span>
         <ol class="zone ceremony-list">
@@ -166,6 +180,7 @@ const getWhen = (event: WeddingEvent) => (event.start ? formatTime(lang, event.s
 
     <section class="page page--family">
       <Toran />
+      <Mandala />
       <div class="zone family-zone"><FamilySection lang={lang} view={view} invitation={invitation} /></div>
       <div class="closing-panel">
         <div class="closing-words">

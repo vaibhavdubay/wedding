@@ -54,12 +54,14 @@ html:lang(hi) .page--cover .kicker { letter-spacing: .04em; font-size: 1.7rem; }
 .page--cover .lamps .lamp:is(:nth-child(3), :nth-child(5)) { width: 13mm; }
 
 /* Letter: the shloka and the family's words, the couplet in the guest's place, then every day of the celebrations. */
-.letter-top { top: 17mm; height: 83mm; justify-content: center; gap: 2.6mm; }
-.letter-top .shloka { color: var(--maroon); font-size: 1.05rem; line-height: 1.7; }
-.letter-top h2 { color: var(--maroon); font-size: 2.9rem; }
-.letter-top .invite { max-width: 140mm; font-size: 1.15rem; line-height: 1.65; text-wrap: balance; }
-.letter-top .from { color: var(--maroon); font-weight: 600; }
-.verse p { color: var(--maroon); font: 1.12rem/1.75 'Tiro Devanagari Hindi', serif; white-space: pre-line; }
+.letter-top { top: 15mm; height: 86mm; justify-content: center; gap: 3mm; }
+.letter-top .shloka { color: var(--maroon); font-size: 1.2rem; line-height: 1.75; }
+.letter-top .shloka::after { content: ''; display: block; width: 46mm; height: 0; margin: 3mm auto 0; border-top: .35mm solid var(--gold); }
+.letter-top h2 { color: var(--maroon); font-size: 3.5rem; }
+.letter-top .invite { max-width: 150mm; font-size: 1.32rem; line-height: 1.65; text-wrap: balance; }
+.letter-top .from { color: var(--maroon); font-weight: 600; font-size: 1.1rem; }
+.verse { background: #fdebc855; }
+.verse p { color: var(--maroon); font: 1.4rem/1.8 'Tiro Devanagari Hindi', serif; white-space: pre-line; }
 .glance { top: 151mm; bottom: 20mm; justify-content: center; }
 .glance h2 { color: var(--maroon); font-size: 2rem; margin-bottom: 4mm; }
 .glance ol { list-style: none; width: 150mm; margin: 0; padding: 0; }
@@ -79,8 +81,12 @@ html:lang(hi) .running-head { letter-spacing: .02em; font-size: 1.2rem; }
 .page--ceremonies > .cord { position: absolute; left: 20mm; top: 21mm; bottom: 19mm; translate: -50%; box-shadow: none; }
 .ceremony-list { top: 21mm; bottom: 19mm; left: 28mm; right: 17mm; gap: 4.5mm; margin: 0; padding: 0; list-style: none; align-items: stretch; }
 .ceremony { position: relative; flex: 1 1 0; display: grid; grid-template-columns: 1fr 60mm; align-items: center; gap: 6mm; padding: 4mm 7mm; min-height: 0; text-align: left; color: var(--ink); border: .3mm solid #c49a5099; border-radius: 3mm; background: radial-gradient(48mm 48mm at calc(100% - 37mm) 50%, #fff6, transparent), var(--light); }
-.ceremony:nth-child(even) { grid-template-columns: 60mm 1fr; }
-.ceremony:nth-child(even) .art { order: -1; }
+/* Every other panel has its picture on the left; the Vivah is always one column, its couple below the words. */
+.ceremony:not(.ceremony--vivah):nth-child(even) { grid-template-columns: 60mm 1fr; }
+.ceremony:not(.ceremony--vivah):nth-child(even) .art { order: -1; }
+/* A fine inner line, as on a mounted picture. */
+.ceremony::before { content: ''; position: absolute; inset: 1.8mm; border: .2mm solid #fff9; border-radius: 2mm; pointer-events: none; }
+:is(.light-dusk, .light-fire, .light-sangeet, .light-royal, .light-leaf).ceremony::before { border-color: #f6d27a55; }
 .ceremony .knot { left: -8mm; top: 50%; width: 7mm; height: 6mm; translate: -50% -50%; box-shadow: none; }
 .ceremony .art { width: 52mm; justify-self: center; }
 .ceremony .art .mandala { opacity: .22; }
@@ -93,6 +99,12 @@ html:lang(hi) .running-head { letter-spacing: .02em; font-size: 1.2rem; }
 .ceremony :is(.venue, .others) { margin-top: 1.2mm; font-size: .88rem; opacity: .9; }
 .ceremony .pending { margin-top: 1.8mm; font-size: .78rem; }
 /* The Vivah: the couple under the mandap, drawn large in the light of the sacred fire. */
+/* With two ceremonies on a page, each has room for a larger picture and title. */
+.page--roomy .ceremony:not(.ceremony--vivah) { grid-template-columns: 1fr 76mm; }
+.page--roomy .ceremony:not(.ceremony--vivah):nth-child(even) { grid-template-columns: 76mm 1fr; }
+.page--roomy .ceremony .art { width: 70mm; }
+.page--roomy .ceremony h3 { font-size: 2.9rem; }
+.page--roomy .ceremony .about { font-size: 1.18rem; }
 .ceremony--vivah { grid-template-columns: 1fr; justify-items: center; gap: 3mm; padding: 6mm 8mm 0; text-align: center; background: radial-gradient(120mm 70mm at 50% 88%, #b3431a99, transparent), var(--light); }
 .ceremony--vivah .when { justify-content: center; text-align: left; }
 .ceremony--vivah h3 { font-size: 3.6rem; }
@@ -101,18 +113,20 @@ html:lang(hi) .running-head { letter-spacing: .02em; font-size: 1.2rem; }
 .ceremony--vivah .art--couple { order: 0 !important; width: 118mm; align-self: end; }
 
 /* Families, then the closing: words on the left, and the code to the full website on the right. */
-.family-zone { top: 44mm; bottom: 90mm; justify-content: center; }
+.page--family > .mandala { position: absolute; left: 25mm; top: 40mm; width: 160mm; color: var(--maroon); opacity: .07; }
+.family-zone { top: 40mm; bottom: 90mm; justify-content: center; }
 .book .family { width: 100%; padding: 0; }
-.book .family h2 { font-size: 3.2rem; margin: 2mm 0 5mm; }
-.book .family .shloka { color: var(--maroon); font-size: 1.05rem; line-height: 1.7; }
+.book .family h2 { font-size: 3.6rem; margin: 2mm 0 6mm; }
+.book .family .shloka { color: var(--maroon); font-size: 1.2rem; line-height: 1.75; }
 .book .couple-names { grid-template-columns: 1fr 1fr; gap: 7mm; }
 .book .person { padding: 7mm 4mm 5mm; }
-.book .family .person-name { font-size: 2.6rem; }
+.book .family .person-name { font-size: 2.9rem; }
+.book .person p:not(.person-name) { font-size: 1.1rem !important; }
 .book .family-people { margin-top: 7mm; }
 .book .kin-groups { grid-template-columns: repeat(4, 1fr); gap: 4mm; }
-.book .family h3 { font-size: 1.35rem; }
-.book .family p:not(.display) { font-size: 1.02rem; line-height: 1.55; }
-.book .children { margin-top: 7mm; padding: 3.5mm 7mm; }
+.book .family h3 { font-size: 1.5rem; }
+.book .family p:not(.display) { font-size: 1.1rem; line-height: 1.55; }
+.book .children { margin-top: 8mm; padding: 4mm 8mm; }
 .closing-panel { position: absolute; left: 18mm; right: 18mm; top: 212mm; height: 64mm; border: .3mm solid var(--gold); border-radius: 3mm; background: var(--light-dawn); }
 .closing-words { position: absolute; left: 8mm; top: 0; bottom: 0; width: 110mm; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.6mm; text-align: left; }
 .closing-words h2 { color: var(--maroon); font-size: 2.5rem; }
