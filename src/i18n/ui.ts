@@ -26,6 +26,12 @@ export const ui = {
     affection: '{family} का सस्नेह आमंत्रण', andFamily: 'एवं समस्त {family}',
     howToPrint: 'A4 काग़ज़ पर छापें। डाक के लिए PDF को Booklet (दोनों ओर) छापकर बीच से मोड़ दें।',
     time: 'समय', venue: 'स्थान', map: 'नक्शा देखें',
+    venueTitle: 'विवाह स्थल', directions: 'रास्ता देखिए', copyAddress: 'पता कॉपी करें',
+    travel: { train: 'रेल:', air: 'हवाई मार्ग:', road: 'सड़क:' },
+    addToCalendar: 'सभी तिथियाँ कैलेंडर में जोड़ें',
+    share: { title: 'यह निमंत्रण साझा करें', keep: 'सहेजकर रखिए', whatsapp: 'WhatsApp पर भेजिए', more: 'साझा करें', copy: 'लिंक कॉपी करें', copied: 'कॉपी हो गया', status: 'WhatsApp स्टेटस कार्ड' },
+    rsvp: { title: 'अपने आने की सूचना दीजिए', button: 'WhatsApp पर बताइए', message: 'जय श्री गणेश! वैभव एवं प्रिया के विवाह में हम अवश्य आएँगे। अतिथियों की संख्या: ' },
+    shortcuts: { name: 'सीधे देखिए', family: 'परिवार', share: 'साझा करें' },
   },
   en: {
     invocation: '॥ श्री गणेशाय नमः ॥', wedding: 'Shubh Vivah', with: 'with',
@@ -50,6 +56,12 @@ export const ui = {
     affection: 'With love from {family}', andFamily: 'and {family}',
     howToPrint: 'Print on A4 paper. For the post, print the PDF as a booklet on both sides and fold it down the middle.',
     time: 'Time', venue: 'Venue', map: 'Open map',
+    venueTitle: 'The wedding venue', directions: 'Get directions', copyAddress: 'Copy the address',
+    travel: { train: 'By train:', air: 'By air:', road: 'By road:' },
+    addToCalendar: 'Add all dates to calendar',
+    share: { title: 'Share this invitation', keep: 'Keep a copy', whatsapp: 'Send on WhatsApp', more: 'Share', copy: 'Copy the link', copied: 'Copied', status: 'WhatsApp status card' },
+    rsvp: { title: 'Let us know you are coming', button: 'Reply on WhatsApp', message: 'We will be there for the wedding of Vaibhav and Priya! Number of guests: ' },
+    shortcuts: { name: 'Go straight to', family: 'Families', share: 'Share' },
   },
 } as const;
 
@@ -63,6 +75,16 @@ export const getPatrikaPath = (lang: Lang, view: View) => `${getPagePath(lang, v
 
 /** The address of the pages the website's own PDF is printed from, for example /groom/book/. */
 export const getBookPath = (lang: Lang, view: View) => `${getPagePath(lang, view)}book/`;
+
+/** The page the preview and the status card are photographed from, for example /groom/poster/. */
+export const getPosterPath = (lang: Lang, view: View) => `${getPagePath(lang, view)}poster/`;
+
+/** The calendar file with every ceremony of one invitation. */
+export const getCalendarPath = (lang: Lang, view: View) => `${getPagePath(lang, view)}calendar.ics`;
+
+/** The picture beside a shared link, and the card for a WhatsApp status. Made by scripts/make-images.ts. */
+export type ImageKind = 'preview' | 'status';
+export const getImagePath = (lang: Lang, view: View, kind: ImageKind) => `/images/vaibhav-priya-${kind}-${view}-${lang}.jpg`;
 
 /** Every invitation: each view in each language. */
 export const INVITATIONS = (['hi', 'en'] as Lang[]).flatMap((lang) =>
@@ -88,6 +110,12 @@ export function getDateParts(lang: Lang, isoDate: string) {
   });
   const parts = Object.fromEntries(formatter.formatToParts(new Date(`${isoDate}T00:00:00Z`)).map(({ type, value }) => [type, value]));
   return parts as Record<'day' | 'month' | 'year' | 'weekday', string>;
+}
+
+/** The days of the celebrations, which fall in one month: "22–28 February 2027". */
+export function getDateRange(lang: Lang, { first, last }: { first: string; last: string }) {
+  const { day, month, year } = getDateParts(lang, last);
+  return `${getDateParts(lang, first).day}–${day} ${month} ${year}`;
 }
 
 /** Formats a 24-hour time the way it is spoken: "रात्रि 7:30 बजे" or "7:30 PM". */

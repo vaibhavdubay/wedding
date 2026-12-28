@@ -33,7 +33,7 @@ try {
         const problems = sheets.flatMap((sheet, i) => {
           const limit = sheet.getBoundingClientRect().bottom - EDGE;
           const shown = [...sheet.querySelectorAll<HTMLElement>(words)].map((element) => ({ element, box: element.getBoundingClientRect() })).filter(({ box }) => box.height > 0);
-          const places = [...sheet.querySelectorAll('.guest-place, .qr')].map((place) => ({ place, box: place.getBoundingClientRect() }));
+          const places = [...sheet.querySelectorAll('.guest-place, .qr, .scan, .panel--back .scenery')].map((place) => ({ place, box: place.getBoundingClientRect() }));
           return shown.flatMap(({ element, box }) => {
             const about = `"${element.textContent!.trim().slice(0, 30)}" on page ${i + 1}`;
             if (box.bottom > limit) return [`${about} reaches the edge`];
@@ -42,7 +42,7 @@ try {
             // The inner line of a banner is at four fifths of its height.
             const banner = element.closest('.banners li')?.getBoundingClientRect();
             if (banner && !element.matches('li') && box.bottom > banner.top + banner.height * 0.8) return [`${about} does not fit its banner`];
-            return isInPlace ? [`${about} enters the room kept for the guest`] : [];
+            return isInPlace ? [`${about} enters the room kept for the guest, the picture or the code`] : [];
           });
         });
         // Each picture of a ceremony must stay inside its own panel, and so inside the page's border.

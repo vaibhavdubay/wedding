@@ -1,0 +1,42 @@
+/* The preview for links (1200 by 630) and the card for a WhatsApp status (1080 by 1920). See layouts/Poster.astro. */
+.posters { width: 1200px; background: #888; }
+.posters * { animation: none !important; }
+.poster { position: relative; overflow: hidden; color: var(--ink); }
+.poster h1 { font-weight: 400; }
+[data-view='both'] .poster { --accent: #315b43; --accent-2: #a92e26; }
+.poster .invocation { color: inherit; }
+.poster-kicker { font-weight: 600; }
+
+.poster--preview {
+  display: grid; grid-template-columns: 1fr 560px; align-items: center; gap: 10px; width: 1200px; height: 630px; padding: 42px 46px 42px 56px;
+  color: #fff0dc; background: var(--zari) top left / 44px 30px repeat-x, var(--zari) bottom left / 44px 30px repeat-x, radial-gradient(520px 420px at 76% 74%, #b3431acc, transparent), linear-gradient(110deg, #5a1822, #2b0d11);
+}
+.poster--preview .poster-words { text-align: center; font-size: 27px; line-height: 1.5; }
+.poster--preview .invocation { font-size: 29px; color: #ffcf8a; }
+.poster--preview .poster-kicker { margin-top: 6px; font-size: 30px; }
+.poster--preview h1 { margin: 4px 0 8px; color: #ffc15e; font-size: 78px; line-height: 1.22; }
+.poster--preview h1 span { white-space: nowrap; }
+.poster--preview h1 small { display: block; color: #fff0dc; font-size: 34px; line-height: 1.1; }
+.poster--preview .poster-dates { color: #ffe2a0; font-size: 38px; font-weight: 700; }
+.poster--preview .couple { width: 100%; }
+
+.poster--status { width: 1080px; height: 1920px; text-align: center; background: radial-gradient(circle at 50% 18%, #fdebc8, transparent 46%), var(--ivory); }
+.poster--status .toran { display: block; zoom: 1.6; }
+.poster-idol { position: relative; display: flex; justify-content: center; align-items: end; gap: 34px; margin-top: 6px; }
+.poster-idol .mandala { position: absolute; left: 50%; top: -110px; width: 640px; translate: -50%; color: var(--maroon); opacity: .13; }
+.poster-idol .ganesha { position: relative; width: 290px; }
+.poster-idol .lamp { position: relative; width: 82px; }
+.poster--status .invocation { margin-top: 10px; color: var(--red); font-size: 36px; }
+.poster--status .poster-kicker { color: var(--ink); font-size: 42px; }
+.poster--status h1 { color: var(--maroon); font-size: 112px; line-height: 1.25; }
+.poster--status h1 span { display: block; }
+.poster--status h1 span:first-child { color: var(--accent); }
+.poster--status h1 span:last-child { color: var(--accent-2); }
+.poster--status h1 small { display: block; color: var(--ink); font-size: 44px; line-height: 1; }
+.poster--status .poster-dates { color: var(--maroon); font-size: 58px; font-weight: 700; line-height: 1.4; }
+.poster--status .poster-place { font-size: 36px; line-height: 1.5; }
+.poster-night { position: absolute; inset: auto 0 0; height: 650px; padding: 34px 60px 0; border-radius: 50% 50% 0 0 / 90px 90px 0 0; color: #fff0dc; background: var(--zari) bottom left / 66px 45px repeat-x, radial-gradient(600px 380px at 50% 50%, #b3431acc, transparent), #2b0d11; }
+.poster-night .couple { width: 530px; display: block; margin: 0 auto; }
+.poster-family { margin-top: 8px; font-size: 34px; line-height: 1.5; }
+.poster-family b { color: #ffc15e; }
+.poster-link { color: #ffe2a0; font: 600 30px/1.5 'Alegreya Sans', sans-serif; }

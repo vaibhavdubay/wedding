@@ -109,7 +109,7 @@ export async function makeGuestPdf({ lang, kind, pdfPath, invitationUrl, guest }
   if (!guest) return new File([generalPdf], `${pdfName}.pdf`, { type: 'application/pdf' });
 
   // Loaded only now, so guests who never ask for a PDF do not download the tools for it.
-  const [{ PDFDocument, PDFDict, PDFName, PDFString }, { default: QRCode }] = await Promise.all([import('pdf-lib'), import('qrcode')]);
+  const [{ PDFDocument, PDFDict, PDFHexString, PDFName, PDFString }, { default: QRCode }] = await Promise.all([import('pdf-lib'), import('qrcode')]);
   const pdf = await PDFDocument.load(generalPdf);
   const { address, message, qr } = PRINT_PLACES[kind];
   const { display, body } = FONTS[lang];
@@ -133,9 +133,12 @@ export async function makeGuestPdf({ lang, kind, pdfPath, invitationUrl, guest }
   const qrCode = await QRCode.toDataURL(invitationUrl, { margin: 0, width: 1000, color: { dark: '#5a1822', light: isCard ? COLORS.cardPaper : COLORS.sitePaper } });
   await placePicture(pdf, qr, qrCode);
 
+  // The link to the general invitation becomes the guest's own; the others, such as the map, stay as they are.
+  const generalUrl = invitationUrl.split('?')[0];
   for (const annotation of getPage(pdf, qr).node.Annots()?.asArray() ?? []) {
     const action = pdf.context.lookup(annotation, PDFDict).lookupMaybe(PDFName.of('A'), PDFDict);
-    action?.set(PDFName.of('URI'), PDFString.of(invitationUrl));
+    const address = action?.lookupMaybe(PDFName.of('URI'), PDFString, PDFHexString)?.decodeText();
+    if (address === generalUrl) action!.set(PDFName.of('URI'), PDFString.of(invitationUrl));
   }
 
   const guestName = guest.address.replace(/[^\p{L}\p{M}]+/gu, '-').replace(/^-|-$/g, '');

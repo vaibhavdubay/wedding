@@ -29,8 +29,9 @@ test('the link page makes a PDF for one guest', async ({ page }) => {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-pdf=download]')]);
   expect(download.suggestedFilename()).toBe('vaibhav-priya-groom-hi-आदरणीय-रमेश-मामाजी-एवं-समस्त-परिवार.pdf');
   const { pageCount, links } = await readPdf(download);
-  expect(pageCount, 'A4 pages: cover, letter, three pages of ceremonies, and the families with the closing').toBe(6);
-  expect(links).toEqual([(await page.locator('#link').innerText()).trim()]);
+  expect(pageCount, 'A4 pages: cover, letter, four pages of ceremonies, and the families with the closing').toBe(7);
+  expect(links.filter((link) => !link.includes('google.com/maps')), 'only the link to the invitation is personal').toEqual([(await page.locator('#link').innerText()).trim()]);
+  expect(links, 'the map to the venue is kept').toHaveLength(2);
   await expect(page.locator('[data-pdf=download]')).toHaveAttribute('aria-busy', 'false');
 });
 
@@ -39,7 +40,7 @@ test('a PDF link downloads the guest’s own PDF at once', async ({ page }) => {
   await page.goto('/en/bride/?to=friend.Amit#pdf');
   const download = await arrival;
   expect(download.suggestedFilename()).toBe('vaibhav-priya-bride-en-Dear-friend-Amit.pdf');
-  expect((await readPdf(download)).links[0]).toMatch(/\/en\/bride\/\?to=friend\.Amit$/);
+  expect((await readPdf(download)).links).toContainEqual(expect.stringMatching(/\/en\/bride\/\?to=friend\.Amit$/));
   await expect(page.locator('#opening')).toBeHidden();
 });
 

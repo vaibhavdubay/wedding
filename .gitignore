@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public/pdf/
+public/images/
 .astro/
 .wrangler/
 .env*

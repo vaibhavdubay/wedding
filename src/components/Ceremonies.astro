@@ -1,4 +1,6 @@
 ---
+import ArchWindow from './ArchWindow.astro';
+import Atmosphere from './Atmosphere.astro';
 import JoiningThread from './JoiningThread.astro';
 import Emblem from './Emblem.astro';
 import Ganesha from './Ganesha.astro';
@@ -13,6 +15,8 @@ import type { Venue, WeddingEvent } from '../lib/schema';
 interface Props { lang: Lang; events: WeddingEvent[]; venues: Venue[] }
 const { lang, events, venues } = Astro.props;
 const t = ui[lang];
+/** Where a mandala turns slowly behind the artwork. */
+const MANDALA_LIGHTS = ['saffron', 'henna', 'turmeric', 'rose', 'fire'];
 ---
 <section class="ceremonies" aria-labelledby="ceremonies">
   <h2 id="ceremonies" class="display"><span>{t.events}</span></h2>
@@ -30,6 +34,7 @@ const t = ui[lang];
           style={`--light:var(--light-${event.light});--previous-light:var(--light-${previousLight})`}
         >
           <Sky light={event.light} />
+          <Atmosphere light={event.light} />
           <Hangings light={event.light} />
           <Scenery light={event.light} sceneName={event.title[lang]} />
           {isVivah ? (
@@ -43,7 +48,8 @@ const t = ui[lang];
             </div>
           )}
           <article class="wrap event">
-            <div class="frame" data-stop={event.title[lang]}>
+            {/* The film waits while the henna is drawn. */}
+            <div class="frame" data-stop={event.title[lang]} data-rest={event.id === 'mehndi' ? 8500 : undefined}>
               <div class="words">
               <p class="when">
                 <strong>{date.day}</strong>
@@ -52,17 +58,18 @@ const t = ui[lang];
               <h3 class="display">{event.title[lang]}</h3>
               <p class="about">{event.text[lang]}</p>
               {event.rites.length > 0 && <ul class="rites">{event.rites.map((rite) => <li>{rite[lang]}</li>)}</ul>}
-              {(event.start || venue) && (
-                <dl>
+              {(event.start || venue) && <dl>
                   {event.start && (<div><dt>{t.time}</dt><dd>{formatTime(lang, event.start)}</dd></div>)}
-                  {venue && (<div><dt>{t.venue}</dt><dd>{venue.name[lang]}{venue.mapUrl && <a href={venue.mapUrl}>{t.map}</a>}</dd></div>)}
-                </dl>
-              )}
+                  {venue && (<div><dt>{t.venue}</dt><dd>{venue.name[lang]}{venue.mapUrl && <a href={venue.mapUrl} target="_blank" rel="noopener">{t.map}</a>}</dd></div>)}
+              </dl>}
               {others.length > 0 && <p class="others">{t.sameDay}: {others.map((other) => <a href={`#${other.id}`}>{other.title[lang]}</a>)}</p>}
               {event.status === 'draft' && <p class="pending">{t.unconfirmed}</p>}
             </div>
-            <div class:list={['art', isVivah && 'art--couple']}>
-              {isVivah ? <CoupleScene /> : (<><Mandala />{event.emblem === 'ganesh' ? <Ganesha /> : <Emblem name={event.emblem} />}</>)}
+            <div class:list={['art', isVivah ? 'art--couple' : 'art--window']}>
+              {MANDALA_LIGHTS.includes(event.light) && <Mandala />}
+              {isVivah ? <CoupleScene /> : (
+                <ArchWindow id={event.id} light={event.light}>{event.emblem === 'ganesh' ? <Ganesha /> : <Emblem name={event.emblem} />}</ArchWindow>
+              )}
             </div>
             </div>
           </article>

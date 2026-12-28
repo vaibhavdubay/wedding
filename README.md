@@ -58,15 +58,22 @@ A named guest gets their own copy, with their name and link on it. The website P
 
 The PDFs are made in the browser and nothing is uploaded. `src/lib/print-places.ts` says where the guest's details go.
 
-## Names still to fill in
+## Sharing, calendar and venue
 
-Dotted lines in the draft mark what is missing. The live site leaves out any line that is still empty.
+- **Preview and status card:** `npm run build` photographs `/groom/poster/` and the others into `dist/images`: the picture WhatsApp shows beside a link, and an upright card for a WhatsApp status.
+- **Calendar:** `/groom/calendar.ics` holds that side's ceremonies. One button beside the venue adds them all, on Android and iPhone. A ceremony with no time is a whole-day entry.
+- **Venue:** the scene, map link and ways to get there come from `content/venues.yaml`. Only the Vivah is at Kamla Shree Resort. For each other ceremony, add its place to `venues.yaml` and name it under `venue` in `events.yaml`; until then its place is simply not shown.
+- **Contact:** fill in `contact` in `groom.yaml` or `bride.yaml` and a "Reply on WhatsApp" button appears beside the venue.
+
+## Details still to fill in
+
+`npm run check:live` lists them. The live site leaves out any line that is still empty; a draft shows dotted lines.
 
 | What | File |
 |---|---|
 | Grandparents, parents and home of the couple | `content/wedding.yaml` |
 | विनीत, स्वागताकांक्षी, दर्शनाभिलाषी, स्वर्ग से आशीर्वाद, बाल मनुहार, प्रेषक, baraat note | `content/families/groom.yaml`, `bride.yaml` |
-| Times, venue, tithi and rites of each ceremony | `content/events.yaml` |
+| Times (`start`, `end`), venue, tithi and rites of each ceremony | `content/events.yaml` |
 | Venue names and maps | `content/venues.yaml` |
 
 ## Choosing the ceremonies
@@ -74,7 +81,7 @@ Dotted lines in the draft mark what is missing. The live site leaves out any lin
 `content/events.yaml` holds every ceremony, with wording in both languages, artwork and colours.
 **A ceremony appears once it has a date**, on the website, in the PDF and on the patrika. Set `date: null` to take one away.
 
-- Not in use yet: वरीक्षा, सगाई, लगन, गणेश पूजन, कथा एवं हवन, भात, वधू प्रवेश, आशीर्वाद समारोह (reception), चौथी.
+- Not in use yet: हल्दी, वरीक्षा, सगाई, लगन, गणेश पूजन, कथा एवं हवन, भात, वधू प्रवेश, आशीर्वाद समारोह (reception), चौथी.
 - `sides` says whose invitation it is in, and `part` (morning, noon, evening, night) is shown until the time is known.
 - Several ceremonies may share a date. The website gives each its own scene and links them; the patrika puts them on one card.
 - For a date outside 22 to 28 February, change the dates in `content/wedding.yaml` too.
@@ -94,7 +101,7 @@ Build on this computer rather than in Cloudflare, because printing the PDFs need
 ## Draft and live
 
 `stage: draft` in `content/wedding.yaml` shows everything, with a Draft label.
-`stage: live` hides unconfirmed ceremonies and refuses to build while required details are missing.
+`stage: live`, in use since 25 December 2026, refuses to build while required details are missing or a dated ceremony is still a draft.
 
 ## Browser tests
 

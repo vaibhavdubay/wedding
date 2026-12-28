@@ -123,7 +123,7 @@ html:lang(hi) .running-head { letter-spacing: .02em; font-size: 1.2rem; }
 .book .family .person-name { font-size: 2.9rem; }
 .book .person p:not(.person-name) { font-size: 1.1rem !important; }
 .book .family-people { margin-top: 7mm; }
-.book .kin-groups { grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.book .kin-groups { grid-template-columns: repeat(auto-fit, minmax(36mm, 1fr)); gap: 4mm; }
 .book .family h3 { font-size: 1.5rem; }
 .book .family p:not(.display) { font-size: 1.1rem; line-height: 1.55; }
 .book .children { margin-top: 8mm; padding: 4mm 8mm; }
@@ -138,3 +138,8 @@ html:lang(hi) .running-head { letter-spacing: .02em; font-size: 1.2rem; }
 
 /* Fixed elements repeat on every printed page, which is what a draft mark should do. */
 .book .draft { top: auto; bottom: 3mm; left: auto; right: 3mm; font-size: .7rem; opacity: .75; }
+
+/* The windows stand still on paper, and need no sky behind them. */
+.book .art--window::before { display: none; }
+.cover-place { margin-top: 1mm; font-size: 1.15rem; font-weight: 600; }
+.closing-place { font-size: 1.05rem; line-height: 1.5; }

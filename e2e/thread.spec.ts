@@ -2,7 +2,7 @@ import { expect, skipOpening, test } from './visit.ts';
 
 for (const [screen, width, height] of [['phone', 390, 800], ['monitor', 2544, 1300]] as const) {
   test(`the thread is never broken on a ${screen}`, async ({ page }) => {
-    test.slow(); // The whole page is scrolled, and WebKit draws it without a graphics card here.
+    test.setTimeout(180_000); // The whole page is scrolled, and WebKit draws it without a graphics card here.
     await skipOpening(page);
     await page.setViewportSize({ width, height });
     await page.goto('/groom/');

@@ -6,9 +6,9 @@ import Mandala from './Mandala.astro';
 import Sky from './Sky.astro';
 import { getDateParts, ui } from '../i18n/ui';
 import { groupByDay, type Lang } from '../lib/content';
-import type { Family, Wedding, WeddingEvent } from '../lib/schema';
-interface Props { lang: Lang; names: [string, string]; wedding: Wedding; family: Family; events: WeddingEvent[] }
-const { lang, names, wedding, family, events } = Astro.props;
+import type { Family, Venue, Wedding, WeddingEvent } from '../lib/schema';
+interface Props { lang: Lang; names: [string, string]; wedding: Wedding; family: Family; events: WeddingEvent[]; mainVenue?: Venue; weddingLine: string }
+const { lang, names, wedding, family, events, mainVenue, weddingLine } = Astro.props;
 const t = ui[lang];
 const firstDay = getDateParts(lang, wedding.dates.first);
 const lastDay = getDateParts(lang, wedding.dates.last);
@@ -32,6 +32,7 @@ const units = Object.entries(t.units);
         <strong>{firstDay.day}–{lastDay.day}</strong>
         <span>{lastDay.month} {lastDay.year}</span>
       </p>
+      {mainVenue && <p class="hero-place"><a href="#venue">{/* The venue's name stays on one line. */}{weddingLine.replace(mainVenue.name[lang], (name) => name.replaceAll(' ', '\u00a0'))}</a></p>}
       {/* The days of the celebrations, each leading to its first ceremony. The Vivah shines. */}
       <ol class="week">
         {groupByDay(events).map(([event, ...others], i) => {
@@ -55,6 +56,12 @@ const units = Object.entries(t.units);
       </div>
       <p class="invite">{family.invitation[lang]}</p>
       <p class="from">{family.familyName[lang]}</p>
+      <nav class="shortcuts" aria-label={t.shortcuts.name}>
+        <a href="#ceremonies">{t.events}</a>
+        {mainVenue && <a href="#venue">{t.venueTitle}</a>}
+        <a href="#family">{t.shortcuts.family}</a>
+        <a href="#share">{t.shortcuts.share}</a>
+      </nav>
     </div>
   </div>
   <span class="cord hero-cord" aria-hidden="true"></span>

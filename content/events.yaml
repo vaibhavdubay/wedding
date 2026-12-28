@@ -1,7 +1,7 @@
 # One entry per ceremony. Guests see them by date, and in the order of this file within a day.
 # A ceremony with "date: null" is not shown anywhere. The second half of the file holds more ceremonies,
 # ready to use: give one a date and it appears on the website, in the PDF and on the patrika.
-# Several ceremonies may share a day, such as Mehndi and Sangeet; each then names the others.
+# Several ceremonies may share a day, such as Mehandi and Sangeet; each then names the others.
 #   status     draft | confirmed
 #   start/end  24-hour time such as 19:30, or null until known
 #   endDate    only if it ends on a later day
@@ -12,11 +12,13 @@
 #   groom/bride  optional title, text or rites for that side only
 #   light, thread, emblem  the artwork; safe to leave alone
 
+# The days were given by the groom on 25 December 2026. Times are still to come: fill in "start".
+# Only the Vivah is at Kamla Shree Resort. The others are elsewhere: add each place to venues.yaml, then name it in "venue".
 # The tithis are those at sunrise, worked out by calculation; the panditji should check them.
 # The rites follow common UP custom. Remove or reword any that your families do not do.
 
 - id: tilak
-  status: draft
+  status: confirmed
   date: 2027-02-22
   tithi: { hi: फाल्गुन कृष्ण द्वितीया, en: "Phalgun Krishna 2" }
   start: null
@@ -33,15 +35,15 @@
   rites: [{ hi: गणेश पूजन, en: Ganesh Pujan }, { hi: तिलकोत्सव, en: Tilakotsav }]
   groom:
     text:
-      hi: मिश्रा परिवार का हमारे आँगन में स्वागत है। चि. वैभव के तिलक में आप भी आशीर्वाद देने पधारें।
-      en: We welcome the Mishra family to our home. Join us in blessing Vaibhav at his tilak.
+      hi: मिश्रा परिवार के स्वागत में हमारे साथ रहिए और चि. वैभव को तिलक पर आशीर्वाद दीजिए।
+      en: Join us in welcoming the Mishra family, and in blessing Vaibhav at his tilak.
   bride:
     text:
       hi: हमारा परिवार चि. वैभव का तिलक चढ़ाने जाएगा। इस शुभारंभ में आपका साथ चाहिए।
       en: Our family goes to offer the tilak to Vaibhav. We would love to have you with us.
 
 - id: mangar-mati
-  status: draft
+  status: confirmed
   date: 2027-02-23
   tithi: { hi: फाल्गुन कृष्ण तृतीया, en: "Phalgun Krishna 3" }
   start: null
@@ -57,33 +59,25 @@
     en: With songs and music, the women of the house bring home the auspicious earth.
   rites: [{ hi: माटी पूजन, en: Mati Pujan }, { hi: मंगल गीत, en: Mangal Geet }]
 
-- id: haldi
-  status: draft
+- id: mandap
+  status: confirmed
   date: 2027-02-24
   tithi: { hi: फाल्गुन कृष्ण चतुर्थी, en: "Phalgun Krishna 4" }
   start: null
   end: null
   venue: null
   sides: [groom, bride]
-  light: turmeric
+  light: leaf
   thread: mauli
-  emblem: haldi
-  title: { hi: हल्दी, en: Haldi }
+  emblem: mandap
+  title: { hi: मंडप छाजन एवं मातृका पूजन, en: Mandap Chhajan and Matrika Pujan }
   text:
-    hi: हल्दी, हँसी और अपनों का स्नेह।
-    en: Turmeric, laughter and the affection of family.
-  rites: [{ hi: तेल पूजन, en: Tel Pujan }, { hi: हरिद्रालेपन, en: Haldi }]
-  groom:
-    text:
-      hi: चि. वैभव को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
-      en: Come and put haldi on Vaibhav. Yellow clothes are very welcome.
-  bride:
-    text:
-      hi: आयु. प्रिया को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
-      en: Come and put haldi on Priya. Yellow clothes are very welcome.
+    hi: मंडप छाया जाता है और मातृकाओं तथा पूर्वजों का आशीर्वाद लिया जाता है।
+    en: The mandap is raised and roofed, and the blessings of the Matrikas and the ancestors are sought.
+  rites: [{ hi: मंडप छाजन, en: Mandap Chhajan }, { hi: मातृका पूजन, en: Matrika Pujan }]
 
 - id: upanayan
-  status: draft
+  status: confirmed
   date: 2027-02-25
   tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
   start: null
@@ -100,32 +94,36 @@
   rites: [{ hi: यज्ञोपवीत धारण, en: Yagyopavit }, { hi: भिक्षाटन, en: Bhikshatan }]
 
 - id: mehndi
-  status: draft             # added on the bride's free day; the date is a suggestion
-  date: 2027-02-25
-  tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
+  status: confirmed
+  date: 2027-02-26
+  tithi: { hi: फाल्गुन कृष्ण षष्ठी, en: "Phalgun Krishna 6" }
   part: noon
   start: null
   end: null
   venue: null
-  sides: [bride]
+  sides: [groom, bride]
   light: henna
   thread: mauli
   emblem: mehndi
-  title: { hi: मेहंदी, en: Mehndi }
+  title: { hi: मेहंदी, en: Mehandi }
   text:
-    hi: आयु. प्रिया के हाथों में मेहंदी रचेगी। गीत, गपशप और ढेर सारी हँसी के बीच आप भी हाथ सजाइए।
-    en: Henna for Priya, and for you too, with songs, stories and a lot of laughter.
-  rites: [{ hi: मेहंदी रस्म, en: Mehndi }, { hi: मंगल गीत, en: Mangal Geet }]
+    hi: हाथों में मेहंदी रचेगी। गीत, गपशप और ढेर सारी हँसी के बीच आप भी हाथ सजाइए।
+    en: Hands bright with henna, with songs, stories and a lot of laughter. Come and have yours done too.
+  rites: [{ hi: मेहंदी रस्म, en: Mehandi }, { hi: मंगल गीत, en: Mangal Geet }]
+  bride:
+    text:
+      hi: आयु. प्रिया के हाथों में मेहंदी रचेगी। गीत, गपशप और ढेर सारी हँसी के बीच आप भी हाथ सजाइए।
+      en: Henna for Priya, and for you too, with songs, stories and a lot of laughter.
 
 - id: sangeet
-  status: draft             # same day as the Mehndi; also a suggestion
-  date: 2027-02-25
-  tithi: { hi: फाल्गुन कृष्ण पंचमी, en: "Phalgun Krishna 5" }
+  status: confirmed
+  date: 2027-02-26
+  tithi: { hi: फाल्गुन कृष्ण षष्ठी, en: "Phalgun Krishna 6" }
   part: evening
   start: null
   end: null
   venue: null
-  sides: [bride]
+  sides: [groom, bride]
   light: sangeet
   thread: mauli
   emblem: sangeet
@@ -135,25 +133,8 @@
     en: An evening of dholak, dance and song. Keep one song of your own ready.
   rites: [{ hi: ढोलक गीत, en: Dholak Geet }, { hi: नृत्य, en: Dance }]
 
-- id: mandap
-  status: draft             # added to follow UP tradition; was a rest day
-  date: 2027-02-26
-  tithi: { hi: फाल्गुन कृष्ण षष्ठी, en: "Phalgun Krishna 6" }
-  start: null
-  end: null
-  venue: null
-  sides: [groom, bride]
-  light: leaf
-  thread: mauli
-  emblem: mandap
-  title: { hi: मंडप एवं मातृ पूजन, en: Mandap and Matri Pujan }
-  text:
-    hi: मंडप सजता है और मातृ शक्ति तथा पूर्वजों का आशीर्वाद लिया जाता है।
-    en: The mandap is raised, and the blessings of the mothers and ancestors are sought.
-  rites: [{ hi: मंडपाच्छादन, en: Mandapachchhadan }, { hi: मातृका पूजन, en: Matrika Pujan }, { hi: मायन, en: Mayan }]
-
 - id: baraat
-  status: draft
+  status: confirmed
   date: 2027-02-27
   tithi: { hi: फाल्गुन कृष्ण सप्तमी, en: "Phalgun Krishna 7" }
   start: null
@@ -163,33 +144,33 @@
   light: dusk
   thread: mauli
   emblem: baraat
-  title: { hi: बारात, en: Baraat }
+  title: { hi: बारात, en: Baarat }
   text:
     hi: ढोल-बाजे के साथ बारात चलती है और वधू पक्ष द्वार पर स्वागत करता है।
-    en: The baraat sets out to the sound of drums, and the bride's family welcomes it at the door.
-  rites: [{ hi: परछन, en: Parchhan }, { hi: बारात, en: Baraat }, { hi: द्वारचार, en: Dwarchar }]
+    en: The baarat sets out to the sound of drums, and the bride's family welcomes it at the door.
+  rites: [{ hi: परछन, en: Parchhan }, { hi: बारात, en: Baarat }, { hi: द्वारचार, en: Dwarchar }]
   groom:
-    title: { hi: बारात प्रस्थान, en: Baraat Prasthan }
+    title: { hi: बारात प्रस्थान, en: Baarat Prasthan }
     text:
       hi: ढोल-बाजे तैयार हैं। वर के संग बारात में चलिए।
       en: The drums are ready. Come, walk with the groom.
-    rites: [{ hi: परछन, en: Parchhan }, { hi: बारात प्रस्थान, en: Baraat sets out }]
+    rites: [{ hi: परछन, en: Parchhan }, { hi: बारात प्रस्थान, en: Baarat sets out }]
   bride:
-    title: { hi: बारात स्वागत एवं द्वारपूजा, en: Baraat Swagat and Dwar Puja }
+    title: { hi: बारात स्वागत एवं द्वारपूजा, en: Baarat Swagat and Dwar Puja }
     text:
       hi: द्वार पर बारात का स्वागत करने हमारे साथ खड़े रहिए।
-      en: Stand with us at the door as we welcome the baraat.
-    rites: [{ hi: बारात स्वागत, en: Baraat Swagat }, { hi: द्वारचार, en: Dwarchar }, { hi: प्रीतिभोज, en: Preetibhoj }]
+      en: Stand with us at the door as we welcome the baarat.
+    rites: [{ hi: बारात स्वागत, en: Baarat Swagat }, { hi: द्वारचार, en: Dwarchar }, { hi: प्रीतिभोज, en: Preetibhoj }]
 
 - id: vivah
-  status: draft             # added; the night of the 27th is an assumption
+  status: confirmed
   date: 2027-02-27
   endDate: 2027-02-28
   tithi: { hi: फाल्गुन कृष्ण सप्तमी, en: "Phalgun Krishna 7" }
   part: night
   start: null
   end: null
-  venue: null
+  venue: kamla-shree
   sides: [groom, bride]
   light: fire
   thread: gathbandhan
@@ -201,7 +182,7 @@
   rites: [{ hi: जयमाल, en: Jaimal }, { hi: पाणिग्रहण, en: Panigrahan }, { hi: सप्तपदी, en: Saptapadi }, { hi: सिंदूरदान, en: Sindoordan }]
 
 - id: bidai
-  status: draft
+  status: confirmed
   date: 2027-02-28
   tithi: { hi: फाल्गुन कृष्ण अष्टमी, en: "Phalgun Krishna 8" }
   start: null
@@ -229,6 +210,31 @@
 # ---------------------------------------------------------------------------------------------------
 # More ceremonies, not shown until they have a date. A date outside 22-28 February also needs the dates
 # in wedding.yaml to be changed.
+
+- id: haldi
+  status: draft
+  date: null
+  tithi: null
+  start: null
+  end: null
+  venue: null
+  sides: [groom, bride]
+  light: turmeric
+  thread: mauli
+  emblem: haldi
+  title: { hi: हल्दी, en: Haldi }
+  text:
+    hi: हल्दी, हँसी और अपनों का स्नेह।
+    en: Turmeric, laughter and the affection of family.
+  rites: [{ hi: तेल पूजन, en: Tel Pujan }, { hi: हरिद्रालेपन, en: Haldi }]
+  groom:
+    text:
+      hi: चि. वैभव को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
+      en: Come and put haldi on Vaibhav. Yellow clothes are very welcome.
+  bride:
+    text:
+      hi: आयु. प्रिया को हल्दी लगाने आइए। पीले वस्त्र पहनें तो और भी अच्छा।
+      en: Come and put haldi on Priya. Yellow clothes are very welcome.
 
 - id: roka
   status: draft

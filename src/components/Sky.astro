@@ -1,6 +1,8 @@
 ---
 /* What is in the air at each hour: rays of the morning sun, turmeric petals, fireflies around the mandap,
    leaves and rose petals, lights and fireworks for the baraat and the reception, stars and sparks for the Vivah. */
+/* Lights that twinkle are gathered into two or three groups that share one animation each (.together): a phone redraws
+   every animated thing in every frame, and dozens of them made these scenes stutter. */
 interface Props { light: string }
 const { light } = Astro.props;
 /** A repeatable stand-in for Math.random, from 0 to 1, so every build draws the same sky. */
@@ -17,12 +19,12 @@ const FIREWORKS = [[14, 26, '#ffd36b'], [72, 18, '#ff8f5a'], [44, 34, '#f7a8c4']
 )}
 {['turmeric', 'henna', 'rose'].includes(light) && (
   <div class={`sky falling falling--${light}`} aria-hidden="true">
-    {scatter(16, 31).map((petal) => <i style={`left:${petal.x.toFixed(1)}%;--drift:${(petal.y - 50).toFixed(0)}px;animation-delay:-${(petal.delay * 2.5).toFixed(1)}s`} />)}
+    {scatter(8, 31).map((petal) => <i style={`left:${petal.x.toFixed(1)}%;--drift:${(petal.y - 50).toFixed(0)}px;animation-delay:-${(petal.delay * 2.5).toFixed(1)}s`} />)}
   </div>
 )}
 {light === 'leaf' && (
   <div class="sky fireflies" aria-hidden="true">
-    {scatter(18, 43).map((fly) => <i style={`left:${fly.x.toFixed(1)}%;top:${fly.y.toFixed(1)}%;--drift:${(fly.x - 50).toFixed(0)}px;animation-delay:-${(fly.delay * 1.6).toFixed(1)}s`} />)}
+    {scatter(9, 43).map((fly) => <i style={`left:${fly.x.toFixed(1)}%;top:${fly.y.toFixed(1)}%;--drift:${(fly.x - 50).toFixed(0)}px;animation-delay:-${(fly.delay * 1.6).toFixed(1)}s`} />)}
   </div>
 )}
 {['dusk', 'royal'].includes(light) && (
@@ -36,17 +38,25 @@ const FIREWORKS = [[14, 26, '#ffd36b'], [72, 18, '#ff8f5a'], [44, 34, '#f7a8c4']
 )}
 {['dusk', 'fire', 'sangeet', 'royal'].includes(light) && (
   <div class="sky stars" aria-hidden="true">
-    {scatter(32, light === 'dusk' ? 7 : 19).map((star) => <i style={`left:${star.x.toFixed(1)}%;top:${star.y.toFixed(1)}%;animation-delay:-${star.delay.toFixed(1)}s`} />)}
+    {[0, 1, 2].map((group) => (
+      <div class="together" style={`--i:${group}`}>
+        {scatter(33, light === 'dusk' ? 7 : 19).filter((_, i) => i % 3 === group).map((star) => <i style={`left:${star.x.toFixed(1)}%;top:${star.y.toFixed(1)}%`} />)}
+      </div>
+    ))}
   </div>
 )}
 {['dusk', 'sangeet', 'royal'].includes(light) && (
   <div class="sky bulbs" aria-hidden="true">
     <svg viewBox="0 0 63 46" preserveAspectRatio="none"><path d={`M${Array.from({ length: 64 }, (_, i) => `${i} ${(Math.abs(Math.sin((i / 63) * Math.PI * 3)) * 46).toFixed(1)}`).join('L')}`} /></svg>
-    {Array.from({ length: 22 }, (_, i) => <i style={`--i:${i};--sag:${(Math.abs(Math.sin((i / 21) * Math.PI * 3)) * 46).toFixed(0)}px`} />)}
+    {[0, 1].map((group) => (
+      <div class="together" style={`--i:${group}`}>
+        {Array.from({ length: 22 }, (_, i) => i % 2 === group && <i style={`--i:${i};--sag:${(Math.abs(Math.sin((i / 21) * Math.PI * 3)) * 46).toFixed(0)}px`} />)}
+      </div>
+    ))}
   </div>
 )}
 {light === 'fire' && (
   <div class="sky sparks" aria-hidden="true">
-    {scatter(18, 5).map((spark) => <i style={`--x:${(spark.x - 50).toFixed(0)}px;--drift:${(spark.y - 50).toFixed(0)}px;animation-delay:-${spark.delay.toFixed(1)}s`} />)}
+    {scatter(9, 5).map((spark) => <i style={`--x:${(spark.x - 50).toFixed(0)}px;--drift:${(spark.y - 50).toFixed(0)}px;animation-delay:-${spark.delay.toFixed(1)}s`} />)}
   </div>
 )}

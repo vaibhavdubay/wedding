@@ -8,6 +8,7 @@ import { setUpPdfButtons } from './pdf-buttons';
 import { describeInvitation, personalisePage } from './personalise';
 import type { PetalShower } from './petals';
 import { createPlayer } from './player';
+import { setUpSharing } from './share';
 import { createSound } from './sound';
 
 const PETALS = { opening: 70, wedding: 90, button: 80 };
@@ -43,7 +44,31 @@ function watchScenes() {
   const artworkObserver = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) target.classList.toggle('awake', isIntersecting);
   }, { rootMargin: '10% 0px' });
-  for (const scene of document.querySelectorAll('.hero, .mangal, .title, .band, .family')) artworkObserver.observe(scene);
+  for (const scene of document.querySelectorAll('.hero, .mangal, .title, .band, .place, .family')) artworkObserver.observe(scene);
+
+  // The background holds still while the page moves, so that a phone can spend its whole effort on a smooth scroll.
+  let settling = 0;
+  addEventListener('scroll', () => {
+    if (settling) clearTimeout(settling);
+    else document.documentElement.classList.add('is-scrolling');
+    settling = window.setTimeout(() => {
+      settling = 0;
+      document.documentElement.classList.remove('is-scrolling');
+    }, 140);
+  }, { passive: true });
+
+  // The henna is drawn afresh each time a guest comes to it, and only once the hands are well in view.
+  const hands = document.querySelector('.emblem--mehndi');
+  if (hands) {
+    hands.classList.add('draws');
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.5) hands.classList.add('is-seen');
+      else if (!entry.isIntersecting && hands.classList.contains('is-seen')) {
+        hands.classList.remove('is-seen');
+        for (const animation of hands.getAnimations({ subtree: true })) animation.currentTime = 0;
+      }
+    }, { threshold: [0, 0.5] }).observe(hands);
+  }
 
   const weddingKnot = document.querySelector('.gathbandhan');
   if (!weddingKnot) return;
@@ -73,6 +98,7 @@ setUpOpening({
   onFilmStart: () => { if (!prefersReducedMotion) void player.play(FIRST_SCENE_REST); },
 });
 startCountdown();
+setUpSharing();
 watchScenes();
 
 const invitation = describeInvitation(personal, 'book');

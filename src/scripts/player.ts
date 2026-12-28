@@ -51,7 +51,7 @@ export function createPlayer({ prefersReducedMotion, onSceneChange }: PlayerOpti
 
   const stops: Stop[] = [...document.querySelectorAll<HTMLElement>('[data-stop]')].map((element) => {
     const wordCount = element.textContent!.trim().split(/\s+/).length;
-    return { element, sceneName: element.dataset.stop!, restTime: 1400 + Math.min(3600, wordCount * 110) };
+    return { element, sceneName: element.dataset.stop!, restTime: Math.max(1400 + Math.min(3600, wordCount * 110), Number(element.dataset.rest ?? 0)) };
   });
   // Backdrops come before the words in the page but can lie below them, so the order on screen decides.
   stops.sort((a, b) => a.element.getBoundingClientRect().top - b.element.getBoundingClientRect().top);
@@ -67,12 +67,18 @@ export function createPlayer({ prefersReducedMotion, onSceneChange }: PlayerOpti
   const lastScrollPosition = () => document.documentElement.scrollHeight - innerHeight;
   const jumpTo = (top: number) => scrollTo({ top, behavior: 'instant' });
 
+  let knownViews: View[] | null = null;
+  let isReflecting = false;
+
+  /** The places where the film rests, measured again only after the layout has changed. */
+  const getViews = () => (knownViews ??= measureViews());
+
   /**
-   * The places where the film rests, in order down the page. Worked out each time, because the layout follows the
+   * Works out the places where the film rests, in order down the page. The layout follows the
    * screen: a scene is centred between the top labels and the controls, and one too tall for that space also gets a
    * second place at its foot.
    */
-  function getViews(): View[] {
+  function measureViews(): View[] {
     const labelBottoms = [...document.querySelectorAll(TOP_LABELS)].map((label) => label.getBoundingClientRect().bottom);
     const topRoom = Math.max(0, ...labelBottoms);
     const freeHeight = innerHeight - panel.offsetHeight - topRoom;
@@ -166,7 +172,7 @@ export function createPlayer({ prefersReducedMotion, onSceneChange }: PlayerOpti
   function reflectScroll() {
     const progress = scrollY / Math.max(1, lastScrollPosition());
     scrubber.value = String(Math.round(progress * Number(scrubber.max)));
-    panel.style.setProperty('--played', `${progress * 100}%`);
+    scrubber.style.setProperty('--played', `${progress * 100}%`);
 
     const nearestStop = findNearestView().stop;
     if (nearestStop === currentStop) return;
@@ -204,8 +210,21 @@ export function createPlayer({ prefersReducedMotion, onSceneChange }: PlayerOpti
   addEventListener('touchmove', yieldToGuest, { passive: true });
   addEventListener('keydown', (event) => { if (SCROLL_KEYS.includes(event.key)) yieldToGuest(event); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  addEventListener('scroll', reflectScroll, { passive: true });
-  addEventListener('resize', reflectScroll);
+  addEventListener('scroll', () => {
+    if (isReflecting) return;
+    isReflecting = true;
+    requestAnimationFrame(() => {
+      isReflecting = false;
+      reflectScroll();
+    });
+  }, { passive: true });
+  const remeasure = () => {
+    knownViews = null;
+    reflectScroll();
+  };
+  addEventListener('resize', remeasure);
+  // Fonts arriving, or a guest's name being filled in, move everything below them.
+  new ResizeObserver(remeasure).observe(document.body);
 
   panel.hidden = false;
   reflectScroll();

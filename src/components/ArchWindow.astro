@@ -1,0 +1,126 @@
+---
+/*
+ * A carved jharokha: the window of a Rajasthani haveli, framing one ceremony's artwork. Its cusped arch holds a sky
+ * of its own with a jali at the top, a marigold garland and a bell hang in the opening, and two diyas burn on the sill.
+ * The artwork comes through the slot and stands on the sill. The sky behind it is always deep enough for ivory things
+ * such as the janeu, rice and smoke to show. Its colours follow the ceremony's light, see .art--window in global.css.
+ */
+import Diya from './Diya.astro';
+
+interface Props {
+  /** Makes the ids of the window's gradient, clip and lattice unique on the page. */
+  id: string;
+  /** The light of the ceremony, which decides what lies outside: hills, or a town of temples at dawn. */
+  light: string;
+}
+const { id, light } = Astro.props;
+const isNight = ['leaf', 'dusk', 'sangeet', 'royal', 'fire'].includes(light);
+/** A few still stars in the night sky of the window. */
+const stars = [[62, 140], [84, 196], [226, 138], [240, 206], [206, 182], [70, 250], [232, 262]] as const;
+/** The far edge of the land outside, low behind the artwork. */
+const land = 'M30 318q34-24 66-8q30-26 62-4q34-20 60 2q24-16 52 0V372H30z';
+const nearLand = 'M30 344q60-20 120-4t120-6V372H30z';
+const shrine = 'M52 318v-22q2-20 12-34q10 14 12 34v22zM224 318v-28q2-24 14-40q12 16 14 40v28zM63 262v-9h2v9zM237 250v-10h2v10z';
+
+type Point = [number, number];
+const WIDTH = 300;
+const SILL = 372;
+/** Where the arch springs from the pillars, and its pointed apex. */
+const SPRING: Point = [34, 150];
+const APEX: Point = [150, 30];
+const LOBES = 5;
+
+/** A point on one side of the pointed arch, from the springing (t = 0) to the apex (t = 1). */
+function onArch(t: number): Point {
+  const [c1, c2]: Point[] = [[34, 82], [104, 60]];
+  const mix = (a: number, b: number, c: number, d: number) =>
+    (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
+  return [mix(SPRING[0], c1[0], c2[0], APEX[0]), mix(SPRING[1], c1[1], c2[1], APEX[1])];
+}
+
+/** The cusped edge of the opening: lobes cut into the stone, both sides meeting at the apex. */
+function cuspedArch(): string {
+  const left = Array.from({ length: LOBES + 1 }, (_, i) => onArch(i / LOBES));
+  const right = left.map(([x, y]): Point => [WIDTH - x, y]).reverse();
+  const lobe = (from: Point, to: Point) => {
+    const radius = Math.hypot(to[0] - from[0], to[1] - from[1]) * 0.6;
+    return `A${radius.toFixed(1)} ${radius.toFixed(1)} 0 0 1 ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
+  };
+  const edge = [...left, ...right.slice(1)];
+  return edge.slice(1).map((point, i) => lobe(edge[i]!, point)).join('');
+}
+
+const opening = `M${SPRING[0]} ${SILL}V${SPRING[1]}${cuspedArch()}V${SILL}Z`;
+const outer = `M14 ${SILL}V150C14 70 98 46 150 8C202 46 286 70 286 150V${SILL}Z`;
+
+/** Marigolds strung along the garland, a quadratic curve from one pillar to the other through the middle. */
+const garland: { path: string; flowers: { x: number; y: number; r: number; color: string }[] } = (() => {
+  const halves: Point[][] = [[[40, 152], [95, 186], [150, 166]], [[150, 166], [205, 186], [260, 152]]];
+  const colors = ['#f08a1d', '#f6c03c', '#e8552b'];
+  const flowers = halves.flatMap(([a, b, c], half) => Array.from({ length: 9 }, (_, i) => {
+    const t = (i + (half ? 1 : 0)) / 9;
+    const along = (k: 0 | 1) => (1 - t) ** 2 * a![k] + 2 * (1 - t) * t * b![k] + t ** 2 * c![k];
+    return { x: along(0), y: along(1), r: i % 2 ? 5.2 : 6.6, color: colors[(i + half) % 3]! };
+  }));
+  return { path: `M40 152Q95 186 150 166Q205 186 260 152`, flowers };
+})();
+---
+<div class="window">
+  <svg class="window-stone" viewBox={`0 0 ${WIDTH} 420`} aria-hidden="true">
+    <defs>
+      <linearGradient id={`sky-${id}`} x2="0" y2="1"><stop offset=".1" class="sky-top" /><stop offset=".6" class="sky-middle" /><stop offset="1" class="sky-foot" /></linearGradient>
+      <radialGradient id={`glow-${id}`} cx=".5" cy=".62" r=".62">
+        <stop offset="0" class="glow-centre" />
+        <stop offset="1" class="glow-edge" />
+      </radialGradient>
+      <clipPath id={`opening-${id}`}><path d={opening} /></clipPath>
+      <pattern id={`jali-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M8 0 16 8 8 16 0 8Z" fill="none" stroke-width="1.3" class="jali-line" />
+        <circle cx="8" cy="8" r="1.6" class="jali-dot" />
+      </pattern>
+    </defs>
+
+    <path d={opening} fill={`url(#sky-${id})`} />
+    <path d={opening} fill={`url(#glow-${id})`} class="window-glow" />
+    <g clip-path={`url(#opening-${id})`}>
+      {isNight && stars.map(([x, y], i) => <circle cx={x} cy={y} r={i % 2 ? 1.3 : 2} fill="#fff3d4" />)}
+      {!isNight && <path class="land land--far" d={shrine} />}
+      <path class="land land--far" d={land} /><path class="land" d={nearLand} />
+      <rect class="jali" x="0" y="0" width={WIDTH} height="118" fill={`url(#jali-${id})`} />
+      {/* A carved rail finishes the lattice. */}
+      <path class="rail-beam" d="M20 116h260v7H20z" />
+    </g>
+
+    {/* The stone: the frame is the outer shape with the opening cut out of it. */}
+    <path class="stone" d={`${outer}${opening}`} fill-rule="evenodd" />
+    <path class="stone-shade" d="M20 160h8v205h-8zM272 160h8v205h-8z" />
+    <path class="outline" pathLength="1" d={outer} />
+    <path class="outline outline--inner" pathLength="1" d={opening} />
+    <path class="stone capital" d="M8 142h38v12H8zM254 142h38v12h-38zM12 154h30l-4 6H16zM258 154h30l-4 6h-22z" />
+    <path class="keystone" d="M150 2c9 7 9 15 0 21-9-6-9-14 0-21ZM137 12c7-1 11 3 13 11-8 0-12-4-13-11ZM163 12c-7-1-11 3-13 11 8 0 12-4 13-11Z" />
+
+    <g class="bell">
+      <path d="M150 30v34" class="bell-chain" />
+      <path d="M140 80c0-12 4-16 10-16s10 4 10 16l3 4h-26z" class="bell-cup" />
+      <circle cx="150" cy="87" r="3" class="bell-cup" />
+    </g>
+
+    <g class="swag">
+      <path d={garland.path} class="swag-string" />
+      {garland.flowers.map(({ x, y, r, color }) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={r} fill={color} />)}
+      {/* A larger flower with a tassel joins the two halves. */}
+      <path d="M150 168v22" class="swag-tassel" /><circle cx="150" cy="193" r="4.5" fill="#e8552b" />
+      <circle cx="150" cy="167" r="8.5" fill="#e8552b" /><circle cx="150" cy="167" r="4.5" fill="#f6c03c" />
+      <path d="M40 152v20M260 152v20" class="swag-tassel" />
+      <circle cx="40" cy="175" r="4.5" fill="#e8552b" /><circle cx="260" cy="175" r="4.5" fill="#e8552b" />
+    </g>
+
+    <path class="stone" d={`M6 ${SILL}h288v16H6z`} />
+    <path class="outline outline--sill" pathLength="1" d={`M6 ${SILL}h288v16H6z`} />
+    <path class="stone-shade" d={`M18 ${SILL + 16}h264v14H18z`} />
+    <path class="sill-dots" d={`M30 ${SILL + 8}h240.1`} />
+  </svg>
+  <div class="window-art"><slot /></div>
+  <Diya class="sill-lamp sill-lamp--left" />
+  <Diya class="sill-lamp sill-lamp--right" />
+</div>

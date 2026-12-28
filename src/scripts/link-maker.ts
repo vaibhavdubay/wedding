@@ -6,12 +6,13 @@ import { setUpPdfButtons } from './pdf-buttons';
 
 interface PageData {
   guestBooks: Record<Lang, GuestBook>;
-  couple: Record<Lang, string>;
+  /** The words of the invitation that go before the link: who, when and where. */
+  messages: Record<Lang, string>;
   /** Address of the published site, so links are right even when made on a preview. */
   site: string;
 }
 
-const { guestBooks, couple, site } = JSON.parse(document.getElementById('data')!.textContent!) as PageData;
+const { guestBooks, messages, site } = JSON.parse(document.getElementById('data')!.textContent!) as PageData;
 const form = document.getElementById('form') as HTMLFormElement;
 const linkOutput = document.getElementById('link')!;
 const copyButtons = [...document.querySelectorAll<HTMLElement>('[data-copy]')].map((button) => ({ button, label: button.textContent! }));
@@ -39,9 +40,6 @@ function readForm() {
 function updateResult() {
   const { lang, path, patrikaPath, invitationUrl, guest } = readForm();
   const greeting = guest ? `${guest.address},\n` : '';
-  const invitation = lang === 'hi'
-    ? `${couple.hi} के शुभ विवाह में आप सादर आमंत्रित हैं:`
-    : `You are warmly invited to the wedding of ${couple.en}:`;
 
   document.getElementById('address')!.textContent = guest?.address ?? '';
   document.getElementById('message')!.textContent = guest?.message ?? '';
@@ -50,7 +48,7 @@ function updateResult() {
   (document.getElementById('view') as HTMLAnchorElement).href = path;
   (document.getElementById('patrika') as HTMLAnchorElement).href = patrikaPath;
   (document.getElementById('whatsapp') as HTMLAnchorElement).href =
-    `https://wa.me/?text=${encodeURIComponent(`${greeting}${invitation}\n${invitationUrl}`)}`;
+    `https://wa.me/?text=${encodeURIComponent(`${greeting}${messages[lang]}\n${invitationUrl}`)}`;
 }
 
 form.addEventListener('input', updateResult);

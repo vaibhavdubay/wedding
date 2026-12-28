@@ -1,0 +1,62 @@
+---
+/* Where to come: the venue lit up for the wedding, its address, the map, the ways to get there and whom to call. */
+import VenueScene from './VenueScene.astro';
+import { getCalendarPath, ui } from '../i18n/ui';
+import type { Contact, Lang, View } from '../lib/content';
+import type { Venue } from '../lib/schema';
+interface Props { lang: Lang; view: View; venue: Venue; weddingDay: string; contacts: Contact[] }
+const { lang, view, venue, weddingDay, contacts } = Astro.props;
+const t = ui[lang];
+const address = venue.address?.[lang];
+const travelIcons = {
+  train: 'M6 4h12v11q0 3-3 3H9q-3 0-3-3zM6 11h12M9 21l2-3m4 3l-2-3M9 14.500h.01M15 14.500h.01',
+  air: 'M12 3q1.600 0 1.600 3v4l7 4.500v2l-7-2v4l2 1.500v1.500L12 20.500 8.400 21.500V20l2-1.500v-4l-7 2v-2l7-4.500V6Q10.400 3 12 3z',
+  road: 'M5 15v-3l2-5h10l2 5v6h-3v-2H8v2H5zM5 12h14M8 15h.01M16 15h.01',
+};
+const androidIcon = 'M1 18.500a11 11 0 0 1 5.300-8.900L4.500 6.500a.6.600 0 0 1 1-.6L7.400 9.100a11.500 11.500 0 0 1 9.200 0L18.500 5.900a.6.600 0 0 1 1 .6L17.700 9.600a11 11 0 0 1 5.300 8.900zM7 13.800a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400M17 13.800a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400';
+const appleIcon = 'M12.152 6.896c-.948 0-2.415-1.078-3.960-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.560-1.702';
+/** wa.me takes the number with its country code and nothing else. */
+const digits = (phone: string) => phone.replace(/\D/g, '');
+---
+<section class="place" id="venue" aria-labelledby="venue-title">
+  {/* The film measures the outer box, because the card itself moves as it arrives. */}
+  <div data-stop={t.venueTitle}><div class="place-card">
+    <VenueScene />
+    <div class="place-words">
+      <h2 id="venue-title" class="display"><small>{t.venueTitle}</small>{venue.name[lang]}</h2>
+      {/* Only the Vivah is held here, so the day is given with the place. */}
+      <p class="place-day">{weddingDay}</p>
+      {address && <p class="place-address" id="venue-address">{address}</p>}
+      <div class="downloads">
+        {venue.mapUrl && <a href={venue.mapUrl} target="_blank" rel="noopener">{t.directions}</a>}
+        {address && <button type="button" data-copy-text={`${venue.name[lang]}, ${address}`} data-done={t.share.copied} hidden>{t.copyAddress}</button>}
+        <a class="to-calendar" href={getCalendarPath(lang, view)}>
+          {t.addToCalendar}
+          {/* One file serves both kinds of phone. */}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={androidIcon} fill-rule="evenodd" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d={appleIcon} /></svg>
+        </a>
+      </div>
+      {venue.travel && (
+        <ul class="travel">
+          {venue.travel.map(({ by, text }) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={travelIcons[by]} /></svg>
+              <span><b>{t.travel[by]}</b> {text[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {contacts.length > 0 && (
+        <div class="contacts">
+          <h3 class="display">{t.rsvp.title}</h3>
+          {contacts.map(({ name, phone }) => (
+            <p>
+              {name[lang]} <a href={`tel:+${digits(phone)}`}>{phone}</a>
+              <a href={`https://wa.me/${digits(phone)}?text=${encodeURIComponent(t.rsvp.message)}`} target="_blank" rel="noopener">{t.rsvp.button}</a>
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  </div></div>
+</section>

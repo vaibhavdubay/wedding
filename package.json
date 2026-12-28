@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/make-pdfs.ts",
+    "build": "astro build && node scripts/make-images.ts && node scripts/make-pdfs.ts",
     "preview": "astro preview",
     "deploy": "npm run build && npm run test:e2e && npx wrangler@4 pages deploy dist --project-name vaibhav-priya --branch main",
-    "test": "vitest run tests",
+    "test": "node scripts/test.ts",
     "check:live": "node scripts/readiness.ts",
     "test:e2e": "playwright test --grep-invert photographs",
     "test:screens": "playwright test screens"

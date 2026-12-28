@@ -1,0 +1,14 @@
+---
+/* Ways to pass the invitation on. WhatsApp and the status card are plain links; the others need a script. */
+import { getImagePath, ui } from '../i18n/ui';
+import type { Lang, View } from '../lib/content';
+interface Props { lang: Lang; view: View; pageUrl: string; message: string }
+const { lang, view, pageUrl, message } = Astro.props;
+const t = ui[lang].share;
+---
+<div class="downloads" id="share">
+  <a href={`https://wa.me/?text=${encodeURIComponent(`${message}\n${pageUrl}`)}`} target="_blank" rel="noopener">{t.whatsapp}</a>
+  <button type="button" data-share={pageUrl} data-text={message} hidden>{t.more}</button>
+  <button type="button" data-copy-text={pageUrl} data-done={t.copied} hidden>{t.copy}</button>
+  <a href={getImagePath(lang, view, 'status')} download>{t.status}</a>
+</div>

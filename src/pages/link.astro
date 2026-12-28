@@ -3,14 +3,11 @@
 import '../styles/global.css';
 import Ganesha from '../components/Ganesha.astro';
 import PdfButtons from '../components/PdfButtons.astro';
-import { createGuestBook, loadContent, toInlineJson } from '../lib/content';
+import { createGuestBook, getInvitation, getShareMessage, toInlineJson, loadContent } from '../lib/content';
 
 const { wedding, guests } = loadContent();
 const guestBooks = { hi: createGuestBook(guests, 'hi'), en: createGuestBook(guests, 'en') };
-const couple = {
-  hi: `${wedding.groom.first.hi} संग ${wedding.bride.first.hi}`,
-  en: `${wedding.groom.first.en} and ${wedding.bride.first.en}`,
-};
+const messages = { hi: getShareMessage(getInvitation('hi', 'both'), 'hi'), en: getShareMessage(getInvitation('en', 'both'), 'en') };
 ---
 <!doctype html>
 <html lang="hi" data-view="both">
@@ -67,7 +64,7 @@ const couple = {
         <p class="hint">PDF इसी फ़ोन पर बनता है। PDF का लिंक खोलते ही अतिथि का अपना PDF डाउनलोड होता है। <span lang="en">The PDF is made on this device. Opening the PDF link downloads the guest’s own PDF.</span></p>
       </section>
     </main>
-    <script type="application/json" id="data" set:html={toInlineJson({ guestBooks, couple, site: wedding.site })} />
+    <script type="application/json" id="data" set:html={toInlineJson({ guestBooks, messages, site: wedding.site })} />
     <script>import '../scripts/link-maker.ts';</script>
   </body>
 </html>

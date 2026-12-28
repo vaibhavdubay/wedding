@@ -8,6 +8,7 @@
 import QRCode from 'qrcode';
 import '../styles/global.css';
 import '../styles/book.css';
+import ArchWindow from '../components/ArchWindow.astro';
 import CoupleScene from '../components/CoupleScene.astro';
 import Diya from '../components/Diya.astro';
 import Emblem from '../components/Emblem.astro';
@@ -15,8 +16,8 @@ import FamilySection from '../components/FamilySection.astro';
 import Ganesha from '../components/Ganesha.astro';
 import Mandala from '../components/Mandala.astro';
 import Toran from '../components/Toran.astro';
-import { formatTime, getDateParts, getPagePath, ui } from '../i18n/ui';
-import { getInvitation, groupByDay, type Lang, type View } from '../lib/content';
+import { formatTime, getDateParts, getDateRange, getPagePath, ui } from '../i18n/ui';
+import { getInvitation, getWeddingLine, groupByDay, type Lang, type View } from '../lib/content';
 import { getPlaceStyle, PRINT_PLACES } from '../lib/print-places';
 import type { WeddingEvent } from '../lib/schema';
 
@@ -24,13 +25,11 @@ interface Props { lang: Lang; view: View }
 const { lang, view } = Astro.props;
 const t = ui[lang];
 const invitation = getInvitation(lang, view);
-const { stage, wedding, family, names, events, venues } = invitation;
-const firstDay = getDateParts(lang, wedding.dates.first);
-const lastDay = getDateParts(lang, wedding.dates.last);
+const { stage, wedding, family, names, events, venues, mainVenue } = invitation;
 const pageUrl = new URL(getPagePath(lang, view), wedding.site).href;
 const qrCode = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, color: { dark: '#5a1822', light: '#0000' } });
 const places = PRINT_PLACES.book;
-const dateRange = `${firstDay.day}–${lastDay.day} ${lastDay.month} ${lastDay.year}`;
+const dateRange = getDateRange(lang, wedding.dates);
 
 const ROOM_ON_A_PAGE = 3;
 const isVivah = (event: WeddingEvent) => event.thread === 'gathbandhan';
@@ -103,6 +102,7 @@ const getWhen = (event: WeddingEvent) => (event.start ? formatTime(lang, event.s
         <p class="kicker"><svg class="bud"><use href="#bud" /></svg>{t.wedding}<svg class="bud"><use href="#bud" /></svg></p>
         <h1 class="names display"><span>{names[0]}</span><small>{t.with}</small><span>{names[1]}</span></h1>
         <p class="dates">{dateRange}</p>
+        {mainVenue && <p class="cover-place">{getWeddingLine(invitation, lang)}</p>}
       </div>
       <div class="guest-place welcome" style={getPlaceStyle(places.address)}><p>{t.welcomeAll}</p></div>
       <div class="lamps" aria-hidden="true">{Array.from({ length: 7 }, () => <Diya class="lamp" />)}</div>
@@ -166,8 +166,8 @@ const getWhen = (event: WeddingEvent) => (event.start ? formatTime(lang, event.s
                   {others.length > 0 && <p class="others">{t.sameDay}: {others.map((other) => other.title[lang]).join(' · ')}</p>}
                   {event.status === 'draft' && <p class="pending">{t.unconfirmed}</p>}
                 </div>
-                <div class:list={['art', vivah && 'art--couple']} aria-hidden="true">
-                  {vivah ? <CoupleScene /> : (<><Mandala />{event.emblem === 'ganesh' ? <Ganesha /> : <Emblem name={event.emblem} />}</>)}
+                <div class:list={['art', vivah ? 'art--couple' : 'art--window']} aria-hidden="true">
+                  {vivah ? <CoupleScene /> : <ArchWindow id={event.id} light={event.light}>{event.emblem === 'ganesh' ? <Ganesha /> : <Emblem name={event.emblem} />}</ArchWindow>}
                 </div>
               </li>
             );
@@ -186,6 +186,7 @@ const getWhen = (event: WeddingEvent) => (event.start ? formatTime(lang, event.s
         <div class="closing-words">
           <h2 class="display">{t.close}</h2>
           <p class="from">{family.familyName[lang]}</p>
+          {mainVenue && <p class="closing-place"><b>{t.venueTitle}:</b> {mainVenue.mapUrl ? <a href={mainVenue.mapUrl}>{mainVenue.name[lang]}</a> : mainVenue.name[lang]}<br />{mainVenue.address?.[lang]}</p>}
           <p class="scan">{t.scan}</p>
           <a href={pageUrl}>{pageUrl.replace('https://', '')}</a>
         </div>

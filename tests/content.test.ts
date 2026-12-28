@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { checkReferences, getEventsForView, getKin, groupByDay, findLaunchProblems, loadContent } from '../src/lib/content';
+import { checkReferences, getEventsForView, getKin, groupByDay, findLaunchGaps, findLaunchProblems, loadContent } from '../src/lib/content';
 import { eventSchema } from '../src/lib/schema';
 import { formatTime, getDateParts } from '../src/i18n/ui';
 
@@ -16,7 +16,7 @@ describe('sides', () => {
   });
   it('gives each side its own words for the baraat', () => {
     const title = (v: 'groom' | 'bride') => getEventsForView(content.events, v, 'draft').find((e) => e.id === 'baraat')!.title.en;
-    expect(title('groom')).toBe('Baraat Prasthan');
+    expect(title('groom')).toBe('Baarat Prasthan');
     expect(title('bride')).toContain('Swagat');
   });
 });
@@ -29,7 +29,7 @@ describe('ceremonies by day', () => {
   });
   it('keeps ceremonies of one day together', () => {
     const days = groupByDay(getEventsForView(content.events, 'bride', 'draft'));
-    expect(days.find(([first]) => first!.date === '2027-02-25')!.map(({ id }) => id)).toEqual(['mehndi', 'sangeet']);
+    expect(days.find(([first]) => first!.date === '2027-02-26')!.map(({ id }) => id)).toEqual(['mehndi', 'sangeet']);
   });
   it('has artwork and colours for every ceremony, including those not in use', () => {
     const artwork = ['Emblem', 'EmblemExtras', 'Ceremonies'].map((name) => readFileSync(`src/components/${name}.astro`, 'utf8')).join('');
@@ -65,11 +65,17 @@ describe('live stage', () => {
     const events = content.events.map((e) => ({ ...e, status: 'draft' as const }));
     expect(findLaunchProblems({ ...content, events })).toContain('Vivah: not confirmed.');
   });
-  it('blocks a confirmed event with no time or venue', () => {
+  it('blocks a dated ceremony left as a draft, which would silently disappear', () => {
+    const events = content.events.map((e) => ({ ...e, status: e.id === 'tilak' ? 'draft' as const : 'confirmed' as const }));
+    expect(findLaunchProblems({ ...content, events })).toEqual(['Tilak: not confirmed.']);
+  });
+  it('blocks a Vivah with no venue, and only mentions missing times and other places', () => {
     const events = content.events.map((e) => ({ ...e, status: 'confirmed' as const, start: null, venue: null }));
     const problems = findLaunchProblems({ ...content, events });
-    expect(problems).toContain('Tilak: start time is missing.');
-    expect(problems).toContain('Tilak: venue is missing.');
+    expect(problems.join()).not.toContain('time');
+    expect(findLaunchGaps({ ...content, events })).toContain('Tilak: start time.');
+    expect(problems).toEqual(['Shubh Vivah: venue is missing.']);
+    expect(findLaunchGaps({ ...content, events })).toContain('Tilak: venue.');
   });
 });
 

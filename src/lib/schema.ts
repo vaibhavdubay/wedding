@@ -32,10 +32,12 @@ export const sideFamilySchema = familySchema.extend({
   children: z.strictObject({ line: text, names }),
   sender: z.strictObject({ address: text.nullable(), phone: z.string().nullable() }),
   note: text.nullable(),
+  contact: z.strictObject({ name: text, phone: z.string().regex(/^\+\d[\d ]{9,16}$/, 'Start with the country code, e.g. +91 98765 43210') }).nullable(),
 });
 
 export const venueSchema = z.strictObject({
   id: z.string(), status, name: text, address: text.optional(), mapUrl: z.url().optional(),
+  travel: z.array(z.strictObject({ by: z.enum(['train', 'air', 'road']), text })).optional(),
 });
 
 const sideWording = z.strictObject({ title: text.optional(), text: text.optional(), rites: z.array(text).optional() }).optional();

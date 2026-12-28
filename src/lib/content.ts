@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { getDateParts, getDateRange, getPagePath, ui } from '../i18n/ui.ts';
+import type { CalendarOptions } from './calendar.ts';
 import type { GuestBook } from './guest.ts';
 import { eventSchema, familySchema, guestsSchema, sideFamilySchema, venueSchema, weddingSchema, type Guests, type People, type WeddingEvent } from './schema.ts';
 
 export type Lang = 'hi' | 'en';
 export type View = 'both' | 'groom' | 'bride';
 export type Stage = 'draft' | 'live';
+export type Contact = NonNullable<z.infer<typeof sideFamilySchema>['contact']>;
 export type Content = ReturnType<typeof loadContent>;
 
 /** Reads one content file, and explains in plain words what is wrong with it if it does not fit. */
@@ -85,6 +88,8 @@ export function findLaunchProblems({ wedding, families, events, venues }: Conten
     "Invitation wording (bride's side)": families.bride,
     'Invitation wording (both families)': families.both,
     Vivah: events.find((event) => event.id === 'vivah'),
+    // A dated ceremony left as a draft would silently be missing from the live site.
+    ...Object.fromEntries(events.map((event) => [event.id === 'vivah' ? 'Vivah' : event.title.en, event])),
   };
   const problems = Object.entries(needsConfirming)
     .filter(([, item]) => item?.status !== 'confirmed')
@@ -92,18 +97,32 @@ export function findLaunchProblems({ wedding, families, events, venues }: Conten
 
   for (const event of events.filter(({ status }) => status === 'confirmed')) {
     const venue = venues.find(({ id }) => id === event.venue);
-    if (!event.start) problems.push(`${event.title.en}: start time is missing.`);
-    if (!venue) problems.push(`${event.title.en}: venue is missing.`);
-    else if (venue.status !== 'confirmed') problems.push(`${event.title.en}: venue is not confirmed.`);
+    // The others may still be waiting for their place; findLaunchGaps lists them.
+    if (!venue && event.id === 'vivah') problems.push(`${event.title.en}: venue is missing.`);
+    if (venue && venue.status !== 'confirmed') problems.push(`${event.title.en}: venue is not confirmed.`);
   }
   return problems;
+}
+
+/** What guests would miss, but the live site can do without: each of these is simply not shown. */
+export function findLaunchGaps({ wedding, families, events }: Content): string[] {
+  const gaps = events.flatMap(({ title, start, venue }) => [!start && `${title.en}: start time.`, !venue && `${title.en}: venue.`].filter((gap) => gap !== false));
+  for (const side of ['groom', 'bride'] as const) {
+    const { people, children, contact } = families[side];
+    const missing = {
+      grandparents: wedding[side].grandparents, 'WhatsApp or phone contact': contact, "children's names": children.names.length,
+      'relatives who welcome (welcoming)': people.welcoming.length, 'brothers, sisters and friends (eager)': people.eager.length,
+    };
+    gaps.push(...Object.entries(missing).filter(([, value]) => !value).map(([label]) => `${side === 'groom' ? 'Groom' : 'Bride'}'s side: ${label}.`));
+  }
+  return gaps;
 }
 
 /** The people, children's line and sender for one view. The combined view lists both families, groom's side first. */
 export function getKin({ groom, bride }: Content['families'], view: View) {
   if (view !== 'both') {
-    const { people, children, sender, note } = { groom, bride }[view];
-    return { people, children, sender, note };
+    const { people, children, sender, note, contact } = { groom, bride }[view];
+    return { people, children, sender, note, contacts: contact ? [contact] : [] };
   }
   const join = (group: keyof People) => [...groom.people[group], ...bride.people[group]];
   return {
@@ -111,6 +130,7 @@ export function getKin({ groom, bride }: Content['families'], view: View) {
     children: { line: groom.children.line, names: [...groom.children.names, ...bride.children.names] },
     sender: { address: null, phone: null }, // One card from two homes: neither family's address stands for both.
     note: groom.note,
+    contacts: [groom.contact, bride.contact].filter((contact) => contact !== null),
   };
 }
 
@@ -127,14 +147,48 @@ export function getInvitation(lang: Lang, view: View) {
 
   // Each family's invitation names its own child first.
   const couple = view === 'bride' ? [wedding.bride, wedding.groom] : [wedding.groom, wedding.bride];
+  const events = getEventsForView(content.events, view, stage);
+  // The place of the Vivah stands for the whole wedding, in the headings and on the pictures.
+  const mainVenueId = events.find(({ id }) => id === 'vivah')?.venue;
   return {
     stage, wedding, venues, couple,
+    mainVenue: venues.find(({ id }) => id === mainVenueId),
     family: families[view],
     kin: getKin(families, view),
     names: couple.map((person) => person.first[lang]) as [string, string],
-    events: getEventsForView(content.events, view, stage),
+    events,
     guestBook: createGuestBook(guests, lang),
   };
+}
+
+/** What every calendar entry of one invitation has in common. */
+export function getCalendarOptions({ wedding, venues, names }: ReturnType<typeof getInvitation>, lang: Lang, view: View): CalendarOptions {
+  return { lang, venues, couple: `${names[0]} ${ui[lang].with} ${names[1]}`, pageUrl: new URL(getPagePath(lang, view), wedding.site).href };
+}
+
+type WeddingFacts = Pick<ReturnType<typeof getInvitation>, 'events' | 'mainVenue' | 'wedding'>;
+
+/** The day of the Vivah itself, set apart from the other days: "Wedding: 27 February". */
+export function getWeddingDay({ events, wedding }: WeddingFacts, lang: Lang): string {
+  const { day, month } = getDateParts(lang, events.find(({ id }) => id === 'vivah')?.date ?? wedding.dates.last);
+  return `${lang === 'hi' ? 'शुभ विवाह' : 'Wedding'}: ${day} ${month}`;
+}
+
+/** The day and place of the Vivah in one line. The other ceremonies are held elsewhere, so the place never stands alone. */
+export function getWeddingLine(facts: WeddingFacts, lang: Lang): string {
+  const { mainVenue } = facts;
+  // Without the state and PIN code, which the venue's own section gives.
+  const place = mainVenue ? [mainVenue.name[lang], mainVenue.address?.[lang].replace(/,[^,]*$/, '')] : [];
+  return [getWeddingDay(facts, lang), ...place].filter(Boolean).join(', ');
+}
+
+/** The words that go with a shared link: who, when and where. */
+export function getShareMessage(facts: WeddingFacts & { names: [string, string] }, lang: Lang): string {
+  const { wedding, names } = facts;
+  const invitation = lang === 'hi'
+    ? `${names[0]} संग ${names[1]} के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं।`
+    : `You and your family are warmly invited to the wedding of ${names[0]} and ${names[1]}.`;
+  return `${invitation}\n${getDateRange(lang, wedding.dates)}\n${getWeddingLine(facts, lang)}`;
 }
 
 /**

@@ -16,6 +16,7 @@ import PanelFrame from '../components/PanelFrame.astro';
 import PdfButtons from '../components/PdfButtons.astro';
 import Person from '../components/Person.astro';
 import Scenery from '../components/Scenery.astro';
+import VenueScene from '../components/VenueScene.astro';
 import { formatTime, getDateParts, getPagePath, getPatrikaPath, getPdfPath, ui } from '../i18n/ui';
 import { getInvitation, groupByDay, toInlineJson, type Lang, type View } from '../lib/content';
 import { getPlaceStyle, PRINT_PLACES } from '../lib/print-places';
@@ -37,6 +38,10 @@ const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
 const pageUrl = new URL(getPagePath(lang, view), wedding.site).href;
 const qrCode = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, color: { dark: '#7a1622', light: '#0000' } });
 const places = PRINT_PLACES.card;
+const venueLine = vivahVenue && [vivahVenue.name, vivahVenue.address].flatMap((line) => line?.[lang] ?? []).join(', ');
+/** With no relatives named on the back, the way to the venue takes their place. */
+const backGroups = ['remembered', 'welcoming', 'eager'] as const;
+const hasRelatives = isDraft || backGroups.some((group) => kin.people[group].length > 0);
 /** The family's name inside a sentence. */
 const familyName = family.familyName[lang].replace(/^The /, 'the ');
 ---
@@ -116,7 +121,7 @@ const familyName = family.familyName[lang].replace(/^The /, 'the ');
           );
         })}
       </ol>
-      {(vivahVenue || isDraft) && <p class="venue"><b>{t.weddingVenue}:</b> {vivahVenue ? [vivahVenue.name, vivahVenue.address].flatMap((line) => line?.[lang] ?? []).join(', ') : <i class="blank" />}</p>}
+      {(vivahVenue || isDraft) && <p class="venue"><b>{t.weddingVenue}:</b> {venueLine ?? <i class="blank" />}</p>}
       {kin.note && <p class="note">{kin.note[lang]}</p>}
     </section>
 
@@ -133,7 +138,7 @@ const familyName = family.familyName[lang].replace(/^The /, 'the ');
         <Person lang={lang} person={couple[1]!} role={roles[1]} stage={stage} />
       </div>
       <p class="request">{family.card.request[lang]}</p>
-      <p class="auspicious"><b class="display">{t.wedding}</b> <span>{vivahDay.weekday}, {vivahDay.day} {vivahDay.month} {vivahDay.year}{vivah?.start ? `, ${formatTime(lang, vivah.start)}` : vivah?.part && ` (${t.parts[vivah.part]})`}</span>{vivah?.tithi && <span>{vivah.tithi[lang]}</span>}</p>
+      <p class="auspicious"><b class="display">{t.wedding}</b> <span>{vivahDay.weekday}, {vivahDay.day} {vivahDay.month} {vivahDay.year}{vivah?.start ? `, ${formatTime(lang, vivah.start)}` : vivah?.part && ` (${t.parts[vivah.part]})`}</span>{vivah?.tithi && <span>{vivah.tithi[lang]}</span>}{venueLine && <span>{venueLine}</span>}</p>
       <div class="scene"><LineArt name="dhol" /><CoupleScene /><LineArt name="dhol" /></div>
       <LineArt name="divider" />
       <Kin lang={lang} people={kin.people} groups={['hosts']} stage={stage} />
@@ -143,7 +148,20 @@ const familyName = family.familyName[lang].replace(/^The /, 'the ');
     <section class="sheet panel panel--back">
       <PanelFrame />
       <LineArt name="swastik" />
-      <div class="kin-groups"><Kin lang={lang} people={kin.people} groups={['remembered', 'welcoming', 'eager']} stage={stage} /></div>
+      {hasRelatives && <div class="kin-groups"><Kin lang={lang} people={kin.people} groups={[...backGroups]} stage={stage} /></div>}
+      {!hasRelatives && vivahVenue && <VenueScene />}
+      {!hasRelatives && vivahVenue && (
+        <div class="back-place">
+          <LineArt name="kalash" />
+          <div>
+            <h3 class="display">{t.venueTitle}</h3>
+            <p class="display place-name">{vivahVenue.name[lang]}</p>
+            <p>{vivahVenue.address?.[lang]}</p>
+            {vivahVenue.travel?.filter(({ by }) => by !== 'air').map(({ by, text }) => <p class="way"><b>{t.travel[by]}</b> {text[lang]}</p>)}
+          </div>
+          <LineArt name="kalash" />
+        </div>
+      )}
       <div class="children">
         <h3 class="display">{t.children}</h3>
         <p>{kin.children.line[lang]}</p>

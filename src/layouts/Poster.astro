@@ -1,0 +1,60 @@
+---
+/*
+ * Two pictures of the invitation: the preview WhatsApp shows beside a link, and an upright card for a WhatsApp status.
+ * Only scripts/make-images.ts opens this page; guests get the pictures.
+ */
+import '../styles/global.css';
+import '../styles/poster.css';
+import CoupleScene from '../components/CoupleScene.astro';
+import Diya from '../components/Diya.astro';
+import Ganesha from '../components/Ganesha.astro';
+import Mandala from '../components/Mandala.astro';
+import Toran from '../components/Toran.astro';
+import { getDateRange, getPagePath, ui } from '../i18n/ui';
+import { getInvitation, getWeddingDay, type Lang, type View } from '../lib/content';
+
+interface Props { lang: Lang; view: View }
+const { lang, view } = Astro.props;
+const t = ui[lang];
+const invitation = getInvitation(lang, view);
+const { wedding, family, names, mainVenue } = invitation;
+const weddingDay = getWeddingDay(invitation, lang);
+const place = mainVenue?.address?.[lang].replace(/,[^,]*$/, '');
+const address = new URL(getPagePath(lang, view), wedding.site).href.replace(/^https:\/\/|\/$/g, '');
+const dateRange = getDateRange(lang, wedding.dates);
+---
+<!doctype html>
+<html lang={lang} data-view={view}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="noindex" />
+    <title>{`${names[0]} ${t.with} ${names[1]}`}</title>
+  </head>
+  <body class="posters">
+    <section class="poster poster--preview" data-image="preview">
+      <div class="poster-words">
+        <p class="invocation" lang="sa">{t.invocation}</p>
+        <p class="poster-kicker">{t.wedding}</p>
+        <h1 class="display"><span>{names[0]}</span> <small>{t.with}</small> <span>{names[1]}</span></h1>
+        <p class="poster-dates">{dateRange}</p>
+        <p>{weddingDay}{mainVenue && <Fragment><br />{mainVenue.name[lang]}, {place}</Fragment>}</p>
+      </div>
+      <CoupleScene />
+    </section>
+    <section class="poster poster--status" data-image="status">
+      <Toran />
+      <div class="poster-idol"><Mandala /><Diya class="lamp" /><Ganesha /><Diya class="lamp" /></div>
+      <p class="invocation" lang="sa">{t.invocation}</p>
+      <p class="poster-kicker">{t.wedding}</p>
+      <h1 class="display"><span>{names[0]}</span><small>{t.with}</small><span>{names[1]}</span></h1>
+      <p class="poster-dates">{dateRange}</p>
+      <p class="poster-place"><b>{weddingDay}</b>{mainVenue && <Fragment><br />{mainVenue.name[lang]}, {place}</Fragment>}</p>
+      <div class="poster-night">
+        <CoupleScene />
+        <p class="poster-family">{t.welcomeAll}<br /><b>{family.familyName[lang]}</b></p>
+        <p class="poster-link">{address}</p>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,6 +1,6 @@
-# Groom's side. Draft wording, for the family to approve.
-status: draft
-familyName: { hi: दुबे परिवार, en: The Dubey family }
+# Groom's side.
+status: confirmed
+familyName: { hi: दुबे परिवार, en: The Dubay family }
 invitation:
   hi: भगवान श्री गणेश की असीम कृपा से हमारे परिवार में मंगल बेला आई है। चि. वैभव एवं आयु. प्रिया के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं।
   en: With the blessings of Shri Ganesh, a joyful time has come to our home. We warmly invite you and your family to the wedding of Vaibhav and Priya.
@@ -15,13 +15,12 @@ card:
     hi: के मंगल परिणय के शुभ अवसर पर सपरिवार पधारकर वर एवं वधू को अपना शुभ आशीर्वाद प्रदान कर हमें अनुगृहीत करें।
     en: on the happy occasion of their marriage. Please join us with your family and give the couple your blessings.
 
-# Names for the site, the PDF and the patrika. Until these are filled in, the draft shows dotted lines
-# and the live site leaves the heading out. One name or couple per line, for example:
+# Names for the site, the PDF and the patrika. A heading with no names is left out. One name or couple per line, for example:
 #   hosts:
 #     - { hi: श्री ... एवं श्रीमती ... (पिता-माता), en: ... }
 people:
   hosts:                   # विनीत: parents and grandparents
-    - { hi: श्रीमती सविता दुबे एवं श्री अनिल दुबे, en: Smt. Savita Dubey and Shri Anil Dubey }
+    - { hi: श्रीमती सविता दुबे एवं श्री अनिल दुबे, en: Smt. Savita Dubay and Shri Anil Dubay }
   welcoming: []            # स्वागताकांक्षी: chacha-chachi, mama-mami, bua-phupha ...
   eager: []                # दर्शनाभिलाषी: brothers, sisters, cousins, friends
   remembered: []           # स्वर्ग से आशीर्वाद: elders who are no more
@@ -34,3 +33,6 @@ sender:                    # प्रेषक, on the front of the patrika. A 
   address: { hi: "बिल्हा, बिलासपुर", en: "Bilha, Bilaspur" }
   phone: null
 note: null                 # for example when and from where the baraat leaves
+# Whom guests may call, or answer on WhatsApp. This becomes public. For example:
+#   contact: { name: { hi: ..., en: ... }, phone: "+91 98765 43210" }
+contact: null

@@ -5,20 +5,65 @@ const { name } = Astro.props;
 const brass = '#C49A50', deep = '#8F6A2B', red = '#A92E26', leaf = '#3F6B48', gold = '#F0B93A', orange = '#E9962B';
 const earth = '#6B3A25', ivory = '#FFF8EC', maroon = '#7D202C', skin = '#D9A073', shade = '#B97C52', teal = '#2F6B5B', rose = '#D9728A';
 const ring = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
+/** The fingers of one palm: the thumb, then the first finger to the last, in the order the cone draws on them. */
+const fingers = [
+  { bone: 'M44 166L9 115', width: 17, base: '44px 166px', tip: 'M9 115l5 7', bands: 'M22 140q8-1 11-8' },
+  { bone: 'M44 128L31 62', width: 18, base: '44px 128px', tip: 'M31 62l2 9', bands: 'M31 98q8 4 15-2M29 90q8 4 15-2' },
+  { bone: 'M61 124L57 44', width: 18.5, base: '61px 124px', tip: 'M57 44l.5 9', bands: 'M52 90h14M51 82h14M51 74h14' },
+  { bone: 'M79 124L83 52', width: 18, base: '79px 124px', tip: 'M83 52l-.5 9', bands: 'M74 97q7 3 13 0M75 89q7 3 13 0M76 81q7 3 13 0' },
+  { bone: 'M96 132L107 77', width: 16, base: '96px 132px', tip: 'M107 77l-1.6 8', bands: 'M95 112q6 4 11 2M97 104q6 4 11 2' },
+];
+/** The henna on the palm, each line with the moment it is drawn and how long it takes, in seconds. The cone keeps the same times in global.css. */
+const hennaLines = (): { d: string; at: number; takes: number }[] => [
+  { d: 'M70 143a7 7 0 1 1-.1 0', at: 0.95, takes: 0.35 },
+  ...ring(8).map((angle, i) => ({ d: petal(70, 150, angle), at: 1.3 + i * 0.17, takes: 0.3 })),
+  { d: 'M70 130a20 20 0 1 1-.1 0', at: 2.8, takes: 0.6 },
+  { d: 'M48 180q22 12 44 0', at: 3.4, takes: 0.4 }, { d: 'M50 190q20 10 41 0', at: 3.75, takes: 0.4 },
+  { d: 'M44 164q-4-10-3-20', at: 4.1, takes: 0.2 }, { d: 'M42 128q10-8 20-3', at: 4.2, takes: 0.2 }, { d: 'M78 125q12-3 20 6', at: 4.4, takes: 0.2 }, { d: 'M98 162q4-10 3-18', at: 4.5, takes: 0.2 },
+];
+/** A petal of the flower in the palm, turned about its centre, as one stroke. */
+const petal = (cx: number, cy: number, angle: number) => {
+  const turn = (x: number, y: number) => {
+    const a = (angle * Math.PI) / 180;
+    return `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
+  };
+  return `M${turn(0, -8)}Q${turn(-7, -15)} ${turn(0, -27)}Q${turn(7, -15)} ${turn(0, -8)}`;
+};
 const note = 'M0 0a7 5.500 -20 1 1-.1-.1V-30l16-5v27a7 5.500 -20 1 1-.1-.1V-28L0-23';
 ---
 {name === 'mehndi' && (
   <g>
-    <path d="M84 238c0-30-6-44-16-62h104c-10 18-16 32-16 62z" fill={skin} /><path d="M78 216h84v22H78z" fill={red} /><path d="M78 222h84M78 232h84" stroke={gold} stroke-width="4" stroke-dasharray=".1 9" stroke-linecap="round" />
-    <path d="M62 138C56 100 180 100 178 138c0 34-18 58-58 58s-56-26-58-58" fill={skin} />
-    <g stroke={skin} stroke-width="23" stroke-linecap="round"><path d="M75 132L60 58M104 120L98 28M134 120L138 26M163 130L177 54M176 162L214 118" /></g>
-    <g class="henna" fill="none" stroke={maroon} stroke-width="2.600" stroke-linecap="round">
-      <circle pathLength="1" cx="120" cy="148" r="10" /><circle pathLength="1" cx="120" cy="148" r="27" />
-      {ring(8).map((angle) => <path pathLength="1" d="M120 136c-8-6-6-14 0-19c6 5 8 13 0 19" transform={`rotate(${angle} 120 148)`} />)}
-      <path pathLength="1" d="M60 62l5 26M55 76q12 4 14-4M60 92q10 4 12-4M98 32l3 36M91 50q8 6 16 0M92 64q8 6 17 0M92 78q9 6 18 0M138 30l-2 38M130 50q8 6 16 0M129 64q8 6 17 0M128 78q9 6 18 0M177 58l-6 30M170 74q8 8 14 2M167 90q8 8 14 2M212 121l-18 21" />
-      <path pathLength="1" d="M82 186q38 22 76 0M76 176q10-14 22-8M164 176q-10-14-22-8" />
-    </g>
-    <g class="cone" style="transform-origin:150px 160px"><path d="M128 150l62 34-10 18z" fill={teal} /><path d="M186 182l14 8-10 18-14-8z" fill={gold} /><path d="M146 162l34 24" stroke={ivory} stroke-width="3" stroke-dasharray=".1 8" stroke-linecap="round" /></g>
+    {/* The bride's two palms, held open side by side. One is drawn and the other is its mirror, each with a cone of its own.
+        The hands rise, the cones draw the henna line by line, the colour deepens, and then the fingers ripple and the palms glow. */}
+    {['', 'translate(240 0) scale(-1 1)'].map((mirror) => (
+      <g transform={mirror || undefined}>
+        <g class="palm-rise"><g class="palm-sway">
+          <path d="M34 124C31 150 37 172 47 188L46 214H92L93 188C104 172 108 152 105 128C88 114 52 112 34 124Z" fill={skin} stroke={shade} stroke-width="3.5" stroke-linejoin="round" />
+          {fingers.map(({ bone, width, base, tip, bands }, i) => (
+            <g class="finger" style={`--i:${i};transform-origin:${base}`} fill="none" stroke-linecap="round">
+              <path d={bone} stroke={shade} stroke-width={width + 3.5} /><path d={bone} stroke={skin} stroke-width={width} />
+              <path class="henna-line" style={`--at:${(4.6 + i * 0.4).toFixed(2)}s;--takes:.3s`} pathLength="1" d={bands} stroke-width="2.2" />
+              <path class="henna-tip" style={`--at:${(4.8 + i * 0.4).toFixed(2)}s`} d={tip} stroke-width={width} />
+            </g>
+          ))}
+          <path d="M36 126C33 150 39 171 49 187V212H90L91 187C102 171 106 152 103 130C88 118 52 116 36 126Z" fill={skin} />
+          <circle class="palm-glow" cx="70" cy="150" r="33" fill="url(#palm-glow)" />
+          <g fill="none" stroke-width="2.2" stroke-linecap="round">
+            {hennaLines().map(({ d, at, takes }) => <path class="henna-line" style={`--at:${at.toFixed(2)}s;--takes:${takes}s`} pathLength="1" d={d} />)}
+            <path class="henna-line" style="--at:.95s;--takes:.1s" pathLength="1" d="M70 150h.01" stroke-width="6.4" />
+          </g>
+          <path d="M38 224h63l4 16H34z" fill={red} /><path d="M40 231h60" stroke={gold} stroke-width="4" stroke-dasharray=".1 8.500" stroke-linecap="round" />
+          <g class="bangles" fill="none" stroke-linecap="round"><path d="M42 206h55M42 220h55" stroke={gold} stroke-width="5" /><path d="M42 213h55" stroke={red} stroke-width="6" /></g>
+          {/* The tip of the cone is at 0,0, so that it can be sent to any point of the design. */}
+          <g class="cone"><path d="M0 0L7 36H-7z" fill={orange} /><path d="M-7.500 35h15l-2 9h-11z" fill={gold} /><path d="M0 13v18" stroke={ivory} stroke-width="2.400" stroke-dasharray=".1 6" stroke-linecap="round" /></g>
+        </g></g>
+      </g>
+    ))}
+    <defs><radialGradient id="palm-glow"><stop stop-color="#FFE08A" /><stop offset=".55" stop-color="#FFC65A" stop-opacity=".55" /><stop offset="1" stop-color="#FFC65A" stop-opacity="0" /></radialGradient></defs>
+    {/* Glints around the finished hands, in two groups that take turns. */}
+    {[[[14, 78], [120, 104], [186, 22]], [[54, 14], [226, 78], [120, 48]]].map((points, group) => (
+      <g class="glints" style={`--i:${group}`} fill="#FFE9A8">{points.map(([x, y]) => <path d={`M${x} ${y - 8}q1 7 7 8q-6 1-7 8q-1-7-7-8q6-1 7-8`} />)}</g>
+    ))}
   </g>
 )}
 {name === 'sangeet' && (

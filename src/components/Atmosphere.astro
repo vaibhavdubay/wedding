@@ -1,0 +1,111 @@
+---
+/* The air and the ground around each ceremony, behind its words: a field for the Mati, banana leaves for the Mandap,
+   stage lights for the Sangeet, sky lanterns for the Baraat. Sky.astro holds the lights and the weather above.
+   Everything that moves here is a whole layer that only slides, turns or fades, which a phone does without redrawing. */
+interface Props { light: string }
+const { light } = Astro.props;
+
+const hasClouds = ['morning', 'earth', 'dawn'].includes(light);
+const petals = ({ morning: 'marigold', saffron: 'garland', fire: 'garland', dawn: 'rose' } as Record<string, string>)[light];
+/** Where each petal falls (percent of the width), how far it drifts (px) and when it starts (seconds). */
+const fallingPetals = [[6, 40, 0], [19, -30, 6.2], [33, 55, 2.9], [48, -45, 8.4], [61, 35, 4.6], [74, -50, 1.4], [86, 25, 7.3], [95, -35, 3.7]];
+
+/** One ear of wheat, h tall, leaning by lean, with its grains in pairs. */
+const wheat = (x: number, h: number, lean: number) => {
+  const top = 150 - h;
+  const grains = [0, 1, 2, 3].map((i) => {
+    const y = top + i * 9;
+    const gx = x + lean * (1 - i * 0.12);
+    return `M${gx} ${y}q-8-3-7-11q7 2 7 11q0-9 7-11q1 8-7 11`;
+  });
+  return { stalk: `M${x} 150Q${x} ${top + h * 0.4} ${x + lean} ${top}`, ear: `${grains.join('')}M${x + lean} ${top - 6}q-3-7 0-13q3 6 0 13` };
+};
+const toPicture = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+/** A stage light: cones laid over one another, each a little wider, so that the edges are soft. */
+const drawBeam = (color: string) => toPicture(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 400' preserveAspectRatio='none'><linearGradient id='g' x2='0' y2='1'><stop stop-color='${color}' stop-opacity='0'/><stop offset='.22' stop-color='${color}'/><stop offset='1' stop-color='${color}' stop-opacity='0'/></linearGradient>${[10, 20, 30, 40, 50, 60, 70, 80].map((w) => `<path fill='url(#g)' opacity='.055' d='M${80 - w * 0.06} 0h${(w * 0.12).toFixed(1)}L${80 + w} 400H${80 - w}z'/>`).join('')}</svg>`);
+/** A row of wheat as a picture, repeated across the ground. Drawn in the page itself, it was redrawn in every frame as it swayed. */
+const drawRow = (stalks: ReturnType<typeof wheat>[], stalkColor: string, earColor: string) =>
+  toPicture(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='150'><path fill='none' stroke='${stalkColor}' stroke-width='2' d='${stalks.map(({ stalk }) => stalk).join('')}'/><path fill='${earColor}' d='${stalks.map(({ ear }) => ear).join('')}'/></svg>`);
+const rows = [
+  { name: 'back', picture: drawRow(Array.from({ length: 13 }, (_, i) => wheat(10 + i * 18.4, 78 + ((i * 37) % 26), ((i * 5) % 9) - 3)), '#9a6a34', '#c98a2e') },
+  { name: 'front', picture: drawRow(Array.from({ length: 11 }, (_, i) => wheat(6 + i * 21.8, 48 + ((i * 29) % 24), ((i * 7) % 11) - 5)), '#74803c', '#e0a63c') },
+];
+const bananaLeaf = 'M0 0C-54-70-58-200 8-300C66-206 58-76 0 0z';
+const bananaVeins = Array.from({ length: 9 }, (_, i) => `M${1 + i * 0.7} ${-40 - i * 26}q-18-10-34-${16 - i}M${1 + i * 0.7} ${-40 - i * 26}q18-8 34-${16 - i}`).join('');
+const note = 'M0 0a7 5.5 -20 1 1-.1-.1V-30l16-5v27a7 5.5 -20 1 1-.1-.1V-28L0-23';
+---
+{hasClouds && (
+  <div class={`sky clouds clouds--${light}`} aria-hidden="true">
+    {[0, 1, 2].map((i) => (
+      <svg style={`--i:${i}`} viewBox="0 0 200 80">
+        <path class="cloud" d="M22 70C4 70 4 48 22 48C20 28 48 22 58 36C66 8 112 6 118 34C134 20 160 30 156 50C184 46 188 70 168 70z" />
+        <path class="curl" d="M36 58q10-14 22-4q6 9-4 11q-7-1-4-7M92 50q4-20 22-12q10 10-2 17q-10 1-7-8M138 60q8-10 18-3q4 7-4 8" />
+      </svg>
+    ))}
+  </div>
+)}
+{petals && (
+  <div class={`sky falling falling--${petals}`} aria-hidden="true">
+    {fallingPetals.map(([x, drift, wait]) => <i style={`left:${x}%;--drift:${drift}px;animation-delay:-${wait}s`} />)}
+  </div>
+)}
+{light === 'earth' && (
+  <>
+    <div class="scenery ground field" aria-hidden="true">
+      <svg class="hills"><defs><pattern id="field-hills" width="900" height="176" patternUnits="userSpaceOnUse"><path d="M0 176V92Q110 34 240 82T470 70T700 88T900 92V176z" /></pattern></defs><rect width="100%" height="176" fill="url(#field-hills)" /></svg>
+      {rows.map(({ name, picture }) => <div class={`wheat wheat--${name}`} style={`background-image:${picture}`} />)}
+    </div>
+    <div class="sky" aria-hidden="true">
+      {['#b5282b', '#e9962b'].map((color, i) => (
+        <div class="flight" style={`--i:${i}`}><svg viewBox="-20 -16 40 32" fill={color}><path d="M0 0C-6-16-20-16-18-4C-17 4-6 4 0 0C-8 2-14 8-10 13C-5 15 0 6 0 0C6-16 20-16 18-4C17 4 6 4 0 0C8 2 14 8 10 13C5 15 0 6 0 0" /><path d="M0-5V8" stroke="#30251f" stroke-width="2" stroke-linecap="round" /></svg></div>
+      ))}
+    </div>
+  </>
+)}
+{light === 'leaf' && (
+  <div class="scenery ground grove" aria-hidden="true">
+    {['left', 'right'].map((side) => (
+      <svg class={`plant plant--${side}`} viewBox="-170 -310 340 310">
+        {[[-52, 0.8], [46, 0.84], [-22, 1], [18, 0.94]].map(([turn, size], i) => (
+          <g transform={`rotate(${turn}) scale(${size})`}><path class={i < 2 ? 'leaf leaf--back' : 'leaf'} d={bananaLeaf} /><path class="vein" d={`M0 0Q2-150 8-292${bananaVeins}`} /></g>
+        ))}
+      </svg>
+    ))}
+  </div>
+)}
+{light === 'saffron' && (
+  <div class="scenery ground ashram" aria-hidden="true">
+    <svg><defs><pattern id="ashram" width="760" height="176" patternUnits="userSpaceOnUse">
+      <path opacity=".5" d="M0 176V128Q120 84 250 122T520 112T760 128V176z" />
+      <path d="M0 160h760v16H0zM60 122l58-46l58 46l-10 4v36H70v-36zM116 76v-14h4v14zM430 128l46-38l46 38l-8 4v30h-76v-30zM290 162v-44h8v44zM294 58c34 0 44 26 34 40c6 18-14 30-34 26c-20 4-40-8-34-26c-10-14 0-40 34-40zM636 162v-36h7v36zM640 74c28 0 38 20 29 33c5 15-12 25-29 22c-17 3-34-7-29-22c-9-13 1-33 29-33zM216 162q4-26 12-32q8 6 12 32zM572 162q4-22 10-28q6 6 10 28z" />
+      <path class="doorway" d="M106 162v-20q12-14 24 0v20zM468 162v-16q8-10 16 0v16z" />
+    </pattern></defs><rect width="100%" height="176" fill="url(#ashram)" /></svg>
+  </div>
+)}
+{light === 'henna' && (
+  <div class="scenery ground vine" aria-hidden="true">
+    <svg><defs><pattern id="vine" width="240" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 60Q60 4 120 60T240 60M60 34q-6-20 12-28q10 16-8 28M180 86q-6 20 12 28q10-16-8-28M20 44q-16-2-18-16q16 0 18 16M100 44q16-2 18-16q-16 0-18 16M140 76q-16 2-18 16q16 0 18-16M220 76q16 2 18 16q-16 0-18-16" />
+      <path d="M60 104c-26 0-30-34-4-42c18-4 28 12 18 22c-6 6-15 0-11-7M60 96c-14-2-16-20-2-26M180 16c26 0 30 34 4 42c-18 4-28-12-18-22c6-6 15 0 11 7M180 24c14 2 16 20 2 26" />
+      <path class="dots" d="M30 90h.1M40 104h.1M92 84h.1M88 98h.1M210 30h.1M200 16h.1M148 36h.1M152 22h.1M120 60h.1M0 60h.1M240 60h.1" />
+    </pattern></defs><rect width="100%" height="120" fill="url(#vine)" /></svg>
+  </div>
+)}
+{light === 'sangeet' && (
+  <div class="sky stage" aria-hidden="true">
+    {['#ffcf7a', '#ff8fc0', '#ffcf7a'].map((color, i) => <span class="beam" style={`--i:${i};background-image:${drawBeam(color)}`} />)}
+    {[[8, 62, '#f0b93a'], [44, 88, '#ff9fb8'], [57, 40, '#ffc7a6'], [93, 70, '#f0b93a'], [30, 34, '#ff9fb8']].map(([x, y, color], i) => (
+      <svg class="tune" style={`--i:${i};left:${x}%;top:${y}%;color:${color}`} viewBox="-16 -40 36 46"><path d={note} fill="currentColor" stroke="currentColor" stroke-width="3" /></svg>
+    ))}
+  </div>
+)}
+{['dusk', 'royal'].includes(light) && (
+  <div class="sky" aria-hidden="true">
+    {[[6, 58, 1], [57, 34, 0.7], [94, 48, 0.9], [13, 78, 0.6], [59, 84, 0.75]].map(([x, y, size], i) => (
+      <svg class="sky-lantern" style={`--i:${i};--size:${size};left:${x}%;top:${y}%`} viewBox="0 0 60 80">
+        <defs><radialGradient id={`paper-${light}-${i}`} cy=".85" r=".9"><stop stop-color="#fff0b0" /><stop offset=".45" stop-color="#ffb347" /><stop offset="1" stop-color="#d9582b" /></radialGradient></defs>
+        <path d="M14 66C2 40 4 6 30 6s28 34 16 60z" fill={`url(#paper-${light}-${i})`} /><path d="M24 65C18 40 20 12 30 6c10 6 12 34 6 59" fill="none" stroke="#b5482b" stroke-opacity=".45" stroke-width="1.5" /><path d="M14 66h32" stroke="#7d3a1c" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    ))}
+  </div>
+)}

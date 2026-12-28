@@ -5,6 +5,13 @@ Prepared 19 December 2026. This replaces the original master prompt; everything 
 - **Facts about the wedding** live in the workbook, `Vaibhav Dubay & Priya Mishra — Wedding I.md`. Fill it in as the families confirm things.
 - **Decisions about the website** live in this file.
 
+> **Update, 25 December 2026.** The groom gave the final days, which replace the table in section 4:
+> 22 Tilak · 23 Manger Mati · 24 Mandap Chhajan and Matrika Pujan · 25 Upanayan (groom's side only) · 26 Mehandi and Sangeet ·
+> 27 Baarat, and the Vivah at night · 28 Bidai. Both sides see every day but the 25th. Haldi has no date for now.
+> The Vivah is at Kamla Shree Resort, Tifra, Bilaspur, Chhattisgarh. The other ceremonies are held elsewhere, and their places are still needed. The surname is spelt Dubay everywhere.
+> The site is at the live stage, and phase 4 (calendar, venue, sharing, preview images, status cards) is built.
+> A photo gallery waits for photos.
+
 ---
 
 ## 1. What we are building
@@ -113,7 +120,7 @@ Each event is stored once, with a host and optional wording for each side. The d
 3. **Names** and, once confirmed, the date and countdown.
 4. **Formal invitation** in that family's voice.
 5. **Family:** grandparents, parents, siblings and other elders, each with their relationship.
-6. **Ceremony timeline** along the thread. Each event has its time, venue, dress, map, calendar and share buttons.
+6. **Ceremony timeline** along the thread. Each event has its time, venue, dress and map.
 7. **Upanayan Sanskar**, a section of its own.
 8. **Vivah**, the emotional peak, with an optional short guide to the rites (section 6).
 9. **Venue and travel:** directions, station, airport, parking, stay.
@@ -147,7 +154,7 @@ The invitation follows the conventions of a printed North Indian card:
 | Included | Detail |
 |---|---|
 | Hindi and English | Full switch on every page, Hindi by default, no machine translation |
-| Calendar | Google Calendar link and `.ics` file per event, plus one file for that side's events |
+| Calendar | One `.ics` file with all of that side's events, from one button beside the venue |
 | Maps | Directions and copy-address per venue |
 | Sharing | WhatsApp first, then the phone's share menu, then copy link |
 | Website PDF | A copy of the website in phone-shaped pages: 3 views × 2 languages, with QR code. Each guest can have a copy with their own name, message and link, made in the browser |
@@ -215,7 +222,7 @@ Every page also supports direct links to an event, such as `/groom/#upanayan`.
 Every fact that needs approval is marked `draft` or `confirmed`.
 
 - **Draft stage** shows everything, with a visible "Draft" ribbon, for family review.
-- **Live stage** refuses to build if the date, Vivah, a shown event's time or venue, the names or a shown verse is unconfirmed. Unconfirmed optional items are left out of the pages, calendar files and PDFs.
+- **Live stage** refuses to build if the date, Vivah, the Vivah's venue, the names or a shown verse is unconfirmed. Unconfirmed optional items are left out of the pages, calendar files and PDFs.
 
 Event times store both start and end dates, so a Vivah that crosses midnight is handled correctly in India time.
 

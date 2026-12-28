@@ -1,8 +1,13 @@
 # Add a venue, then use its id in events.yaml. Never add a private home address
-# unless the family wants it public. Example:
-# - id: main
-#   status: confirmed
-#   name: { hi: ..., en: ... }
-#   address: { hi: ..., en: ... }
-#   mapUrl: https://maps.app.goo.gl/...
-[]
+# unless the family wants it public. "mapUrl" and "travel" may be left out.
+# This address is the one public listings give: they name no road.
+- id: kamla-shree
+  status: confirmed
+  name: { hi: कमला श्री रिसॉर्ट, en: Kamla Shree Resort }
+  address: { hi: "तिफरा, बिलासपुर, छत्तीसगढ़ 495001", en: "Tifra, Bilaspur, Chhattisgarh 495001" }
+  mapUrl: https://www.google.com/maps/search/?api=1&query=Kamla+Shree+Resort%2C+Tifra%2C+Bilaspur%2C+Chhattisgarh+495001
+  travel:
+    - by: train
+      text: { hi: उसलापुर अथवा बिलासपुर जंक्शन, en: Uslapur or Bilaspur Junction }
+    - by: air
+      text: { hi: "बिलासा देवी केवट हवाई अड्डा, बिलासपुर, अथवा स्वामी विवेकानंद हवाई अड्डा, रायपुर", en: "Bilasa Devi Kevat Airport, Bilaspur, or Swami Vivekananda Airport, Raipur" }

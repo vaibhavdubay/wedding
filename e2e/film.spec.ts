@@ -19,9 +19,10 @@ test('the film plays, yields to the guest and obeys every control', async ({ pag
     previousPosition = position;
     visitedScenes.push(await page.locator('#scene').innerText());
   }
-  // The baraat has two stops: its day and title, then the procession.
-  expect(visitedScenes.slice(-13)).toEqual(['तिलक', 'मांगर माटी', 'हल्दी', 'उपनयन संस्कार', 'मंडप एवं मातृ पूजन',
-    'बारात प्रस्थान', 'बारात प्रस्थान', 'गठबंधन', 'शुभ विवाह', 'विदाई', 'हमारे स्वजन', 'बाल मनुहार', 'प्रतीक्षा']);
+  // A scene taller than the screen rests twice, at its head and at its foot, so each scene is counted once.
+  const scenes = visitedScenes.filter((scene, i) => scene !== visitedScenes[i - 1]);
+  expect(scenes.slice(-14)).toEqual(['तिलक', 'मांगर माटी', 'मंडप छाजन एवं मातृका पूजन', 'उपनयन संस्कार', 'मेहंदी', 'संगीत',
+    'बारात प्रस्थान', 'गठबंधन', 'शुभ विवाह', 'विदाई', 'विवाह स्थल', 'हमारे स्वजन', 'बाल मनुहार', 'प्रतीक्षा']);
 
   const positionAtEnd = await page.evaluate(() => scrollY);
   await page.click('#prev');

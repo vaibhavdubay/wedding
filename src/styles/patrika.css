@@ -121,3 +121,11 @@ body.card, html:lang(hi) body.card { font-size: 13.3pt; line-height: 1.65; }
 /* A phone shows this page zoomed out, so its buttons are drawn larger. */
 /* A phone shows this page zoomed out, so its buttons are drawn larger, and they stay at the top to leave the screen to the card. */
 @media screen and (pointer: coarse) { .tools { position: static; font-size: 23pt; } .tools > :not(p) { min-height: 92px; } }
+
+/* The back when no relatives are named: the venue between two kalash. */
+.back-place { display: grid; grid-template-columns: 27mm 1fr 27mm; align-items: center; gap: 4mm; width: 100%; margin-top: 2mm; text-align: center; font-size: 13pt; line-height: 1.5; }
+.panel--back .venue-scene { width: 69mm; margin-top: 2.5mm; border: .5mm solid var(--gold); border-radius: 2mm; }
+.card .person::before { display: none; }
+.back-place .line-art { width: 100%; }
+.back-place .place-name { font-size: 25pt; color: var(--ink-red); }
+.back-place .way { font-size: 11.5pt; text-wrap: balance; }

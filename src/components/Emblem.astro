@@ -10,6 +10,13 @@ const beads = (n: number, x0: number, x1: number, y: number, sag: number) =>
     const p = i / (n - 1);
     return { x: x0 + (x1 - x0) * p, y: y + sag * 4 * p * (1 - p), fill: i % 2 ? gold : orange };
   });
+/** The cane of the basket: rows of even stitches that narrow with its sides, each row half a stitch along from the last. */
+const weave = [139, 157, 175].flatMap((y, row) => {
+  const left = 36 + (26 * (y + 4 - 124)) / 74 + 6;
+  const count = row % 2 ? 6 : 7;
+  const step = (240 - 2 * left) / count;
+  return Array.from({ length: count }, (_, i) => ({ x: left + (i + 0.17) * step, y, width: step * 0.66 }));
+});
 /** Two wisps of incense or steam, rising from a point. */
 const wisps = (x: number, y: number) => [`M${x} ${y}c-12-16 12-26 0-44s10-24 0-40`, `M${x + 12} ${y}c-10-14 12-24 2-40s8-20 0-34`];
 ---
@@ -24,7 +31,7 @@ const wisps = (x: number, y: number) => [`M${x} ${y}c-12-16 12-26 0-44s10-24 0-4
       <path d="M120 32c-8 14-12 30-12 48m12-48c8 14 12 30 12 48" stroke={earth} stroke-width="2" fill="none" />
       <path d="M88 78h64v10H88z" fill={deep} /><path d="M92 88c-34 22-34 70 2 86h52c36-16 36-64 2-86z" fill={brass} />
       <path d="M72 126h96" stroke={red} stroke-width="5" stroke-dasharray="9 4" />
-      <path d="M120 98v16m-8-8h16" stroke={red} stroke-width="4" stroke-linecap="round" />
+      <path d="M120 106V96h8M120 106h10v8M120 106v10h-8M120 106h-10v-8" stroke={red} stroke-width="3.4" fill="none" />
       <ellipse cx="120" cy="187" rx="104" ry="26" fill={deep} /><ellipse cx="120" cy="181" rx="104" ry="25" fill={brass} /><ellipse cx="120" cy="181" rx="90" ry="19" fill="#D9B673" />
       <path d="M38 184q22-34 44 0z" fill={red} /><path d="M158 184q22-30 44 0z" fill={ivory} />
       <g fill={orange}><circle cx="102" cy="187" r="8" /><circle cx="120" cy="191" r="8" /><circle cx="138" cy="187" r="8" /></g>
@@ -40,7 +47,7 @@ const wisps = (x: number, y: number) => [`M${x} ${y}c-12-16 12-26 0-44s10-24 0-4
       <path d="M52 126c14-58 122-58 136 0z" fill={earth} /><path d="M82 100c12-16 30-24 46-24" stroke={clay} stroke-width="5" stroke-linecap="round" fill="none" />
       {[-34, -18, 0, 18, 34].map((x, i) => <path class="sprout" pathLength="1" style={`--i:${i}`} d={`M${120 + x / 2} 88C${120 + x / 2} 60 ${120 + x} 52 ${120 + x * 1.5} 28`} stroke={leaf} stroke-width="5" stroke-linecap="round" fill="none" />)}
       <path d="M36 124h168l-26 74H62z" fill={brass} />
-      {[0, 1, 2].map((r) => <path d={`M${45 + r * 7} ${146 + r * 18}h${150 - r * 14}`} stroke={deep} stroke-width="9" stroke-dasharray="14 8" stroke-dashoffset={r * 11} />)}
+      {weave.map(({ x, y, width }) => <rect x={x.toFixed(1)} y={y} width={width.toFixed(1)} height="9" rx="2" fill={deep} />)}
       <path d="M30 118h180v13H30z" fill={red} /><path d="M36 124.5h170" stroke={gold} stroke-width="4" stroke-dasharray="5 9" /><path d="M62 198h116l-5 10H67z" fill={deep} />
       {[[40, 62, red], [204, 48, orange]].map(([x, y, fill], i) => (
         <g transform={`translate(${x} ${y})`}><g class="flutter" style={`--i:${i}`}><path class="butterfly" d="M0 0C-8-18-26-18-22-4c2 8 14 8 22 4c-10 2-16 12-8 16c8 2 9-8 8-16M0 0C8-18 26-18 22-4c-2 8-14 8-22 4c10 2 16 12 8 16c-8 2-9-8-8-16" fill={String(fill)} /><path d="M0-6V12" stroke={earth} stroke-width="3" stroke-linecap="round" /></g></g>
@@ -63,15 +70,16 @@ const wisps = (x: number, y: number) => [`M${x} ${y}c-12-16 12-26 0-44s10-24 0-4
   )}
   {name === 'upanayan' && (
     <g>
-      <path d="M196 18L70 220" stroke={earth} stroke-width="9" stroke-linecap="round" />
-      <path d="M196 18c18-14 34-8 38 6c-14 10-28 8-38-6M184 38c-20-8-34 0-36 14c14 8 28 2 36-14" fill={leaf} />
-      <g class="janeu" fill="none" stroke={ivory} stroke-width="3.6">
-        <ellipse cx="104" cy="104" rx="66" ry="84" transform="rotate(-14 104 104)" /><ellipse cx="104" cy="104" rx="59" ry="78" transform="rotate(-11 104 104)" /><ellipse cx="104" cy="104" rx="72" ry="80" transform="rotate(-18 104 104)" />
-        <path d="M118 182q8 14 2 30m4-30q14 10 14 26" stroke-linecap="round" />
+      {/* The palash staff stands to the right, the janeu hangs clear of it, and the kamandal waits below. */}
+      <path d="M180 26L150 224" stroke={earth} stroke-width="11" stroke-linecap="round" /><path d="M179 32L151 218" stroke="#B9794A" stroke-width="6" stroke-linecap="round" />
+      <path d="M180 28c10-18 28-20 40-10c-8 16-26 20-40 10M178 44c-16-12-32-8-38 4c12 12 28 10 38-4M176 60c14-8 28-4 34 8c-12 8-26 4-34-8" fill="#5F9156" stroke={dark} stroke-width="1.5" />
+      <g class="janeu" fill="none" stroke={ivory} stroke-width="3.6" stroke-linecap="round">
+        {[0, 7.5, 15].map((inset) => <ellipse cx="78" cy="106" rx={62 - inset} ry={86 - inset} transform="rotate(-6 78 106)" />)}
+        <path d="M84 194q-10 14-6 32" /><path d="M88 194q2 16 0 34" /><path d="M92 194q12 12 10 30" />
       </g>
-      <circle cx="122" cy="183" r="8" fill={ivory} /><circle cx="122" cy="183" r="3" fill={red} />
-      <path d="M158 168c-16 34 0 50 26 50s42-16 26-50z" fill="#A97C35" /><path d="M154 160h60v10h-60z" fill={deep} /><path d="M162 160c0-38 44-38 44 0" fill="none" stroke={deep} stroke-width="6" />
-      {[0, 1, 2].map((i) => <path class="drop" style={`--i:${i};--drift:${(i - 1) * 16}px`} d={`M${184 + (i - 1) * 8} 146c5 7 5 12 0 13c-5-1-5-6 0-13`} fill="#8CC3D9" />)}
+      <circle cx="88" cy="186" r="9.5" fill={gold} /><circle cx="88" cy="186" r="4.5" fill={red} />
+      <path d="M178 176c-14 30-2 48 24 48s38-18 24-48z" fill="#C08C34" /><path d="M186 184c-6 14-4 24 2 30" stroke="#F0CF86" stroke-width="4" stroke-linecap="round" fill="none" /><path d="M172 168h60v10h-60z" fill={deep} /><path d="M180 168c0-36 44-36 44 0" fill="none" stroke={deep} stroke-width="6" />
+      {[0, 1, 2].map((i) => <path class="drop" style={`--i:${i};--drift:${(i - 1) * 9}px`} d={`M${202 + (i - 1) * 9} 152c5 7 5 12 0 13c-5-1-5-6 0-13`} fill="#9FD6EA" />)}
     </g>
   )}
   {name === 'mandap' && (

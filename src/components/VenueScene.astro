@@ -1,0 +1,96 @@
+---
+/* The venue on the night of the wedding: a haveli strung with lights, guests at the gate, fireworks over the domes.
+   Drawn for this invitation; it stands for the place and does not copy the building. */
+const gold = '#f0b93a', stone = '#e7bf86', shade = '#c99a5c', line = '#8f6120', glow = '#ffdf94', wine = '#7d202c';
+const stars = Array.from({ length: 34 }, (_, i) => ({ x: (i * 137.5) % 720, y: 8 + ((i * 53.3) % 130), r: 0.8 + (i % 3) * 0.5 }));
+/** Lights hung in curves between two points. */
+const lights = (x0: number, x1: number, y: number, sag: number, count: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const p = i / (count - 1);
+    return { x: x0 + (x1 - x0) * p, y: y + sag * 4 * p * (1 - p) };
+  });
+const strings = [[30, 190, 176, 20, 13], [190, 360, 150, 16, 14], [360, 530, 150, 16, 14], [530, 690, 176, 20, 13]] as const;
+/** A cusped arch standing on y, w wide and h high. */
+const arch = (x: number, y: number, w: number, h: number) =>
+  `M${x - w / 2} ${y}V${y - h * 0.55}Q${x - w / 2} ${y - h * 0.8} ${x - w * 0.24} ${y - h * 0.82}Q${x - w * 0.12} ${y - h * 0.98} ${x} ${y - h}Q${x + w * 0.12} ${y - h * 0.98} ${x + w * 0.24} ${y - h * 0.82}Q${x + w / 2} ${y - h * 0.8} ${x + w / 2} ${y - h * 0.55}V${y}Z`;
+const dome = (x: number, y: number, w: number) =>
+  `M${x - w / 2} ${y}C${x - w * 0.62} ${y - w * 0.5} ${x - w * 0.2} ${y - w * 0.62} ${x} ${y - w * 0.86}C${x + w * 0.2} ${y - w * 0.62} ${x + w * 0.62} ${y - w * 0.5} ${x + w / 2} ${y}Z`;
+const windows = [[126, 232], [178, 232], [230, 232], [490, 232], [542, 232], [594, 232], [126, 304], [178, 304], [230, 304], [490, 304], [542, 304], [594, 304]] as const;
+const domes = [[360, 128, 104], [292, 140, 44], [428, 140, 44], [112, 166, 46], [608, 166, 46]] as const;
+const flags = [[360, 23], [112, 111], [608, 111]] as const;
+const lamps = [[300, 354], [278, 374], [420, 354], [442, 374]] as const;
+const guests = [[262, wine, gold], [286, '#315b43', '#e9962b'], [440, '#a6527a', '#a6527a'], [464, '#d98a1e', '#b5282b'], [492, '#8e1d25', '#8e1d25']] as const;
+const fireworks = [[92, 62, '#ffd36b'], [612, 52, '#ff8f5a'], [470, 36, '#f7a8c4'], [236, 40, '#9fe0c0']] as const;
+---
+<svg class="venue-scene" viewBox="0 0 720 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="venue-sky" x2="0" y2="1"><stop offset="0" stop-color="#14203d" /><stop offset=".6" stop-color="#40284f" /><stop offset="1" stop-color="#9a4a45" /></linearGradient>
+    <radialGradient id="venue-light"><stop offset="0" stop-color={glow} stop-opacity=".55" /><stop offset="1" stop-color={glow} stop-opacity="0" /></radialGradient>
+  </defs>
+  <path d="M0 0h720v390H0z" fill="url(#venue-sky)" />
+  {[0, 1].map((group) => (
+    <g class="venue-star" style={`--i:${group}`} fill="#fff3d4">{stars.filter((_, i) => i % 2 === group).map(({ x, y, r }) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={r} />)}</g>
+  ))}
+  {fireworks.map(([x, y, color], i) => (
+    <g transform={`translate(${x} ${y})`}><g class="venue-burst" style={`--i:${i}`} stroke={color} stroke-width="2.4" stroke-linecap="round">
+      {Array.from({ length: 12 }, (_, ray) => <path d="M0-10V-32" transform={`rotate(${ray * 30})`} />)}
+    </g></g>
+  ))}
+  <ellipse cx="360" cy="270" rx="360" ry="170" fill="url(#venue-light)" class="venue-glow" />
+
+  {/* The wings, the middle and its domes. */}
+  <path d="M92 186h536v156H92z" fill={shade} /><path d="M84 178h552v12H84z" fill={stone} stroke={line} stroke-width="1.500" />
+  <path d="M84 178v-12h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v12zM636 178v-12h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v12z" fill={stone} />
+  <path d="M92 258h536v7H92z" fill={stone} stroke={line} />
+  <path d="M268 150h184v192H268z" fill={stone} stroke={line} stroke-width="1.500" /><path d="M258 140h204v13H258z" fill="#f6d9a4" stroke={line} stroke-width="1.500" />
+  {domes.map(([x, y, w]) => (
+    <g>
+      <path d={`M${x - w / 2 + 3} ${y}h${w - 6}v13h-${w - 6}z`} fill={shade} />
+      <path d={dome(x, y, w)} fill="#f3ddb4" stroke={line} stroke-width="1.500" /><path d={`M${x} ${y - w * 0.86}v-15`} stroke={gold} stroke-width="3" /><circle cx={x} cy={y - w * 0.86 - 6} r="3.500" fill={gold} />
+      <path d={`M${x - w / 2} ${y}h${w}`} stroke={gold} stroke-width="3.500" stroke-dasharray=".1 7" stroke-linecap="round" />
+    </g>
+  ))}
+  {flags.map(([x, y], i) => <path class="venue-flag" style={`--i:${i};transform-origin:${x}px ${y}px`} d={`M${x} ${y - 9}l26 7-26 9z`} fill="#e8552b" />)}
+  {windows.map(([x, y]) => (
+    <g><path d={arch(x, y + 18, 32, 50)} fill={wine} stroke={line} stroke-width="1.500" /><path d={arch(x, y + 18, 23, 42)} fill={glow} /><path d={`M${x} ${y - 20}v38M${x - 11} ${y + 1}h22`} stroke={line} stroke-width="1.300" /></g>
+  ))}
+
+  {/* The gate, dressed with marigolds. */}
+  <path d={arch(360, 342, 128, 176)} fill={wine} stroke={gold} stroke-width="3" /><path class="venue-window" d={arch(360, 342, 104, 152)} fill={glow} />
+  <path d="M308 262q26 34 52-2q26 36 52 2" fill="none" stroke="#e8792b" stroke-width="7" stroke-dasharray=".1 8" stroke-linecap="round" /><path d="M308 262q26 34 52-2q26 36 52 2" fill="none" stroke={gold} stroke-width="7" stroke-dasharray=".1 16" stroke-linecap="round" />
+  {[308, 412].map((x) => <path d={`M${x} 262v78`} stroke="#e9962b" stroke-width="8" stroke-dasharray=".1 8.500" stroke-linecap="round" />)}
+  <path d="M360 214c5 6 5 14 0 20c-5-6-5-14 0-20z" fill="#b5282b" />
+
+  {/* Lights over the lawn. */}
+  {strings.map(([x0, x1, y, sag]) => (
+    <g>
+      <path d={`M${x0} ${y}Q${(x0 + x1) / 2} ${y + sag * 2} ${x1} ${y}`} fill="none" stroke="#5b3a2a" stroke-width="1.300" />
+    </g>
+  ))}
+  {['#ffd36b', '#ff9a5a'].map((color, group) => (
+    <g class="venue-bulb" style={`--i:${group}`} fill={color}>
+      {strings.flatMap(([x0, x1, y, sag, count]) => lights(x0, x1, y, sag, count).filter((_, i) => i % 2 === group)).map((bulb) => <circle cx={bulb.x.toFixed(1)} cy={(bulb.y + 3).toFixed(1)} r="3.200" />)}
+    </g>
+  ))}
+  {[30, 690].map((x) => <path d={`M${x} 176V342`} stroke="#5b3a2a" stroke-width="4" />)}
+
+  {/* Palms, the lawn and the red carpet, lined with lamps. */}
+  {[56, 664].map((x, i) => (
+    <g class="venue-palm" style={`--i:${i};transform-origin:${x}px 342px`}>
+      <path d={`M${x} 344q-5-50 2-96`} stroke="#6b3a25" stroke-width="8" fill="none" stroke-linecap="round" />
+      {[-150, -118, -86, -54, -22, 10].map((angle) => <path d="M0 0q22-15 52 4q-26-3-52-4" transform={`translate(${x + 2} 248) rotate(${angle})`} fill="#3f6b48" stroke="#274a35" />)}
+    </g>
+  ))}
+  <path d="M0 342h720v48H0z" fill="#274a35" /><path d="M0 342q90-9 180 0t180 0t180 0t180 0v10H0z" fill="#3f6b48" />
+  <path d="M318 342h84l54 48H264z" fill="#8e1d25" /><path d="M324 342l-50 48M396 342l50 48" stroke={gold} stroke-width="2.500" stroke-dasharray="6 5" />
+  {lamps.map(([x, y], i) => (
+    <g><path d={`M${x - 8} ${y}h16q-2 8-8 8t-8-8`} fill="#c26a43" /><path class="flame" style={`transform-origin:${x}px ${y}px;animation-delay:-${i * 0.3}s`} d={`M${x} ${y - 15}c6 7 5 13 0 15c-5-2-6-8 0-15`} fill={gold} /></g>
+  ))}
+  {/* Guests arrive: kurtas with turbans, saris with a veil over the hair. */}
+  {guests.map(([x, clothes, head], i) => (
+    <g class="venue-guest" style={`--i:${i}`}>
+      <path d={`M${x - 8} 318q8-6 16 0l5 40h-26z`} fill={clothes} /><circle cx={x} cy="308" r="6.500" fill="#a86f48" />
+      <path d={clothes === head ? `M${x - 9} 324q-2-26 9-25t9 25q-4-8-3-15t-6-5t-6 5t-3 15` : `M${x - 8} 307q-1-13 8-12t8 12q-8-5-16 0`} fill={head} />
+    </g>
+  ))}
+</svg>

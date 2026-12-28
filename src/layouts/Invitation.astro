@@ -6,17 +6,20 @@ import Hero from '../components/Hero.astro';
 import Ceremonies from '../components/Ceremonies.astro';
 import JoiningThread from '../components/JoiningThread.astro';
 import PdfButtons from '../components/PdfButtons.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import VenueSection from '../components/VenueSection.astro';
 import Player from '../components/Player.astro';
-import { getInvitation, toInlineJson, type Lang, type View } from '../lib/content';
-import { getPagePath, getPatrikaPath, getPdfPath, ui } from '../i18n/ui';
+import { getInvitation, getShareMessage, getWeddingDay, getWeddingLine, toInlineJson, type Lang, type View } from '../lib/content';
+import { getDateRange, getImagePath, getPagePath, getPatrikaPath, getPdfPath, ui } from '../i18n/ui';
 
 interface Props { lang: Lang; view: View }
 const { lang, view } = Astro.props;
 const t = ui[lang];
 const invitation = getInvitation(lang, view);
-const { stage, wedding, family, names, events, venues, guestBook } = invitation;
+const { stage, wedding, family, names, events, venues, mainVenue, kin, guestBook } = invitation;
 const title = `${names[0]} ${t.with} ${names[1]} · ${t.wedding}`;
-const description = family.invitation[lang];
+const description = [getDateRange(lang, wedding.dates), getWeddingLine(invitation, lang), family.invitation[lang]].join(' · ');
+const previewUrl = new URL(getImagePath(lang, view, 'preview'), wedding.site).href;
 const pageUrls = { hi: new URL(getPagePath('hi', view), wedding.site).href, en: new URL(getPagePath('en', view), wedding.site).href };
 const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
 ---
@@ -31,6 +34,14 @@ const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
     <meta name="theme-color" content="#5A1822" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    <meta property="og:image" content={previewUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={pageUrls[lang]} />
     <link rel="canonical" href={pageUrls[lang]} />
     <link rel="alternate" hreflang="hi" href={pageUrls.hi} />
@@ -59,18 +70,24 @@ const otherLang: Lang = lang === 'hi' ? 'en' : 'hi';
     <div id="page">
       <a class="lang" href={getPagePath(otherLang, view)} data-keep-guest lang={otherLang}>{t.other}</a>
       <main>
-        <Hero lang={lang} names={names} wedding={wedding} family={family} events={events} />
+        <Hero lang={lang} names={names} wedding={wedding} family={family} events={events} mainVenue={mainVenue} weddingLine={getWeddingLine(invitation, lang)} />
         <Ceremonies lang={lang} events={events} venues={venues} />
       </main>
       <footer class="closing">
         <div class="join wrap" aria-hidden="true"><JoiningThread courses={['left']} /></div>
+        {mainVenue && <VenueSection weddingDay={getWeddingDay(invitation, lang)} lang={lang} view={view} venue={mainVenue} contacts={kin.contacts} />}
         <FamilySection lang={lang} view={view} invitation={invitation} />
-        <p class="display" data-stop={t.end}>{t.close}</p>
+        <div class="farewell" data-stop={t.end}>
+        <p class="display">{t.close}</p>
         <p class="closing-guest" data-guest="address" hidden></p>
         <p>{family.familyName[lang]}</p>
+        <h2>{t.share.title}</h2>
+        <ShareButtons lang={lang} view={view} pageUrl={pageUrls[lang]} message={getShareMessage(invitation, lang)} />
+        <h2>{t.share.keep}</h2>
         <div class="downloads" id="pdf">
           <PdfButtons lang={lang} href={getPdfPath(lang, view)} />
           <a href={getPatrikaPath(lang, view)} data-keep-guest>{t.viewPatrika}</a>
+        </div>
         </div>
       </footer>
       <Player lang={lang} />

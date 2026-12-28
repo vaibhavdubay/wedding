@@ -1,0 +1,8 @@
+---
+import Poster from '../../layouts/Poster.astro';
+import { getInvitationRoutes } from '../../i18n/ui';
+
+export const getStaticPaths = getInvitationRoutes;
+const { lang, view } = Astro.props;
+---
+<Poster lang={lang} view={view} />
